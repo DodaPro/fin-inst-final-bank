@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بنك أسئلة مؤسسات مالية وتمويل - الفاينل - د. محمود نبيل</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- MathJax for rendering Mathematical Equations -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [
+            ["$", "$"],
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["$$", "$$"],
+            ["\\[", "\\]"],
+          ],
+        },
+        svg: { fontCache: "global" },
+      };
+    </script>
+    <script
+      type="text/javascript"
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    ></script>
+
+    <style>
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        font-family: "Tajawal", sans-serif;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+      .tab-btn.active {
+        border-bottom: 3px solid #3b82f6;
+        color: #3b82f6;
+        font-weight: 800;
+      }
+      .dark .tab-btn.active {
+        border-bottom-color: #60a5fa;
+        color: #60a5fa;
+      }
+      .math-text {
+        direction: ltr !important;
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: middle;
+        font-family: serif;
+        font-size: 1.1em;
+      }
+      .math-text mjx-container {
+        max-width: 100% !important;
+      }
+      .math-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      #essay-container .math-text {
+        direction: rtl !important;
+        display: block;
+        text-align: right;
+        line-height: 2.1;
+        white-space: normal;
+      }
+      #essay-container .math-text mjx-container {
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 0.92em !important;
+      }
+      #essay-container .math-text mjx-container {
+        max-width: 100% !important;
+        margin: 0 2px;
+      }
+      #essay-container .math-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .essay-text {
+        direction: rtl;
+        text-align: right;
+        line-height: 2.1;
+        word-spacing: 0.05em;
+      }
+      .essay-text mjx-container {
+        max-width: 100% !important;
+        margin: 0 2px;
+      }
+      .essay-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .answer-box {
+        display: block;
+        padding-bottom: 2px;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      .question-card {
+        /* animation removed: a paused/throttled animation could leave a card invisible */
+        transition: box-shadow 0.2s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 antialiased selection:bg-blue-200 dark:selection:bg-blue-900 w-full overflow-x-hidden"
+  >
+    <!-- Header (Compact & Mobile Friendly) -->
+    <header
+      class="bg-white dark:bg-slate-800 shadow-sm sticky top-0 z-50 border-b border-slate-200 dark:border-slate-700 transition-colors"
+    >
+      <div
+        class="max-w-7xl mx-auto px-3 py-2 sm:px-6 lg:px-8 flex justify-between items-center gap-2"
+      >
+        <div class="flex-1 overflow-hidden">
+          <h1
+            class="text-base sm:text-xl md:text-2xl font-extrabold text-blue-800 dark:text-blue-400 truncate"
+          >
+            مؤسسات مالية وتمويل
+          </h1>
+          <p
+            class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"
+          >
+            الفاينل · د. محمود نبيل · محاضرات 9–11 + تمرين صفحة 7
+          </p>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-3">
+          <button
+            onclick="toggleDarkMode()"
+            id="theme-toggle"
+            class="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 transition"
+            title="تغيير المظهر"
+          >
+            🌙
+          </button>
+          <div
+            class="bg-blue-50 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 px-2 sm:px-4 py-1 sm:py-1.5 rounded-lg font-bold text-xs sm:text-sm border border-blue-200 dark:border-blue-800 whitespace-nowrap"
+          >
+            النتيجة:
+            <span
+              id="score-counter"
+              class="text-blue-600 dark:text-blue-400 text-sm sm:text-base"
+              >0</span
+            >
+          </div>
+          <button
+            onclick="resetProgress()"
+            class="p-1.5 sm:p-2 px-2 sm:px-3 rounded-lg bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/50 transition font-bold text-xs sm:text-sm flex items-center gap-1"
+          >
+            <span>🔄</span> <span class="hidden sm:inline">تصفير</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav
+      class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-sm overflow-x-auto sticky top-[52px] sm:top-[60px] z-40 border-b border-slate-200 dark:border-slate-700 transition-colors"
+    >
+      <div class="max-w-7xl mx-auto flex whitespace-nowrap px-1">
+        <button
+          onclick="switchTab('mcq')"
+          id="tab-mcq"
+          class="tab-btn active flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          اختياري (47)
+        </button>
+        <button
+          onclick="switchTab('tf')"
+          id="tab-tf"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          صح وخطأ (32)
+        </button>
+        <button
+          onclick="switchTab('essay')"
+          id="tab-essay"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          مقالي (4)
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+      <div class="mb-5 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/30 p-4 text-xs sm:text-sm text-blue-900 dark:text-blue-200 leading-relaxed">
+        كل الأسئلة والتمارين في الموقع ده من <b>بنك أسئلة الدكتور</b> (نهائي بنك الأسئلة ميت ترم 2026 / 2027 — د. محمود نبيل)، بالنص والأرقام والإجابات زي ما هي مكتوبة فيه. مفيش سؤال من عندنا.
+      </div>
+      <section id="content-mcq" class="tab-content block">
+        <div id="mcq-container" class="space-y-4 sm:space-y-6"></div>
+      </section>
+
+      <section id="content-tf" class="tab-content hidden">
+        <div
+          id="tf-container"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+        ></div>
+      </section>
+
+      <section id="content-essay" class="tab-content hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+            التمارين العملية بأرقامها زي ما هي في بنك الدكتور، والحل تحت كل تمرين. التمارين النظرية بتتضاف في التحديث الجاي.
+          </p>
+          <button
+            onclick="revealAllEssays()"
+            id="essay-reveal-all"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition"
+          >
+            إظهار كل الإجابات
+          </button>
+        </div>
+        <div id="essay-container" class="space-y-6"></div>
+      </section>
+
+
+      <section id="content-review" class="tab-content hidden">
+      </section>
+
+    </main>
+
+    <!-- Scripts & Data -->
+    <script>
+      // Dark Mode Logic
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+
+      function initTheme() {
+        const stored = localStorage.getItem("theme");
+        if (
+          stored === "dark" ||
+          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          htmlEl.classList.add("dark");
+          toggleBtn.innerText = "☀️";
+        } else {
+          htmlEl.classList.remove("dark");
+          toggleBtn.innerText = "🌙";
+        }
+      }
+      initTheme();
+
+      function toggleDarkMode() {
+        if (htmlEl.classList.contains("dark")) {
+          htmlEl.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+          toggleBtn.innerText = "🌙";
+        } else {
+          htmlEl.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+          toggleBtn.innerText = "☀️";
+        }
+      }
+
+      // Data
+      const mcqData = [
+ {
+  "q": "الهدف الرئيسي للإدارة المالية هو:",
+  "o": [
+   "زيادة المبيعات فقط",
+   "تعظيم قيمة المنشأة وتحقيق التوازن بين الربحية والسيولة",
+   "تخفيض الضرائب فقط",
+   "زيادة عدد العاملين"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تُعد البنوك التجارية من المؤسسات:",
+  "o": [
+   "غير المالية",
+   "الحكومية فقط",
+   "المالية المصرفية",
+   "الصناعية"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "السوق الذي يتعامل في الأدوات قصيرة الأجل هو:",
+  "o": [
+   "سوق رأس المال",
+   "سوق النقد",
+   "سوق السلع",
+   "سوق المشتقات"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من مهام البنك المركزي:",
+  "o": [
+   "بيع السلع الاستهلاكية",
+   "إصدار النقد وتنظيم السياسة النقدية",
+   "تمويل التجارة الخارجية فقط",
+   "إدارة الشركات الخاصة"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تُعتبر شركات التأمين من المؤسسات المالية:",
+  "o": [
+   "المصرفية",
+   "الإنتاجية",
+   "غير المصرفية",
+   "التجارية فقط"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "مخاطر الائتمان تعني:",
+  "o": [
+   "تقلب أسعار الأسهم",
+   "عدم قدرة المقترض على السداد",
+   "تغير سعر الصرف",
+   "ارتفاع تكاليف الإنتاج"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "البورصة تساهم في:",
+  "o": [
+   "زيادة التضخم",
+   "تجميد رؤوس الأموال",
+   "جذب الاستثمارات وتنشيط التداول",
+   "إلغاء الوساطة المالية"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من أهداف الإدارة المالية:",
+  "o": [
+   "السيولة",
+   "تحقيق الاستقرار المالي",
+   "الإنتاج",
+   "الاستثمار"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "النظام المالي يساعد في:",
+  "o": [
+   "تعطيل المدخرات",
+   "تخصيص الموارد بكفاءة",
+   "تقليل الاستثمارات",
+   "منع التداول"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الوساطة المالية تعني:",
+  "o": [
+   "بيع المنتجات الصناعية",
+   "نقل الأموال من المدخرين إلى المستثمرين",
+   "طباعة النقود",
+   "فرض الضرائب"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من أهم نواحي القصور في التحليل المالي أنه يعتمد على:",
+  "o": [
+   "البيانات المستقبلية",
+   "البيانات التاريخية",
+   "البيانات النوعية",
+   "التوقعات الاقتصادية"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يرجع القصور في المقارنة بين البنوك إلى اختلاف:",
+  "o": [
+   "حجم الفروع",
+   "السياسات المحاسبية",
+   "عدد العملاء",
+   "أساليب التسويق"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "أي من الآتي يُعد من العوامل غير المالية؟",
+  "o": [
+   "نسبة السيولة",
+   "معدل الربحية",
+   "كفاءة الإدارة",
+   "حجم الودائع"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يؤدي التضخم إلى:",
+  "o": [
+   "زيادة دقة التحليل المالي",
+   "ثبات القوة الشرائية للنقود",
+   "تشويه القيم المالية الحقيقية",
+   "إلغاء التحليل المالي"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من أوجه القصور في الاعتماد على النسب المالية فقط:",
+  "o": [
+   "تجاهل التدفقات النقدية",
+   "زيادة دقة النتائج",
+   "سهولة المقارنة",
+   "تحسين القرار المالي"
+  ],
+  "a": 0,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يختلف التحليل المالي للبنوك التجارية عن الاستثمارية بسبب اختلاف:",
+  "o": [
+   "السياسات النقدية",
+   "طبيعة النشاط وحجم المؤسسة",
+   "السياسة الائتمانية",
+   "تعليمات البنك المركزي"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يتأثر التحليل المالي بنتائج:",
+  "o": [
+   "البيئة الاقتصادية العامة",
+   "البيئة القانونية فقط",
+   "البيئة الداخلية فقط",
+   "العوامل الشخصية"
+  ],
+  "a": 0,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من وسائل الحد من نواحي القصور في التحليل المالي:",
+  "o": [
+   "تجاهل التحليل المالي",
+   "الاعتماد على النسب فقط",
+   "استخدام التحليل التنبؤي",
+   "إلغاء القوائم المالية"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يهدف دمج العوامل غير المالية مع التحليل المالي إلى:",
+  "o": [
+   "زيادة تعقيد التحليل",
+   "تقليل المخاطر",
+   "تحسين جودة القرار المالي",
+   "إلغاء التحليل التقليدي"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من نتائج تجاهل نواحي القصور في التحليل المالي:",
+  "o": [
+   "قرارات مالية رشيدة",
+   "استقرار مالي أكبر",
+   "قرارات مالية غير دقيقة",
+   "زيادة كفاءة التحليل"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يقصد بالدورة النقدية:",
+  "o": [
+   "دورة الإنتاج",
+   "حركة النقد داخل المؤسسة",
+   "دورة رأس المال",
+   "دورة المخزون"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من التدفقات النقدية الداخلة:",
+  "o": [
+   "سداد القروض",
+   "منح القروض",
+   "تحصيل الأقساط",
+   "المصروفات الإدارية"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تهدف إدارة الدورة النقدية إلى:",
+  "o": [
+   "تعظيم المخاطر",
+   "تحقيق التوازن بين السيولة والربحية",
+   "زيادة المصروفات",
+   "تقليل الإيرادات"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من مراحل الدورة النقدية:",
+  "o": [
+   "الإنتاج",
+   "التخزين",
+   "استرداد النقدية",
+   "التسويق"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تؤثر سياسة الائتمان على:",
+  "o": [
+   "الدورة النقدية",
+   "الهيكل الإداري",
+   "عدد الفروع",
+   "الموارد البشرية"
+  ],
+  "a": 0,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يمثل الفرق بين التدفقات الداخلة والخارجة:",
+  "o": [
+   "رأس المال",
+   "صافي التدفق النقدي",
+   "الأرباح",
+   "الاحتياطيات"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من مخاطر الدورة النقدية:",
+  "o": [
+   "مخاطر السيولة",
+   "مخاطر التسويق",
+   "مخاطر الإنتاج",
+   "المخاطر البيئية"
+  ],
+  "a": 0,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الإفراط في السيولة يؤدي إلى:",
+  "o": [
+   "زيادة الربحية",
+   "انخفاض الربحية",
+   "انعدام المخاطر",
+   "زيادة التكاليف الثابتة"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تبدأ الدورة النقدية عادةً بـ:",
+  "o": [
+   "تحصيل الأقساط",
+   "الحصول على النقدية",
+   "سداد الالتزامات",
+   "إعادة التوظيف"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعد الدورة النقدية مؤشرًا على:",
+  "o": [
+   "كفاءة الإدارة النقدية",
+   "عدد العملاء",
+   "حجم المؤسسة",
+   "الهيكل التنظيمي"
+  ],
+  "a": 0,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الهدف الأساسي لبيان التدفق النقدي هو:",
+  "o": [
+   "قياس الربحية",
+   "قياس السيولة",
+   "قياس الإنتاج",
+   "قياس المبيعات"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "أي من التالي يُضاف عند إعداد التدفق النقدي بالطريقة غير المباشرة؟",
+  "o": [
+   "زيادة الخصوم",
+   "الإهلاك",
+   "شراء معدات",
+   "سداد قرض"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "زيادة الدائنين تؤدي إلى:",
+  "o": [
+   "نقص النقدية",
+   "عدم التأثير",
+   "زيادة النقدية",
+   "انخفاض الربح"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "شراء أوراق مالية طويلة الأجل يُصنف ضمن:",
+  "o": [
+   "أنشطة تشغيلية",
+   "أنشطة تمويلية",
+   "أنشطة استثمارية",
+   "أنشطة إدارية"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "توزيع الأرباح النقدية يُعد:",
+  "o": [
+   "نشاطًا تشغيليًا",
+   "نشاطًا تمويليًا",
+   "نشاطًا استثماريًا",
+   "إيرادًا"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "المعادلة الصحيحة لبيان التدفق النقدي هي:",
+  "o": [
+   "الربح = الإيرادات − المصروفات",
+   "النقدية = الأصول − الخصوم",
+   "صافي التغير في النقدية = تشغيلية + استثمارية + تمويلية",
+   "رأس المال العامل = النقدية فقط"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الطريقة المباشرة تعتمد على:",
+  "o": [
+   "صافي الربح",
+   "المقبوضات والمدفوعات الفعلية",
+   "الإهلاك",
+   "رأس المال"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "إذا زادت الذمم المدينة بمبلغ 100,000 جنيه فإنها:",
+  "o": [
+   "تُضاف للتدفق",
+   "تُخصم من التدفق",
+   "لا تؤثر",
+   "تزيد الربح فقط"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "التدفق التشغيلي الموجب يشير إلى:",
+  "o": [
+   "ضعف النشاط",
+   "كفاءة النشاط الأساسي",
+   "ارتفاع الديون",
+   "خسارة محاسبية"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الفرق بين الربح والتدفق النقدي يرجع أساسًا إلى:",
+  "o": [
+   "تغير أسعار الفائدة",
+   "أساس الاستحقاق",
+   "التضخم",
+   "حجم البنك"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من الأنشطة التشغيلية:",
+  "o": [
+   "بيع أصل ثابت",
+   "إصدار أسهم",
+   "تحصيل الفوائد",
+   "شراء استثمارات طويلة الأجل"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعتمد الطريقة غير المباشرة على:",
+  "o": [
+   "المقبوضات النقدية",
+   "صافي الربح",
+   "حجم المبيعات",
+   "رأس المال"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الإهلاك في بيان التدفق النقدي:",
+  "o": [
+   "يُخصم",
+   "لا يُعالج",
+   "يُضاف مرة أخرى",
+   "يُحذف من القوائم"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من الأنشطة الاستثمارية:",
+  "o": [
+   "تحصيل الأقساط",
+   "شراء أوراق مالية طويلة الأجل",
+   "سداد المصروفات",
+   "دفع الأجور"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من الأنشطة التمويلية:",
+  "o": [
+   "بيع أصل ثابت",
+   "شراء معدات",
+   "سداد قرض طويل الأجل",
+   "تحصيل عمولات"
+  ],
+  "a": 2,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يهدف بيان التدفق النقدي إلى:",
+  "o": [
+   "إلغاء القوائم الأخرى",
+   "تقييم السيولة",
+   "تحديد الهيكل الإداري",
+   "زيادة المصروفات"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يستخدم بيان التدفق النقدي في:",
+  "o": [
+   "التسويق",
+   "التخطيط المالي",
+   "الموارد البشرية",
+   "التنظيم الإداري"
+  ],
+  "a": 1,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ }
+];;
+
+      const tfData = [
+ {
+  "q": "التخطيط المالي يقوم برفع كفاءة الأداء المالي وتحقيق الأهداف بصورة اقتصادية.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "التنظيم المالي يعني التهيؤ والاستعداد للمستقبل.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الرقابة المالية: لا يحقق التخطيط المالي أهدافه ما لم يكن قد اقترن بنظام رقابي فعال.",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من خصائص الوسطاء الماليين ارتفاع نسبة صافي حقوق الملكية لإجمالي مصادر الأموال الخاصة بالوسطاء الماليين، بينما يتمثل الشطر الصغير من تلك المصادر في التزامات مالية، وذلك على عكس قطاع الأعمال الذي يعتمد بصفة أساسية على صافي حق الملكية ولا تمثل الالتزامات المالية إلا نسبة قليلة من المصادر.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "ليست هناك خصائص معينة تميز الوسطاء الماليين عن غيرهم من المنشآت الأخرى التي تعمل في قطاع الأعمال.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تصنيف المؤسسات المالية إلى مجموعتين هما مؤسسات مالية تتلقى الودائع ومؤسسات مالية لا تتلقى الودائع.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "ينحصر دور المؤسسات المالية في تعبئة وتجميع المدخرات وتمويل القطاعات الاقتصادية المختلفة فقط.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تتركز أساليب التمويل في البنوك الإسلامية في منح القروض بأنواعها المختلفة للعملاء.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يتركز دور البنوك التجارية في تلقي الودائع ومنح القروض والاستثمار في الأوراق المالية فقط.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تقدم البنوك المتخصصة الائتمان قصير الأجل لكافة القطاعات الاقتصادية دون تفرقة مثلها مثل البنوك التجارية.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "السيولة في البنوك التجارية أخطر من السيولة في المشروعات التجارية.",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "ليس هناك فرق بين أساليب التمويل في البنوك الإسلامية وأساليب التمويل في البنوك التجارية.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "نسبة الاحتياطي القانوني عبارة عن الأموال التي تحتفظ بها البنوك التجارية لديها.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "إن أرصدة البنوك لدى البنك المركزي في إطار النسب القانونية تستحق فائدة بالأسعار السائدة.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعتبر كل الأوراق التجارية المخصومة أصولاً سائلة من وجهة نظر البنك.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعرف الأصول السائلة بأنها الأصول الصعب تحويلها إلى نقدية بسرعة وبدون تحمل خسائر.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تتركز المتطلبات التشريعية الخاصة بضبط السيولة في نسبة الاحتياطي القانوني والمفروض من البنك المركزي.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "هناك ثلاث وسائل يمكن للبنك التجاري اللجوء إليها لمقابلة احتياجات السيولة.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "ليس هناك فرق بين المفاهيم المختلفة للسيولة فكلها تعكس قابلية تحول الأصول إلى نقدية.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تتركز مصادر الدخل الرئيسية في البنك في العائد من القروض.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "لا يمكن احتساب نسبة الاحتياطي القانوني دون بيانات الأرباح والخسائر الخاصة بالبنك.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "ليس هناك فرق بين الأصول السائلة والأصول الإيرادية فكلاهما أصول تمثل استخدامات للأموال في البنوك التجارية.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "لا يمكن حساب الربحية الكلية للبنك دون بيانات الأرصدة لدى البنك المركزي.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تتعرض المؤسسات المالية المصرفية لنوعين فقط من المخاطر.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعتبر صناديق الاستثمار من الوسطاء الماليين.",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تنحصر عناصر عقد التأمين في المؤمن والمؤمن له (صاحب الوثيقة) فقط.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يقصد بمبدأ التعويض قيام المؤمن بتعويض المؤمن له من كل الخسائر التي لحقت به مهما بلغت قيمتها.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يقضي شرط النسبية في التأمين بتحمل المؤمن كل الخسائر طالما كانت في حدود مبلغ التأمين.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "هناك شروط معينة يجب توافرها في وثيقة التأمين حتى يمكن تطبيق مبدأ المشاركة.",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يتركز الشطر الأعظم من مصادر الأموال في شركات التأمين في مصادر التمويل قصيرة الأجل مثلها مثل البنوك التجارية.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تقوم شركات التأمين العامة بكل أنواع التأمين مثل الممتلكات وتأمينات المسؤولية المدنية والتأمين على الحياة.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعني عملية التأمين التزام المؤمن بدفع التعويض للمؤمن له أو المستفيد في أي وقت يراه المؤمن له مناسباً له.",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ }
+];;
+
+      const essayData = [
+ {
+  "q": "مثال 1 — ربحية البنك:<br>فيما يلي القوائم المالية لأحد البنوك التجارية في 31/12/2025 بملايين الجنيهات:<br><b>ميزانية عمومية</b><br>الأصول: نقدية وأرصدة لدى البنك المركزي 39 · أرصدة لدى البنوك الأخرى 57 · قروض وسلفيات 88 · أسهم وسندات 12 · إجمالي الأصول 196<br>الالتزامات وحقوق الملكية: حق الملكية 12 · الودائع 130 · أرصدة مستحقة للبنوك 40 · أرصدة دائنة أخرى 11 · أرباح العام المنتهي 3 · إجمالي الالتزامات وحقوق الملكية 196<br><b>حساب الأرباح والخسائر</b><br>منه: فوائد مدفوعة 11 · مصروفات عمومية وإدارية 4 · إهلاكات 1 · صافي الربح 3 · الإجمالي 19<br>له: فوائد محصلة 14 · عائد خدمات مصرفية 4 · إيرادات أخرى 1 · الإجمالي 19<br><b>المطلوب:</b> حساب هامش سعر الفائدة · انتشار سعر الفائدة · صافي الأعباء الثابتة · ربحية البنك.",
+  "s": "<b>أ- هامش سعر الفائدة</b> = (الفوائد المحصلة − الفوائد المدفوعة) ÷ إجمالي الأصول الإيرادية = (14 − 11) ÷ (88 + 12) = 3%<br><b>ب- انتشار سعر الفائدة</b> = (معدل العائد على الأصول الإيرادية) − (معدل تكلفة الأموال) = (14 ÷ (88+12)) − (11 ÷ 130) = 14% − 8.46% = 5.5%<br><b>ت- صافي الأعباء الثابتة</b> = (عائد الخدمات المصرفية + إيرادات أخرى − مصروفات إدارية وعمومية) ÷ إجمالي الأصول = ((4 + 1) − 4) ÷ 196 = 0<br><b>ث- ربحية البنك:</b><br>• معدل العائد على حقوق الملكية = (أرباح العام المنتهي) ÷ (حقوق الملكية) = 3 ÷ (12 + (2÷3)) = 3 ÷ 13.5 = 22.2%<br>• معدل العائد على إجمالي الموارد المتاحة = (صافي الربح) ÷ (حق الملكية + الودائع) = 3 ÷ (12 + (2÷3) + 130) = 3 ÷ 143.5 = 2.1%<br>• معدل العائد على الأصول = صافي الربح ÷ إجمالي الأصول = 3 ÷ 196 = 1.5%<br>• معدل التوزيعات المدفوعة = إجمالي التوزيعات ÷ صافي الربح = 0 ÷ 3 = 0",
+  "exp": "الأرقام والحل زي ما هي مكتوبة في بنك الدكتور (صفحة 7–8). دي نفس التمرين اللي د/ محمود سمّاه في إعلان المحاضرة الأخيرة «تمرين صفحة 7»."
+ },
+ {
+  "q": "مثال 2 — شركات التأمين:<br>أمّن أحد رجال الأعمال ضد السرقة على بضائع قيمتها 100000 جنيه لدى ثلاث مؤمنين، فأمّن لدى المؤمن أ بمبلغ 25000 جم، ولدى المؤمن ب بمبلغ 20000 جم، ولدى المؤمن ج بمبلغ 35000 جم.<br><b>المطلوب:</b> حساب ما يدفعه كل مؤمن وما يتحمله المؤمن له، وذلك على علم بأن الوثيقة تتضمن شرط النسبية، في الحالتين:<br>أ — سرقة ما قيمته 40000 جنيه من المخزون.<br>ب — سرقة ما قيمته 90000 جنيه من المخزون.",
+  "s": "إجمالي مبالغ التأمين = 25000 + 20000 + 35000 = 80000 جم، وقيمة البضائع 100000 جم (تأمين دون الكفاية).<br><b>أ- خسارة 40000 جم:</b><br>التعويض = الخسائر الفعلية × (مبلغ التأمين ÷ قيمة الشيء المؤمن عليه)<br>المؤمن أ = 40000 × (25000 ÷ 100000) = 10000 جم<br>المؤمن ب = 40000 × (20000 ÷ 100000) = 8000 جم<br>المؤمن ج = 40000 × (35000 ÷ 100000) = 14000 جم<br>إجمالي التعويض = 32000 جم<br>ما يتحمله المؤمن له = 40000 − 32000 = 8000 جم<br><b>ب- خسارة 90000 جم:</b><br>المؤمن أ = 90000 × (25000 ÷ 100000) = 22500 جم<br>المؤمن ب = 90000 × (20000 ÷ 100000) = 18000 جم<br>المؤمن ج = 90000 × (35000 ÷ 100000) = 31500 جم<br>إجمالي التعويض = 72000 جم<br>ما يتحمله المؤمن له = 90000 − 72000 = 18000 جم",
+  "exp": "قاعدة شرط النسبية: التعويض = الخسارة الفعلية × (مبلغ التأمين ÷ قيمة الشيء المؤمن عليه)."
+ },
+ {
+  "q": "مثال 3:<br>أمّن شخص على مصنع قيمته 10000 جنيه لدى ثلاث مؤمنين كالآتي: لدى المؤمن أ بمبلغ 5000 جم، ولدى المؤمن ب بمبلغ 3000 جم، ولدى المؤمن ج بمبلغ 2000 جم.<br><b>المطلوب:</b> احسب مبلغ التعويض الذي يدفعه كل مؤمن في الحالتين:<br>أ — هلاك المصنع بالكامل.<br>ب — هلاك جزئي للمصنع قدرت خسائره بمبلغ 5000 جنيه.",
+  "s": "قيمة المصنع 10000 = إجمالي مبالغ التأمين 10000 (تأمين كافٍ).<br><b>أ- هلاك بالكامل:</b><br>المؤمن أ = 10000 × (5000 ÷ 10000) = 5000<br>المؤمن ب = 10000 × (3000 ÷ 10000) = 3000<br>المؤمن ج = 10000 × (2000 ÷ 10000) = 2000<br>إجمالي التعويض = 10000<br><b>ب- خسارة 5000:</b><br>المؤمن أ = 5000 × (5000 ÷ 10000) = 2500<br>المؤمن ب = 5000 × (3000 ÷ 10000) = 1500<br>المؤمن ج = 5000 × (2000 ÷ 10000) = 1000<br>إجمالي التعويض = 5000 (مقدار الخسارة الفعلية)",
+  "exp": "التأمين كافٍ هنا، فالتعويض الكلي = الخسارة، وبيتوزع على المؤمنين بنسبة مبلغ تأمين كل واحد لمجموع مبالغ التأمين."
+ },
+ {
+  "q": "مثال 4 — قياس مخاطر الائتمان الخاصة بالبنك:<br>فيما يلي ميزانية أحد البنوك التجارية في 30/6/2025 بملايين الجنيهات:<br>الأصول: نقدية وأرصدة لدى البنوك 40 · قروض وسلفيات 400 · أوراق مالية عادية 30 · أوراق تجارية مخصومة (3 شهور) 20 · أصول ثابتة 10 · إجمالي الأصول 500<br>الالتزامات وحقوق الملكية: ودائع 300 · مستحق للبنوك 20 · مخصص خسائر وقروض 80 · حق الملكية 100 · إجمالي الخصوم 500<br>فإذا علمت أن إجمالي قروض الجهاز المصرفي بلغ 5000 مليون جنيه، ودرجة تركز القروض داخل الجهاز المصرفي 0.33، ومخصصات القروض 15%، ونسبة السيولة القانونية 30%.<br><b>المطلوب:</b> قياس مخاطر الائتمان الخاصة بالبنك.",
+  "s": "<b>1- درجة التركز المصرفي</b> = (قيمة القروض في البنك ÷ قيمة قروض الجهاز المصرفي)² = (400 ÷ 5000)² = (0.08)² = 0.64<br><b>2- معدل نمو القروض المصرفية</b> = (قيمة القروض خلال العام − قيمة القروض في السنة السابقة) ÷ قيمة القروض محل العام السابق — لا يمكن حسابها لعدم توافر قوائم مالية لسنتين.<br><b>3- مخصص خسائر القروض</b> = مخصص المخاطر ÷ إجمالي القروض = 80 ÷ 400 = 20%<br>بمقارنة النسبة 20% مع مخصصات القروض 15% نجد أنها أعلى من نسبة مخصصات القروض، وبالتالي تعتبر مخاطر مرتفعة وفقًا لتعليمات البنك المركزي.<br>وكلما زادت النسبة كلما كان هناك مخاطر أعلى ولم يتم الالتزام بمتطلبات البنك المركزي.",
+  "exp": "الحل زي ما هو في البنك (صفحة 11)."
+ }
+];;
+
+      // State
+      let score = parseInt(sessionStorage.getItem("fin_score_v1")) || 0;
+      let answersState =
+        JSON.parse(sessionStorage.getItem("fin_answers_v1")) || {};
+
+      function updateScore(points) {
+        score += points;
+        sessionStorage.setItem("fin_score_v1", score);
+        document.getElementById("score-counter").innerText = score;
+      }
+
+      function resetProgress() {
+        sessionStorage.clear();
+        location.reload();
+      }
+
+      function saveAnswer(qId, isCorrect, selectedStr) {
+        answersState[qId] = { correct: isCorrect, selected: selectedStr };
+        sessionStorage.setItem(
+          "fin_answers_v1",
+          JSON.stringify(answersState),
+        );
+      }
+
+      // ================= Rendering: lazy, per-card =================
+      const LABELS = ["أ", "ب", "ج", "د"];
+      const CHUNK = 6;
+      const mounted = { mcq: 0, tf: 0, essay: 0 };
+      const lists = { mcq: mcqData, tf: tfData, essay: essayData, review: [] };
+      let essayAllOpen = false;
+      let observer = null;
+
+      function typeset(nodes) {
+        if (window.MathJax && MathJax.typesetPromise) {
+          try {
+            MathJax.typesetPromise(nodes).catch(function () {});
+          } catch (e) {}
+        }
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function hintBlock(qId, hint) {
+        return (
+          '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> <span class="math-text">' +
+          (hint || "راجع القوانين المرتبطة بالسؤال.") +
+          "</span></div>"
+        );
+      }
+
+      function explanationBlock(state, isCorrect, q) {
+        if (!state) return "";
+        var tone = isCorrect
+          ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800 text-green-900 dark:text-green-300"
+          : "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300";
+        var head = isCorrect ? "✅ إجابة صحيحة" : "❌ إجابة خاطئة — الإجابة الصحيحة موضّحة بالأخضر";
+        var body = "";
+        if (q.h) {
+          body +=
+            '<p class="text-xs sm:text-sm leading-relaxed bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>ليه؟</strong> <span class="math-text">' +
+            q.h +
+            "</span></p>";
+        }
+        if (q.lec) {
+          body +=
+            '<p class="text-xs sm:text-sm leading-relaxed mt-2 bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>من المحاضرة:</strong> <span class="math-text">' +
+            q.lec +
+            "</span></p>";
+        }
+        return '<div class="mt-4 p-4 rounded-xl border ' + tone + '"><h4 class="font-bold text-sm sm:text-base mb-2">' + head + "</h4>" + body + "</div>";
+      }
+
+      // ---------- MCQ card ----------
+      function cardMCQ(idx) {
+        var q = mcqData[idx];
+        var qId = "mcq_" + idx;
+        var state = answersState[qId];
+        var optsHtml = "";
+
+        q.o.forEach(function (opt, optIdx) {
+          var isAns = optIdx === q.a;
+          var label = LABELS[optIdx] || "";
+          var btnClass =
+            "w-full text-right p-3 sm:p-4 border rounded-xl transition-all font-bold outline-none flex items-center gap-3 text-sm sm:text-base overflow-hidden ";
+          var labelClass =
+            "px-2.5 py-0.5 rounded text-xs sm:text-sm font-extrabold border shrink-0 ";
+
+          if (state) {
+            if (isAns) {
+              btnClass +=
+                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300 shadow-sm";
+              labelClass +=
+                "bg-green-200 dark:bg-green-800 border-green-300 dark:border-green-700 text-green-800 dark:text-green-100";
+            } else if (state.selected === opt) {
+              btnClass +=
+                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 line-through opacity-80";
+              labelClass +=
+                "bg-red-200 dark:bg-red-800 border-red-300 dark:border-red-700 text-red-800 dark:text-red-100";
+            } else {
+              btnClass +=
+                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+              labelClass +=
+                "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-500";
+            }
+          } else {
+            btnClass +=
+              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer";
+            labelClass +=
+              "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400";
+          }
+
+          optsHtml +=
+            '<button ' +
+            (state ? "disabled" : "") +
+            ' onclick="handleMCQ(' +
+            idx +
+            "," +
+            optIdx +
+            ')" class="' +
+            btnClass +
+            '"><span class="' +
+            labelClass +
+            '">' +
+            label +
+            '</span><span class="math-text">' +
+            opt +
+            "</span></button>";
+        });
+
+        var isCorrect = state ? state.selected === q.o[q.a] : false;
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          '<div class="flex justify-between items-start mb-4 sm:mb-5 gap-3">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-blue-500 dark:bg-blue-600 px-2.5 py-0.5 rounded-lg ml-2 text-xs sm:text-sm">' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          '<button onclick="toggleHint(\'' +
+          qId +
+          "')\" class=\"" +
+          (!q.hint || state ? "hidden" : "block") +
+          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          optsHtml +
+          "</div>" +
+          explanationBlock(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      // ---------- TF card ----------
+      function cardTF(idx) {
+        var q = tfData[idx];
+        var qId = "tf_" + idx;
+        var state = answersState[qId];
+
+        function renderBtn(isTrueBtn) {
+          var isAns = isTrueBtn === q.a;
+          var label = isTrueBtn ? "صح ✔" : "خطأ ✖";
+          var btnClass =
+            "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
+          if (state) {
+            if (isAns) {
+              btnClass +=
+                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300";
+            } else if (state.selected === isTrueBtn) {
+              btnClass +=
+                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80";
+            } else {
+              btnClass +=
+                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+            }
+          } else {
+            btnClass +=
+              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer";
+          }
+          return (
+            '<button ' +
+            (state ? "disabled" : "") +
+            ' onclick="handleTF(' +
+            idx +
+            "," +
+            isTrueBtn +
+            ')" class="' +
+            btnClass +
+            '">' +
+            label +
+            "</button>"
+          );
+        }
+
+        var isCorrect = state ? state.selected === q.a : false;
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          '<div class="flex justify-between items-start mb-4 gap-3">' +
+          '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-green-500 dark:bg-green-600 px-2 py-0.5 rounded ml-2 text-xs">' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          '<button onclick="toggleHint(\'' +
+          qId +
+          "')\" class=\"" +
+          (!q.hint || state ? "hidden" : "block") +
+          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          renderBtn(true) +
+          renderBtn(false) +
+          "</div>" +
+          explanationBlock(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      // ---------- Essay card ----------
+      function cardEssay(idx) {
+        var q = essayData[idx];
+        var qId = "essay_" + idx;
+        var state = answersState[qId];
+        var open = !!state || essayAllOpen;
+
+        var answer = "";
+        if (open) {
+          answer =
+            '<div id="sol-' +
+            qId +
+            '" class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl mt-4">' +
+            '<h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">الإجابة</h4>' +
+            '<div class="answer-box essay-text text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
+            q.s +
+            "</div>" +
+            (q.exp
+              ? '<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700"><h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-2">الشرح</h4><div class="answer-box essay-text text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
+                q.exp +
+                "</div></div>"
+              : "") +
+            "</div>";
+        }
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 sm:p-8 border-r-4 border-blue-500 border-y border-l border-slate-200 dark:border-slate-700 dark:border-r-blue-500">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose mb-5">' +
+          '<span class="text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded text-xs ml-2 border border-blue-100 dark:border-blue-800">سؤال ' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          (open
+            ? ""
+            : '<button onclick="showEssay(' +
+              idx +
+              ')" class="w-full bg-slate-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-400 font-bold py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-600 text-sm sm:text-base">إظهار الإجابة</button>') +
+          answer +
+          "</div>"
+        );
+      }
+
+      function cardFor(tab, idx) {
+        var out = tab === "mcq" ? cardMCQ(idx) : tab === "tf" ? cardTF(idx) : cardEssay(idx);
+        var badge = '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">📘 من بنك الدكتور</span></div>';
+        return out.replace(/(<div id="card-[^"]+"[^>]*>)/, '$1' + badge);
+      }
+
+      // ---------- Lazy mounting ----------
+      function ensureObserver() {
+        if (!observer) {
+          observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var id = e.target.id || "";
+                var tab = id.replace("sentinel-", "");
+                if (lists[tab]) {
+                  observer.unobserve(e.target);
+                  appendChunk(tab);
+                }
+              });
+            },
+            { rootMargin: "900px 0px" },
+          );
+        }
+        return observer;
+      }
+
+      function appendChunk(tab) {
+        var data = lists[tab];
+        var container = document.getElementById(tab + "-container");
+        var start = mounted[tab];
+        if (!container || start >= data.length) return;
+        var end = Math.min(start + CHUNK, data.length);
+        var html = "";
+        for (var i = start; i < end; i++) html += cardFor(tab, i);
+
+        var sentinel = document.getElementById("sentinel-" + tab);
+        if (sentinel) sentinel.remove();
+        container.insertAdjacentHTML("beforeend", html);
+        mounted[tab] = end;
+
+        var nodes = Array.prototype.slice.call(container.children, start, end);
+        typeset(nodes);
+
+        if (end < data.length) {
+          var s = document.createElement("div");
+          s.id = "sentinel-" + tab;
+          s.className =
+            "h-1 w-full " + (tab === "tf" ? "col-span-full" : "");
+          container.appendChild(s);
+          ensureObserver().observe(s);
+        }
+      }
+
+      function mountTab(tab) {
+        if (mounted[tab] > 0) return;
+        appendChunk(tab);
+      }
+
+      function refreshCard(tab, idx) {
+        var qId = tab + "_" + idx;
+        var el = document.getElementById("card-" + qId);
+        if (!el) return;
+        var tmp = document.createElement("div");
+        tmp.innerHTML = cardFor(tab, idx);
+        var fresh = tmp.firstElementChild;
+        el.replaceWith(fresh);
+        typeset([fresh]);
+      }
+
+      // ---------- Interaction ----------
+      function handleMCQ(idx, optIdx) {
+        var q = mcqData[idx];
+        var qId = "mcq_" + idx;
+        if (answersState[qId]) return;
+        var isCorrect = optIdx === q.a;
+        saveAnswer(qId, isCorrect, q.o[optIdx]);
+        if (isCorrect) updateScore(5);
+        refreshCard("mcq", idx);
+      }
+
+      function handleTF(idx, val) {
+        var q = tfData[idx];
+        var qId = "tf_" + idx;
+        if (answersState[qId]) return;
+        var isCorrect = val === q.a;
+        saveAnswer(qId, isCorrect, val);
+        if (isCorrect) updateScore(5);
+        refreshCard("tf", idx);
+      }
+
+      function showEssay(idx) {
+        var qId = "essay_" + idx;
+        saveAnswer(qId, true, "viewed");
+        refreshCard("essay", idx);
+      }
+
+      function revealAllEssays() {
+        essayAllOpen = !essayAllOpen;
+        var btn = document.getElementById("essay-reveal-all");
+        if (btn) btn.innerText = essayAllOpen ? "إخفاء كل الإجابات" : "إظهار كل الإجابات";
+        for (var i = 0; i < mounted.essay; i++) refreshCard("essay", i);
+      }
+
+
+      function jumpTo(tab, idx) {
+        switchTab(tab);
+        var guard = 0;
+        while (mounted[tab] <= idx && guard++ < 80) appendChunk(tab);
+        setTimeout(function () {
+          var el = document.getElementById("card-" + tab + "_" + idx);
+          if (el) {
+            el.scrollIntoView({ block: "center" });
+            el.classList.add("ring-4", "ring-blue-400");
+            setTimeout(function () { el.classList.remove("ring-4", "ring-blue-400"); }, 2500);
+          }
+        }, 200);
+      }
+
+      function toggleHint(qId) {
+        var el = document.getElementById("hint-" + qId);
+        if (el) el.classList.toggle("hidden");
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        var t = document.getElementById("tab-" + tabId);
+        if (t) t.classList.add("active");
+        document.querySelectorAll(".tab-content").forEach(function (c) {
+          c.classList.add("hidden");
+        });
+        var c = document.getElementById("content-" + tabId);
+        if (c) c.classList.remove("hidden");
+        if (lists[tabId]) mountTab(tabId);
+      }
+
+      // ---------- Init ----------
+      function initCounts() {
+        var set = function (id, n) {
+          var el = document.getElementById(id);
+          if (el) el.innerText = el.innerText.replace(/\(\d+\)/, "(" + n + ")");
+        };
+        set("tab-mcq", mcqData.length);
+        set("tab-tf", tfData.length);
+        set("tab-essay", essayData.length);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("score-counter").innerText = score;
+        initCounts();
+        mountTab("mcq");
+      });
+
+    </script>
+  </body>
+</html>
