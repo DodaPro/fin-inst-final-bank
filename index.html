@@ -230,6 +230,20 @@
         >
           مقالي (15)
         </button>
+        <button
+          onclick="switchTab('finaltf')"
+          id="tab-finaltf"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          🆕 نهاية الترم: صح/خطأ (34)
+        </button>
+        <button
+          onclick="switchTab('finalmcq')"
+          id="tab-finalmcq"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          🆕 نهاية الترم: اختياري (27)
+        </button>
       </div>
     </nav>
 
@@ -262,6 +276,28 @@
         <div id="essay-container" class="space-y-6"></div>
       </section>
 
+
+      <section id="content-finaltf" class="tab-content hidden">
+        <div class="mb-5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 p-3 sm:p-4">
+          <div class="font-extrabold text-indigo-800 dark:text-indigo-200 text-sm sm:text-base">🆕 بنك نهاية الترم — صح/خطأ (34)</div>
+          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-200/80 mt-1 leading-relaxed">
+            ده بنك نهاية الفصل الدراسي الأول اللي الدكتور نزّله في كلاسروم المادة 15/12 («بنك الاسئلة ادارة مؤسسات مالية وتمويل نهايه الفصل الدراسى الاول»). منفصل عن بنك الميد ترم اللي في التابات اللي فوق — مفيش سؤال متكرر بينهم. الإجابات كلها من ملف الدكتور نفسه.
+          </p>
+          <button onclick="resetFinalBlock()" class="mt-3 bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm hover:bg-indigo-100 dark:hover:bg-slate-700 transition">🔄 تصفير بلوك نهاية الترم</button>
+        </div>
+        <div id="finaltf-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
+      </section>
+
+      <section id="content-finalmcq" class="tab-content hidden">
+        <div class="mb-5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 p-3 sm:p-4">
+          <div class="font-extrabold text-indigo-800 dark:text-indigo-200 text-sm sm:text-base">🆕 بنك نهاية الترم — اختياري (27)</div>
+          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-200/80 mt-1 leading-relaxed">
+            نفس بنك نهاية الفصل الدراسي الأول (15/12) — الجزء الاختياري. تخطيط رأسمالي، تكلفة رأس المال وWACC، موازنات، فترة الاسترداد وNPV، تحليل مالي، هيكل تمويل. الإجابات من ملف الدكتور.
+          </p>
+          <button onclick="resetFinalBlock()" class="mt-3 bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm hover:bg-indigo-100 dark:hover:bg-slate-700 transition">🔄 تصفير بلوك نهاية الترم</button>
+        </div>
+        <div id="finalmcq-container" class="space-y-4 sm:space-y-6"></div>
+      </section>
 
       <section id="content-review" class="tab-content hidden">
       </section>
@@ -1223,6 +1259,216 @@
  }
 ];;
 
+
+      // ================= بنك نهاية الترم (بلوك منفصل) =================
+      const finalTF = [
+        {"q": "التخطيط الرأسمالي يهتم بقرارات الاستثمار قصيرة الأجل فقط", "a": false, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "تعتمد قرارات التخطيط الرأسمالي على التدفقات النقدية وليس الأرباح المحاسبية", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "تكلفة رأس المال تمثل معدل الخصم المستخدم في تقييم المشروعات الرأسمالية", "a": true, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "تساعد الميزانية التقديرية في الرقابة على الأداء", "a": true, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "الميزانية المرنة لا تتغير بتغير حجم النشاط", "a": false, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "تمثل تكلفة رأس المال الحد الأدنى للعائد المطلوب على الاستثمار", "a": true, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "المخاطر عنصر أساسي في التقييم الاستثماري", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "تقييم المشروعات غير مهم في المؤسسات المالية", "a": false, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "يهدف التحليل المالي إلى دعم اتخاذ القرار", "a": true, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "الميزانية التقديرية خطة مالية تُعد لفترة مستقبلية", "a": true, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "تُعد الميزانية التقديرية بعد انتهاء الفترة المالية", "a": false, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "فترة الاسترداد من الأساليب التي لا تراعي قيمة النقود عبر الزمن", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "التحليل المالي مهم بشكل خاص للمؤسسات المصرفية", "a": true, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "فوائد الديون لا تؤثر على الوعاء الضريبي", "a": false, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "تُعد الأرباح المحتجزة مصدر تمويل داخلي", "a": true, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "ترتبط قرارات التخطيط الرأسمالي باستثمارات كبيرة يصعب التراجع عنها", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "المتابعة والرقابة من مراحل عملية التخطيط الرأسمالي", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "يهدف تقييم المشروعات إلى المفاضلة بين البدائل الاستثمارية", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "الأساليب التقليدية في التحليل المالي أدق من الحديثة", "a": false, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "يعتمد التحليل المالي على القوائم المالية فقط", "a": false, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "قائمة الدخل تعكس المركز المالي في لحظة زمنية معينة", "a": false, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "تكلفة الأسهم العادية ثابتة ومحددة مسبقًا", "a": false, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "ضعف التنسيق بين الإدارات يؤثر على دقة الميزانية", "a": true, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "الميزانية الشاملة تضم جميع الميزانيات الفرعية", "a": true, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "تكلفة رأس المال تُستخدم كمعدل خصم", "a": true, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "زيادة المخاطر تؤدي إلى انخفاض تكلفة رأس المال", "a": false, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "الأسهم الممتازة تمنح حق التصويت دائمًا", "a": false, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "هيكل رأس المال يؤثر على تكلفة رأس المال", "a": true, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "لا تتأثر قرارات التخطيط الرأسمالي بدرجة عدم التأكد", "a": false, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "التخطيط الرأسمالي يسهم في تعظيم قيمة المؤسسة", "a": true, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "فترة الاسترداد تراعي القيمة الزمنية للنقود", "a": false, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "تمويل الأصول يشمل فقط الأصول الثابتة", "a": false, "hint": "من موضوع: بنك نهاية الترم"},
+        {"q": "تنويع محفظة القروض يقلل من مخاطر الائتمان", "a": true, "hint": "من موضوع: إدارة الائتمان"},
+        {"q": "تكلفة الديون بعد الضريبة أقل من قبل الضريبة", "a": true, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"}
+      ];
+
+      const finalMCQ = [
+        {"q": "تكلفة رأس المال تعبر عن:", "o": ["الربح المحاسبي", "الحد الأدنى للعائد المطلوب", "الإيرادات", "صافي الربح"], "a": 1, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "تكلفة الديون بعد الضريبة تساوي:", "o": ["سعر الفائدة", "سعر الفائدة + الضريبة", "سعر الفائدة × (1 − الضريبة)", "سعر الفائدة ÷ الضريبة"], "a": 2, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "أي مما يلي يستخدم في تقييم المشروعات؟", "o": ["معدل التضخم", "WACC", "سعر الصرف", "الربح المحاسبي"], "a": 1, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "زيادة المخاطر تؤدي إلى:", "o": ["انخفاض العائد المطلوب", "ثبات العائد", "زيادة تكلفة رأس المال", "إلغاء الاستثمار"], "a": 2, "hint": "من موضوع: المخاطر"},
+        {"q": "WACC يعتمد على:", "o": ["تكلفة مصدر واحد", "الوزن النسبي لكل مصدر", "الأرباح فقط", "السيولة فقط"], "a": 1, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "الهدف الأساسي من تحليل البيانات المالية هو:", "o": ["إعداد القوائم", "تسجيل العمليات", "دعم اتخاذ القرار", "حساب الضرائب"], "a": 2, "hint": "من موضوع: بنك نهاية الترم"},
+        {"q": "التخطيط الرأسمالي يعني:", "o": ["إدارة النقدية اليومية", "تقييم الاستثمارات طويلة الأجل", "إعداد القوائم المالية", "التخطيط قصير الأجل"], "a": 1, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "أي مما يلي يُعد استثمارًا رأسماليًا؟", "o": ["شراء مخزون", "سداد موردين", "شراء آلات ومعدات", "دفع أجور"], "a": 2, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "الميزانية التي تُعد على أساس مستوى نشاط واحد تسمى:", "o": ["المرنة", "الشاملة", "الثابتة", "التشغيلية"], "a": 2, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "مرحلة تقدير التدفقات النقدية تهدف إلى:", "o": ["حساب الأرباح", "تحديد التدفقات الفعلية المتوقعة", "إعداد القوائم", "قياس التكاليف التاريخية"], "a": 1, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "من معوقات إعداد الميزانية التقديرية:", "o": ["دقة التقديرات", "توفر البيانات", "التغيرات الاقتصادية المفاجئة", "التنسيق الجيد"], "a": 2, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "الميزانية التقديرية المالية تركز على:", "o": ["الجوانب التشغيلية فقط", "الجوانب المالية والنقدية", "الموارد البشرية", "الهيكل التنظيمي"], "a": 1, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "أي مما يلي يُعد من الأساليب الحديثة؟", "o": ["العائد المحاسبي", "فترة الاسترداد", "NPV", "المتوسط الحسابي"], "a": 2, "hint": "من موضوع: بنك نهاية الترم"},
+        {"q": "العلاقة بين التخطيط الرأسمالي والتخطيط المالي طويل الأجل هي:", "o": ["لا توجد علاقة", "التخطيط الرأسمالي جزء منه", "التخطيط المالي تابع له", "متناقضان"], "a": 1, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "تستخدم تكلفة رأس المال في:", "o": ["تسجيل العمليات", "إعداد القوائم", "خصم التدفقات النقدية", "حساب الضرائب"], "a": 2, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "أي من التالي يُعد مصدر تمويل داخلي؟", "o": ["القروض", "السندات", "الأسهم", "الأرباح المحتجزة"], "a": 3, "hint": "من موضوع: بنك نهاية الترم"},
+        {"q": "الأسهم الممتازة تتميز بـ:", "o": ["عائد متغير", "عائد ثابت نسبيًا", "عدم وجود عائد", "حق تصويت دائم"], "a": 1, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "تكلفة الأرباح المحتجزة تُعد:", "o": ["صفر", "أعلى من الأسهم العادية", "مساوية لتكلفة الأسهم العادية", "أقل من تكلفة الديون"], "a": 2, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "الهيكل التمويلي يعني:", "o": ["توزيع الأرباح", "مصادر رأس المال المستخدمة", "الإيرادات", "المصروفات"], "a": 1, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "الهدف الأساسي من حساب تكلفة رأس المال هو:", "o": ["زيادة الديون", "تعظيم قيمة المؤسسة", "تخفيض الأرباح", "زيادة الضرائب"], "a": 1, "hint": "من موضوع: تكلفة رأس المال وهيكل التمويل"},
+        {"q": "أي القوائم التالية توضح التدفقات النقدية؟", "o": ["قائمة الدخل", "قائمة المركز المالي", "قائمة التدفقات النقدية", "قائمة التغير في حقوق الملكية"], "a": 2, "hint": "من موضوع: التحليل المالي والقوائم"},
+        {"q": "الهدف الرئيسي من إدارة الائتمان هو:", "o": ["زيادة عدد العملاء", "تحقيق التوازن بين العائد والمخاطر", "تقليل الودائع", "زيادة المصروفات"], "a": 1, "hint": "من موضوع: إدارة الائتمان"},
+        {"q": "الميزانية التقديرية هي:", "o": ["تقرير عن الماضي", "خطة مالية مستقبلية", "قائمة مالية ختامية", "كشف حساب"], "a": 1, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "الهدف الأساسي من التخطيط الرأسمالي هو:", "o": ["زيادة المبيعات", "تعظيم قيمة المؤسسة", "تقليل عدد العاملين", "زيادة المصروفات"], "a": 1, "hint": "من موضوع: التخطيط الرأسمالي وتقييم المشروعات"},
+        {"q": "الميزانية الشاملة تعبر عن:", "o": ["نشاط واحد فقط", "الخطة العامة للمؤسسة", "المصروفات فقط", "الإيرادات"], "a": 1, "hint": "من موضوع: الموازنات التقديرية"},
+        {"q": "المخاطر تعني:", "o": ["التأكد", "انعدام العائد", "عدم التأكد من النتائج", "زيادة الأرباح"], "a": 2, "hint": "من موضوع: المخاطر"},
+        {"q": "أي الأساليب التالية لا يراعي القيمة الزمنية للنقود؟", "o": ["NPV", "IRR", "فترة الاسترداد", "دليل الربحية"], "a": 2, "hint": "من موضوع: بنك نهاية الترم"}
+      ];
+
+      function finalAnswerText(q) {
+        if (q.o) return LABELS[q.a] + ") " + q.o[q.a];
+        return q.a ? "صح ✔" : "خطأ ✖";
+      }
+
+      function finalFeedback(state, isCorrect, q) {
+        if (!state) return "";
+        var tone = isCorrect
+          ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800 text-green-900 dark:text-green-300"
+          : "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300";
+        var head = isCorrect
+          ? "✅ إجابة صحيحة"
+          : "❌ إجابة خاطئة — الإجابة الصحيحة موضّحة بالأخضر";
+        return (
+          '<div class="mt-4 p-4 rounded-xl border ' + tone + '">' +
+          '<h4 class="font-bold text-sm sm:text-base mb-2">' + head + "</h4>" +
+          '<p class="text-xs sm:text-sm leading-relaxed bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>الإجابة:</strong> <span class="math-text">' + finalAnswerText(q) + "</span></p>" +
+          '<p class="text-[11px] mt-2 opacity-80">الإجابة من بنك الدكتور نفسه (الملف المنشور في كلاسروم المادة 15/12).</p>' +
+          "</div>"
+        );
+      }
+
+      function finalBadge() {
+        return '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">🆕 بنك نهاية الترم</span></div>';
+      }
+
+      function cardFinalTF(idx) {
+        var q = finalTF[idx];
+        var qId = "finaltf_" + idx;
+        var state = answersState[qId];
+
+        function renderBtn(isTrueBtn) {
+          var isAns = isTrueBtn === q.a;
+          var label = isTrueBtn ? "صح ✔" : "خطأ ✖";
+          var btnClass =
+            "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
+          if (state) {
+            if (isAns) {
+              btnClass += "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300";
+            } else if (state.selected === isTrueBtn) {
+              btnClass += "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80";
+            } else {
+              btnClass += "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+            }
+          } else {
+            btnClass += "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer";
+          }
+          return '<button ' + (state ? "disabled" : "") + ' onclick="handleFinalTF(' + idx + "," + isTrueBtn + ')" class="' + btnClass + '">' + label + "</button>";
+        }
+
+        var isCorrect = state ? state.selected === q.a : false;
+
+        return (
+          '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          finalBadge() +
+          '<div class="flex justify-between items-start mb-4 gap-3">' +
+          '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-indigo-500 dark:bg-indigo-600 px-2 py-0.5 rounded ml-2 text-xs">' + (idx + 1) + "</span> " +
+          '<span class="math-text">' + q.q + "</span></h3>" +
+          '<button onclick="toggleHint(&#39;' + qId + '&#39;)" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + renderBtn(true) + renderBtn(false) + "</div>" +
+          finalFeedback(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      function cardFinalMCQ(idx) {
+        var q = finalMCQ[idx];
+        var qId = "finalmcq_" + idx;
+        var state = answersState[qId];
+        var optsHtml = "";
+
+        q.o.forEach(function (opt, optIdx) {
+          var isAns = optIdx === q.a;
+          var label = LABELS[optIdx] || "";
+          var btnClass = "w-full text-right p-3 sm:p-4 border rounded-xl transition-all font-bold outline-none flex items-center gap-3 text-sm sm:text-base overflow-hidden ";
+          var labelClass = "px-2.5 py-0.5 rounded text-xs sm:text-sm font-extrabold border shrink-0 ";
+          if (state) {
+            if (isAns) {
+              btnClass += "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300 shadow-sm";
+              labelClass += "bg-green-200 dark:bg-green-800 border-green-300 dark:border-green-700 text-green-800 dark:text-green-100";
+            } else if (state.selected === opt) {
+              btnClass += "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 line-through opacity-80";
+              labelClass += "bg-red-200 dark:bg-red-800 border-red-300 dark:border-red-700 text-red-800 dark:text-red-100";
+            } else {
+              btnClass += "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+              labelClass += "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-500";
+            }
+          } else {
+            btnClass += "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer";
+            labelClass += "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400";
+          }
+          optsHtml += '<button ' + (state ? "disabled" : "") + ' onclick="handleFinalMCQ(' + idx + "," + optIdx + ')" class="' + btnClass + '"><span class="' + labelClass + '">' + label + '</span><span class="math-text">' + opt + "</span></button>";
+        });
+
+        var isCorrect = state ? state.selected === q.o[q.a] : false;
+
+        return (
+          '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          finalBadge() +
+          '<div class="flex justify-between items-start mb-4 sm:mb-5 gap-3">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-indigo-500 dark:bg-indigo-600 px-2.5 py-0.5 rounded-lg ml-2 text-xs sm:text-sm">' + (idx + 1) + "</span> " +
+          '<span class="math-text">' + q.q + "</span></h3>" +
+          '<button onclick="toggleHint(&#39;' + qId + '&#39;)" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + optsHtml + "</div>" +
+          finalFeedback(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      function handleFinalTF(idx, val) {
+        var q = finalTF[idx];
+        var qId = "finaltf_" + idx;
+        if (answersState[qId]) return;
+        saveAnswer(qId, val === q.a, val);
+        refreshCard("finaltf", idx);
+      }
+
+      function handleFinalMCQ(idx, optIdx) {
+        var q = finalMCQ[idx];
+        var qId = "finalmcq_" + idx;
+        if (answersState[qId]) return;
+        saveAnswer(qId, optIdx === q.a, q.o[optIdx]);
+        refreshCard("finalmcq", idx);
+      }
+
+      function resetFinalBlock() {
+        Object.keys(answersState).forEach(function (k) {
+          if (k.indexOf("finaltf_") === 0 || k.indexOf("finalmcq_") === 0) delete answersState[k];
+        });
+        sessionStorage.setItem("fin_answers_v1", JSON.stringify(answersState));
+        ["finaltf", "finalmcq"].forEach(function (t) {
+          for (var i = 0; i < mounted[t]; i++) refreshCard(t, i);
+        });
+      }
+
       // State
       let score = parseInt(sessionStorage.getItem("fin_score_v1")) || 0;
       let answersState =
@@ -1250,8 +1496,8 @@
       // ================= Rendering: lazy, per-card =================
       const LABELS = ["أ", "ب", "ج", "د"];
       const CHUNK = 6;
-      const mounted = { mcq: 0, tf: 0, essay: 0 };
-      const lists = { mcq: mcqData, tf: tfData, essay: essayData, review: [] };
+      const mounted = { mcq: 0, tf: 0, essay: 0, finaltf: 0, finalmcq: 0 };
+      const lists = { mcq: mcqData, tf: tfData, essay: essayData, finaltf: finalTF, finalmcq: finalMCQ, review: [] };
       let essayAllOpen = false;
       let observer = null;
 
@@ -1507,6 +1753,8 @@ var answer = "";
       }
 
       function cardFor(tab, idx) {
+        if (tab === "finaltf") return cardFinalTF(idx);
+        if (tab === "finalmcq") return cardFinalMCQ(idx);
         var out = tab === "mcq" ? cardMCQ(idx) : tab === "tf" ? cardTF(idx) : cardEssay(idx);
         var badge = '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">📘 من بنك الدكتور</span></div>';
         return out.replace(/(<div id="card-[^"]+"[^>]*>)/, '$1' + badge);
