@@ -1333,6 +1333,12 @@
         return q.a ? "صح ✔" : "خطأ ✖";
       }
 
+      function finalHint(qId, hint) {
+        return (
+          '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> ' + (hint || "") + "</div>"
+        );
+      }
+
       function finalFeedback(state, isCorrect, q) {
         if (!state) return "";
         var tone = isCorrect
@@ -1344,7 +1350,7 @@
         return (
           '<div class="mt-4 p-4 rounded-xl border ' + tone + '">' +
           '<h4 class="font-bold text-sm sm:text-base mb-2">' + head + "</h4>" +
-          '<p class="text-xs sm:text-sm leading-relaxed bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>الإجابة:</strong> <span class="math-text">' + finalAnswerText(q) + "</span></p>" +
+          '<p class="text-xs sm:text-sm leading-relaxed bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>الإجابة:</strong> ' + finalAnswerText(q) + "</p>" +
           '<p class="text-[11px] mt-2 opacity-80">الإجابة من بنك الدكتور نفسه (الملف المنشور في كلاسروم المادة 15/12).</p>' +
           "</div>"
         );
@@ -1389,7 +1395,7 @@
           '<span class="math-text">' + q.q + "</span></h3>" +
           '<button onclick="toggleHint(&#39;' + qId + '&#39;)" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
           "</div>" +
-          hintBlock(qId, q.hint) +
+          finalHint(qId, q.hint) +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + renderBtn(true) + renderBtn(false) + "</div>" +
           finalFeedback(state, isCorrect, q) +
           "</div>"
@@ -1436,7 +1442,7 @@
           '<span class="math-text">' + q.q + "</span></h3>" +
           '<button onclick="toggleHint(&#39;' + qId + '&#39;)" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
           "</div>" +
-          hintBlock(qId, q.hint) +
+          finalHint(qId, q.hint) +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + optsHtml + "</div>" +
           finalFeedback(state, isCorrect, q) +
           "</div>"
