@@ -190,7 +190,7 @@
           <p
             class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"
           >
-            الفاينل · د. محمود نبيل · محاضرات 9–11 + تمرين صفحة 7
+            الفاينل · د. محمود نبيل · بنك الأسئلة: صح/خطأ + اختياري + مقالي
           </p>
         </div>
         <div class="flex items-center gap-1 sm:gap-3">
@@ -222,1579 +222,93 @@
       </div>
     </header>
 
-    <!-- Navigation -->
+        <!-- Navigation -->
     <nav
       class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-sm overflow-x-auto sticky top-[52px] sm:top-[60px] z-40 border-b border-slate-200 dark:border-slate-700 transition-colors"
     >
       <div class="max-w-7xl mx-auto flex whitespace-nowrap px-1">
-        <button
-          onclick="switchTab('mcq')"
-          id="tab-mcq"
-          class="tab-btn active flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
-        >
-          اختياري (47)
-        </button>
-        <button
-          onclick="switchTab('tf')"
-          id="tab-tf"
-          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
-        >
-          صح وخطأ (32)
-        </button>
-        <button
-          onclick="switchTab('essay')"
-          id="tab-essay"
-          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
-        >
-          مقالي (16)
-        </button>
-        <button
-          onclick="switchTab('finaltf')"
-          id="tab-finaltf"
-          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
-        >
-          🆕 نهاية الترم: صح/خطأ (34)
-        </button>
-        <button
-          onclick="switchTab('finalmcq')"
-          id="tab-finalmcq"
-          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
-        >
-          🆕 نهاية الترم: اختياري (27)
-        </button>
-        <button
-          onclick="switchTab('laws')"
-          id="tab-laws"
-          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
-        >
-          📐 القوانين وإزاي تحل
-        </button>
+        <button onclick="switchTab('tf')" id="tab-tf" class="tab-btn active flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent">صح/خطأ (34)</button>
+        <button onclick="switchTab('mcq')" id="tab-mcq" class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent">اختياري (27)</button>
+        <button onclick="switchTab('essay')" id="tab-essay" class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent">مقالي (8)</button>
+        <button onclick="switchTab('laws')" id="tab-laws" class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent">📐 القوانين وإزاي تحل</button>
       </div>
     </nav>
-
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
-      <section id="content-mcq" class="tab-content block">
-        <div id="mcq-container" class="space-y-4 sm:space-y-6"></div>
+
+      <section id="content-tf" class="tab-content block">
+        <div class="mb-5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 p-3 sm:p-4">
+          <div class="font-extrabold text-indigo-800 dark:text-indigo-200 text-sm sm:text-base">صح/خطأ (34) — من ملف بنك الدكتور</div>
+          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-200/80 mt-1 leading-relaxed">الأسئلة بنص ملف البنك اللي بعته وبنفس ترتيبه، والإجابة من التظليل (الخط اللي تحت الإجابة) في نفس الملف.</p>
+        </div>
+        <div id="tf-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
       </section>
 
-      <section id="content-tf" class="tab-content hidden">
-        <div
-          id="tf-container"
-          class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
-        ></div>
+      <section id="content-mcq" class="tab-content hidden">
+        <div class="mb-5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 p-3 sm:p-4">
+          <div class="font-extrabold text-indigo-800 dark:text-indigo-200 text-sm sm:text-base">اختياري (27) — من ملف بنك الدكتور</div>
+          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-200/80 mt-1 leading-relaxed">الأسئلة بنص ملف البنك اللي بعته وبنفس ترتيبه، والإجابة من التظليل (الخط اللي تحت الإجابة) في نفس الملف.</p>
+        </div>
+        <div id="mcq-container" class="space-y-4 sm:space-y-6"></div>
       </section>
 
       <section id="content-essay" class="tab-content hidden">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-            التمارين العملية (مثال 1 لـ 4) ببياناتها وحلولها، و12 سؤال نظري: 11 من بنك الميد ترم (صفحة 12 لـ 18) + سؤال «أهمية بيان التدفق النقدي» من بنك نهاية الترم 15/12 — كلهم بنص الدكتور وإجابته زي ما هي.
+            مقالي نظري (7 أسئلة) + التمرين العملي (ربحية البنك) — بنص الدكتور وإجابته زي ما هي في الملف، وبنفس ترتيبه.
           </p>
-          <button
-            onclick="revealAllEssays()"
-            id="essay-reveal-all"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition"
-          >
-            إظهار كل الإجابات
-          </button>
+          <button onclick="revealAllEssays()" id="essay-reveal-all" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition">إظهار كل الإجابات</button>
         </div>
         <div id="essay-container" class="space-y-6"></div>
       </section>
 
-
-      <section id="content-finaltf" class="tab-content hidden">
-        <div class="mb-5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 p-3 sm:p-4">
-          <div class="font-extrabold text-indigo-800 dark:text-indigo-200 text-sm sm:text-base">🆕 بنك نهاية الترم — صح/خطأ (34)</div>
-          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-200/80 mt-1 leading-relaxed">
-            ده بنك نهاية الفصل الدراسي الأول اللي الدكتور نزّله في كلاسروم المادة 15/12 («بنك الاسئلة ادارة مؤسسات مالية وتمويل نهايه الفصل الدراسى الاول»). منفصل عن بنك الميد ترم اللي في التابات اللي فوق — مفيش سؤال متكرر بينهم. الإجابات كلها من ملف الدكتور نفسه.
-          </p>
-          <button onclick="resetFinalBlock()" class="mt-3 bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm hover:bg-indigo-100 dark:hover:bg-slate-700 transition">🔄 تصفير بلوك نهاية الترم</button>
-        </div>
-        <div id="finaltf-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
-      </section>
-
-      <section id="content-finalmcq" class="tab-content hidden">
-        <div class="mb-5 rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 p-3 sm:p-4">
-          <div class="font-extrabold text-indigo-800 dark:text-indigo-200 text-sm sm:text-base">🆕 بنك نهاية الترم — اختياري (27)</div>
-          <p class="text-xs sm:text-sm text-indigo-900/80 dark:text-indigo-200/80 mt-1 leading-relaxed">
-            نفس بنك نهاية الفصل الدراسي الأول (15/12) — الجزء الاختياري. تخطيط رأسمالي، تكلفة رأس المال وWACC، موازنات، فترة الاسترداد وNPV، تحليل مالي، هيكل تمويل. الإجابات من ملف الدكتور.
-          </p>
-          <button onclick="resetFinalBlock()" class="mt-3 bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm hover:bg-indigo-100 dark:hover:bg-slate-700 transition">🔄 تصفير بلوك نهاية الترم</button>
-        </div>
-        <div id="finalmcq-container" class="space-y-4 sm:space-y-6"></div>
-      </section>
-
-
       <section id="content-laws" class="tab-content hidden">
         <div class="mb-8 text-center">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-900 dark:text-blue-300 mb-3">القوانين وإزاي تحل</h2>
-          <p class="text-slate-600 dark:text-slate-400 font-medium text-sm sm:text-base">أول حاجة كارت التعارضات، بعدها ١٤ كارت لكل موضوع: القاعدة، والخطوات، وإمتى تختار إيه</p>
+          <p class="text-slate-600 dark:text-slate-400 font-medium text-sm sm:text-base">أول حاجة كارت التعارضات، بعدها ٩ كروت للمواضيع اللي عليها أسئلة في البنك ده: القاعدة، والخطوات، وإمتى تختار إيه</p>
         </div>
-        
-<div class="bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-300 dark:border-amber-700 rounded-2xl p-4 sm:p-5 mb-8">
-  <h3 class="text-base sm:text-lg font-extrabold text-amber-900 dark:text-amber-200 mb-2">⚠️ كارت التعارضات — بين ملفات الدكتور وبعضها</h3>
-  <p class="text-xs sm:text-sm font-bold text-amber-900/90 dark:text-amber-200/90 mb-3">مفيش ولا سؤال إجابته اتعارضت بين ملفات الدكتور. اللي تحت ملاحظات على ملفات الدكتور نفسها، وكلها مش مؤثرة على الإجابة:</p>
+        <div class="bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-300 dark:border-amber-700 rounded-2xl p-4 sm:p-5 mb-8">
+  <h3 class="text-base sm:text-lg font-extrabold text-amber-900 dark:text-amber-200 mb-2">⚠️ كارت التعارضات — على ملف البنك نفسه</h3>
+  <p class="text-xs sm:text-sm font-bold text-amber-900/90 dark:text-amber-200/90 mb-3">مفيش ولا سؤال إجابته مش واضحة. اللي تحت ملاحظة واحدة على ملف الدكتور نفسه، ومش مؤثرة على الإجابة:</p>
   <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-100">
-    <li><b>سؤال مقالي متكرر في بنك نهاية الترم:</b> «كيف يؤثر التمويل على الأداء؟» مكتوب مرتين (رقم 4 ورقم 6) بنفس الإجابة، والترقيم بينط من 3 لـ5. ده تكرار في ملف الدكتور مش سؤالين مختلفين.</li>
-    <li><b>ترقيم الفصول مش متسلسل:</b> ملف الأسئلة اللي اسمه «اسئله م9» عنوانه جوّه «أسئلة الفصل العاشر»، و«اسئله م 10» عنوانه «الفصل الحادي عشر»، والمحاضرات نفسها مرقّمة 9 و10 و11. فلو بتراجع بالرقم، اعتمد على الموضوع مش على الرقم.</li>
-    <li><b>تعريفين متبادلين في بنك الميد ترم:</b> سؤال 1 و2 (التخطيط المالي / التنظيم المالي) كل واحد فيه تعريف التاني، والاتنين إجابتهم «خطأ». ده مقصود كفخ في الامتحان مش خطأ مطبعي.</li>
-    <li><b>سؤال «من أهداف الإدارة المالية» (ميد ترم، اختياري 8):</b> مفتاح الدكتور «تحقيق الاستقرار المالي»، مع إن السيولة والاستثمار اتذكروا كأهداف في الإجابة النظرية. اتبع مفتاح الدكتور (ب) وخلاص.</li>
-    <li><b>أربع إجابات مقالية في بنك الميد ترم قصيرة جدًا</b> (سؤال 6 لـ9: تمويل الأصول، مصادر التمويل، الإيجار التمويلي، أثر التمويل) — كل واحدة سطر واحد في ملف الدكتور. سايبينها بنصها زي ما هي، والشرح اللي تحت كل سؤال بيوسّعها من المحاضرات.</li>
+    <li><b>سؤال مقالي متكرر في البنك:</b> «كيف يؤثر التمويل على الأداء؟» مكتوب مرتين (رقم 4 ورقم 6) بنفس النص ونفس الإجابة. ده تكرار في ملف الدكتور مش سؤالين مختلفين.</li>
   </ul>
 </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>💰</span> الإدارة المالية: الهدف والوظائف</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تلات وظائف: تخطيط، تنظيم، رقابة. وهدف نهائي: تعظيم قيمة المنشأة مع توازن الربحية والسيولة.</p><button type="button" id="lawbtn-1" class="explain-link" onclick="toggleLaw(1)">عرض الشرح</button><div id="lawbody-1" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>الإدارة المالية = الحصول على الموارد واستخدامها الأمثل لتحقيق الهدف.</li><li>الهدف النهائي: تعظيم قيمة المنشأة. وشرط الاستمرار: التوازن بين الربحية والسيولة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الوظائف بتعريف الدكتور نفسه</p><ul class="list-disc list-inside space-y-1"><li><b>التخطيط المالي:</b> التهيؤ والاستعداد للمستقبل، وتصور العلاقات المالية بين الإدارات والمحيط الاقتصادي، لضمان التوازن بين حاجة الشركة للأموال وقدرتها على تدبيرها في الوقت المناسب.</li><li><b>التنظيم المالي:</b> رفع كفاءة الأداء المالي وتحقيق الأهداف بصورة اقتصادية، بجمع الفعاليات وتوزيع الوظائف وتحديد المسؤوليات وتفويضها.</li><li><b>الرقابة المالية:</b> تقييم القرارات بعد تحديد معايير المقارنة؛ ولا يحقق التخطيط أهدافه ما لم يقترن بنظام رقابي فعال.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفخ اللي بيتكرر</p><ul class="list-disc list-inside space-y-1"><li>«التخطيط المالي يقوم برفع كفاءة الأداء المالي» ← خطأ (ده التنظيم).</li><li>«التنظيم المالي يعني التهيؤ والاستعداد للمستقبل» ← خطأ (ده التخطيط).</li><li>«الرقابة المالية: لا يحقق التخطيط أهدافه إلا بنظام رقابي فعال» ← صح.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«الاستعداد للمستقبل» → تخطيط. «توزيع وظائف ومسؤوليات» → تنظيم. «مقارنة الأداء بالمعايير» → رقابة.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🏦</span> المؤسسات المالية: الأنواع والدور</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تصنيف بمستويين: وساطة / غير وساطة، والوساطة نفسها: تتلقى ودائع / لا تتلقى.</p><button type="button" id="lawbtn-2" class="explain-link" onclick="toggleLaw(2)">عرض الشرح</button><div id="lawbody-2" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>المؤسسات المالية منظمات أعمال مالية تختلف عن غيرها في المنتج (خدمات مالية) وفي الأصول (أصول مالية).</li><li>سلامة أدائها بتنعكس على الاقتصاد كله، وتدهورها بيضر باقي القطاعات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">التصنيف الصحيح</p><ul class="list-disc list-inside space-y-1"><li><b>النوع الأول: تقوم بدور الوساطة</b> — مؤسسات تتلقى الودائع (بنوك تجارية، إسلامية، متخصصة) ومؤسسات لا تتلقى الودائع (تأمين، صناديق استثمار، شركات تمويل، صناديق معاشات).</li><li><b>النوع الثاني: لا تقوم بدور الوساطة</b> — سماسرة الأوراق المالية، تجار الأوراق المالية، بنوك الاستثمار.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">وظائف الوساطة (خمس)</p><ul class="list-disc list-inside space-y-1"><li>تجميع المدخرات وتوصيلها للمستخدم النهائي.</li><li>تسهيل توفير التمويل للمشروعات ذات العجز المالي.</li><li>إحداث توافق بين تواريخ الاستحقاق اللي يرغبها المقترضون والمقرضون.</li><li>تقديم خدمات متخصصة (بيانات ومعلومات مالية وتحليلها).</li><li>تخفيض المخاطر بالتوزيع والتنويع، وبالتأمين في حالة شركات التأمين.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«تصنيف المؤسسات لمجموعتين» ← خطأ، التصنيف مستويين.</li><li>«ينحصر دورها في تعبئة المدخرات فقط» ← خطأ، الدور أوسع.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🧾</span> البنوك التجارية: الأنشطة ومصادر الدخل</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">أنشطة أساسية (ودائع، قروض، أوراق مالية) وأنشطة فرعية (خدمات)، والدخل من أكتر من مصدر.</p><button type="button" id="lawbtn-3" class="explain-link" onclick="toggleLaw(3)">عرض الشرح</button><div id="lawbody-3" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>البنك التجاري = مصرف بيقبل ودائع ويمنح قروض بصفة معتادة، بجانب خدمات مصرفية تانية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأنشطة الأساسية</p><ul class="list-disc list-inside space-y-1"><li>قبول الودائع: جارية، لأجل، توفير، بإخطار سابق.</li><li>منح القروض: بضمان عيني، بضمان شخصي، بدون ضمان.</li><li>الاستثمار في الأوراق المالية: أذون خزانة، أسهم، سندات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأنشطة الفرعية</p><ul class="list-disc list-inside space-y-1"><li>شراء وبيع الأوراق المالية، وشراء وبيع النقد الأجنبي.</li><li>تحصيل الشيكات والكوبونات، وإصدار وصرف الشيكات السياحية.</li><li>تأجير الخزائن، بطاقات الائتمان، خدمات استشارية وضريبية ومالية، وإدارة الممتلكات نيابة عن العملاء.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مصادر الدخل</p><ul class="list-disc list-inside space-y-1"><li>عائد القروض، عائد الاستثمارات، عائد الخدمات (عمولات)، وإيرادات أخرى.</li><li>أي سؤال بيقول «الدخل يتركز في عائد القروض فقط» ← خطأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">البنوك المتخصصة</p><ul class="list-disc list-inside space-y-1"><li>بتخدم قطاع معين (صناعي/عقاري/زراعي) وبتمنح ائتمان متوسط وطويل الأجل، مش قصير الأجل لكل القطاعات.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>💧</span> السيولة في البنوك التجارية</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">الأصول السائلة = السهلة التحويل لنقد. ووسائل مواجهة احتياجات السيولة = وسيلتين: إدارة الأصول وإدارة الالتزامات.</p><button type="button" id="lawbtn-4" class="explain-link" onclick="toggleLaw(4)">عرض الشرح</button><div id="lawbody-4" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>سيولة البنك أخطر من سيولة أي مشروع، لأن البنك بيشتغل بأموال مودعين ممكن يسحبوها في أي وقت.</li><li>الإفراط في السيولة بيقلل الربحية، والنقص بيهدد السداد؛ فالمطلوب توازن.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأصول السائلة</p><ul class="list-disc list-inside space-y-1"><li>التعريف: الأصول <b>السهلة</b> التحويل إلى نقدية بسرعة وسهولة وبدون خسائر وقت الحاجة.</li><li>أمثلتها: النقدية بالخزينة، الودائع لدى البنوك المركزية، الأرصدة لدى البنوك الأخرى والمراسلين، الأرصدة النقدية تحت التحصيل.</li><li>خصائصها: أجل استحقاق قصير، قابلة للتسويق، جودة مرتفعة (أمان)، ومحتفظ بها لأغراض السيولة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الوسيلتان</p><ul class="list-disc list-inside space-y-1"><li><b>1) إدارة الأصول:</b> تسييل الأصول السائلة وقت الحاجة.</li><li><b>2) إدارة الالتزامات:</b> الحصول على أموال من الغير (شهادات إيداع قابلة للتداول) بدل بيع الأصول.</li><li>الاختيار بيعتمد على التكاليف النسبية واعتبارات المخاطر.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الاحتياطي القانوني</p><ul class="list-disc list-inside space-y-1"><li>نسبة من الودائع بيلزم بيها البنك المركزي، وبتتحفظ <b>لدى البنك المركزي</b> مش في خزينة البنك.</li><li>مش بتستحق فائدة، وبتتحسب من الودائع مش من قائمة الأرباح والخسائر.</li><li>معاها نسبة السيولة القانونية وتعليمات البنك المركزي — مش الاحتياطي لوحده.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«الأصول السائلة = الصعب تحويلها» ← خطأ (التعريف معكوس).</li><li>«ثلاث وسائل للسيولة» ← خطأ (وسيلتين).</li><li>«الاحتياطي تحتفظ بيه البنوك لديها» ← خطأ (لدى المركزي).</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🔄</span> الدورة النقدية</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">حركة النقد جوّه المؤسسة: بتبدأ بالحصول على النقد وتنتهي باسترداده. طولها مؤشر كفاءة الإدارة النقدية.</p><button type="button" id="lawbtn-5" class="explain-link" onclick="toggleLaw(5)">عرض الشرح</button><div id="lawbody-5" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>الدورة النقدية = حركة النقد داخل المؤسسة: الحصول عليه، استخدامه، استرداده.</li><li>صافي التدفق النقدي = التدفقات الداخلة − التدفقات الخارجة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المكوّنات</p><ul class="list-disc list-inside space-y-1"><li>تدفقات داخلة: تحصيل الأقساط، المبيعات النقدية، بيع أصول.</li><li>تدفقات خارجة: سداد القروض، منح القروض، المصروفات الإدارية.</li><li>المراحل: الحصول على النقدية ← استخدامها ← استرداد النقدية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الهدف والمخاطر</p><ul class="list-disc list-inside space-y-1"><li>الهدف: التوازن بين السيولة والربحية وتقصير المدة اللي النقد بيقعد فيها برّه.</li><li>سياسة الائتمان بتأثر عليها مباشرة: آجل أطول = تحصيل أبطأ = دورة أطول.</li><li>أهم مخاطرها: مخاطر السيولة. والإفراط في السيولة بيقلل الربحية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«مؤشر على إيه» ← كفاءة الإدارة النقدية. «تبدأ بإيه» ← الحصول على النقدية.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>📊</span> بيان التدفق النقدي</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تلات أنشطة: تشغيلي، استثماري، تمويلي. صافي التغير = مجموعهم. والهدف: قياس السيولة مش الربحية.</p><button type="button" id="lawbtn-6" class="explain-link" onclick="toggleLaw(6)">عرض الشرح</button><div id="lawbody-6" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>الربح المحاسبي مش نقد. البيان بيحوّل الربح لحركة نقد فعلية عشان تعرف المؤسسة تقدر تسدد ولا لأ.</li><li>البيان أداة لقياس قدرة المؤسسة على توليد النقد ومطابقة التزاماتها بتدفقاتها الفعلية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأنشطة التلاتة</p><ul class="list-disc list-inside space-y-1"><li><b>تشغيلي:</b> تحصيل الفوائد والأقساط، دفع الأجور والمصروفات.</li><li><b>استثماري:</b> شراء/بيع أصول طويلة الأجل وأوراق مالية طويلة الأجل.</li><li><b>تمويلي:</b> قروض، أسهم، سداد قروض طويلة الأجل، توزيع أرباح نقدية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المعادلة</p><ul class="list-disc list-inside space-y-1"><li>صافي التغير في النقدية = التدفق التشغيلي + التدفق الاستثماري + التدفق التمويلي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المباشرة وغير المباشرة</p><ul class="list-disc list-inside space-y-1"><li>المباشرة: بتجمع المقبوضات والمدفوعات الفعلية.</li><li>غير المباشرة: بتبدأ من صافي الربح، تضيف الإهلاك (بند غير نقدي)، وتعدّل تغيرات رأس المال العامل: زيادة أصل متداول ← تخصم، زيادة التزام ← تضاف.</li><li>سبب الفرق بين الربح والتدفق: أساس الاستحقاق.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«الهدف» ← تقييم السيولة. «يُستخدم في» ← التخطيط المالي. «الإهلاك» ← يُضاف مرة أخرى.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🛡️</span> التأمين: المبادئ والمشاركة</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">عناصر العقد أكتر من طرفين، والتعويض في حدود مبلغ التأمين، والنسبية بتوزع الخسارة.</p><button type="button" id="lawbtn-7" class="explain-link" onclick="toggleLaw(7)">عرض الشرح</button><div id="lawbody-7" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>التأمين تعويض عن خسارة محققة عند تحقق الخطر المغطى، مش دفع في أي وقت يختاره المؤمن له.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">عناصر عقد التأمين</p><ul class="list-disc list-inside space-y-1"><li>المؤمن، المؤمن له، المستفيد، الشيء المؤمن عليه (الخطر)، مبلغ التأمين، القسط، ومدة الوثيقة.</li><li>حصرها في المؤمن والمؤمن له فقط ← خطأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مبدأ التعويض</p><ul class="list-disc list-inside space-y-1"><li>التعويض في حدود مبلغ التأمين، وبيرجع المؤمن له لوضعه قبل الخسارة — مش لتحقيق ربح.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">شرط النسبية</p><ul class="list-disc list-inside space-y-1"><li>لو مبلغ التأمين أقل من قيمة الشيء: التعويض = الخسارة × (مبلغ التأمين ÷ قيمة الشيء)، والباقي يتحمله المؤمن له.</li><li>مثال الدكتور: بضائع 100,000 مؤمنة بـ80,000 على تلات مؤمنين، وخسارة 40,000 ← التعويض الكلي 32,000 والمؤمن له يتحمل 8,000.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مبدأ المشاركة</p><ul class="list-disc list-inside space-y-1"><li>شروطه: أكثر من مؤمن، وثائق سارية، نفس الشيء ونفس الخطر، وإجمالي التأمين لا يزيد عن قيمة الشيء.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أنواع شركات التأمين</p><ul class="list-disc list-inside space-y-1"><li>تلاتة: عامة، على الحياة، إعادة تأمين. فـ«العامة بتعمل كل الأنواع» ← خطأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مصادر أموالها</p><ul class="list-disc list-inside space-y-1"><li>طويلة الأجل في الأساس (أقساط واحتياطيات فنية)، عكس البنوك التجارية اللي اعتمادها على ودائع قصيرة الأجل.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>📈</span> التحليل المالي: القوائم والقصور</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">التحليل بيشتغل على بيانات تاريخية، وده أهم قصوره. العوامل غير المالية بتكمّل الصورة.</p><button type="button" id="lawbtn-8" class="explain-link" onclick="toggleLaw(8)">عرض الشرح</button><div id="lawbody-8" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تحليل البيانات المالية = دراسة وتفسير القوائم المالية بأدوات كمية وكيفية لتقييم الأداء خلال فترة أو مقارنته بمؤسسات تانية.</li><li>هدفه دعم اتخاذ القرار، مش مجرد تسجيل أو إعداد قوائم.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">القوائم المستخدمة</p><ul class="list-disc list-inside space-y-1"><li>قائمة المركز المالي: الوضع المالي في <b>لحظة</b> معينة (أصول، التزامات، حقوق ملكية).</li><li>قائمة الدخل: نتيجة النشاط <b>خلال فترة</b>.</li><li>قائمة التدفقات النقدية، والإيضاحات المتممة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أهم نواحي القصور</p><ul class="list-disc list-inside space-y-1"><li>بيعتمد على بيانات تاريخية (ماضي مش مستقبل).</li><li>اختلاف السياسات المحاسبية بيصعّب المقارنة بين البنوك.</li><li>الاعتماد على النسب المالية بس بيتجاهل التدفقات النقدية.</li><li>التضخم بيشوّه القيم المالية الحقيقية.</li><li>بيتأثر بالبيئة الاقتصادية العامة، وبيختلف التحليل بين البنوك التجارية والاستثمارية باختلاف طبيعة النشاط وحجم المؤسسة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">وسائل الحد من القصور</p><ul class="list-disc list-inside space-y-1"><li>التحليل التنبؤي، ودمج العوامل غير المالية (كفاءة الإدارة، جودة الأصول، السمعة)، والمقارنة بمعايير القطاع.</li><li>تجاهل القصور بيوّدي لقرارات مالية غير دقيقة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«الأساليب التقليدية أدق من الحديثة» ← خطأ. «يعتمد على القوائم فقط» ← خطأ.</li><li>«قائمة الدخل تعكس المركز المالي في لحظة» ← خطأ (دي الميزانية).</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🗓️</span> الميزانية التقديرية</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">خطة مالية كمية لفترة مستقبلية، بأنواع (تشغيلية/مالية/ثابتة/مرنة/شاملة) وست وظائف.</p><button type="button" id="lawbtn-9" class="explain-link" onclick="toggleLaw(9)">عرض الشرح</button><div id="lawbody-9" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>الميزانية التقديرية خطة مالية كمية بتُعد <b>قبل</b> بداية الفترة المالية عن توقعات مستقبلية.</li><li>اللي بتُعد بعد نهاية الفترة هي الميزانية الفعلية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">وظائفها</p><ul class="list-disc list-inside space-y-1"><li>أداة تخطيط، أداة تنسيق بين الإدارات، أداة رقابة (مقارنة الفعلي بالمخطط)، ترشيد استخدام الموارد، دعم اتخاذ القرار، والتنبؤ بالمشكلات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأنواع</p><ul class="list-disc list-inside space-y-1"><li>تشغيلية (إيرادات ومصروفات تشغيلية)، ومالية (نقدية وتدفقات نقدية والموازنة العامة).</li><li>ثابتة: مستوى نشاط واحد. مرنة: أكثر من مستوى نشاط وبتتكيف مع التغيرات.</li><li>شاملة: بتضم كل الميزانيات الفرعية وبتعكس الخطة العامة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">خطوات الإعداد</p><ul class="list-disc list-inside space-y-1"><li>تحديد الأهداف العامة ← جمع البيانات ← تقدير الإيرادات والمصروفات ← إعداد الميزانيات الفرعية ← تجميعها في الشاملة ← الاعتماد والمتابعة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المعوقات</p><ul class="list-disc list-inside space-y-1"><li>التغيرات الاقتصادية المفاجئة، وعدم دقة التقديرات، وضعف التنسيق بين الإدارات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«المرنة لا تتغير بحجم النشاط» ← خطأ (دي الثابتة). «تُعد بعد انتهاء الفترة» ← خطأ.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🏗️</span> التخطيط الرأسمالي</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">قرارات استثمار طويلة الأجل، كبيرة، صعب التراجع عنها، وبتتقيم على التدفقات النقدية مش الأرباح.</p><button type="button" id="lawbtn-10" class="explain-link" onclick="toggleLaw(10)">عرض الشرح</button><div id="lawbody-10" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>التخطيط الرأسمالي = تقييم واختيار المشروعات الاستثمارية <b>طويلة الأجل</b> اللي بتتطلب إنفاق رأسمالي كبير (أصول ثابتة، توسع، إحلال).</li><li>هدفه الاستخدام الكفء للموارد المحدودة وأعلى عائد في ضوء مستوى مقبول من المخاطرة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">خصائص قراراته</p><ul class="list-disc list-inside space-y-1"><li>طويلة الأجل، استثمارات كبيرة، يصعب التراجع عنها، وارتفاع درجة عدم التأكد.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مراحله</p><ul class="list-disc list-inside space-y-1"><li>تحديد الفرص ← جمع البيانات ← تقدير التدفقات النقدية ← التقييم بالأساليب المناسبة ← القبول أو الرفض ← متابعة التنفيذ وتقييم الأداء.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">تقدير التدفقات</p><ul class="list-disc list-inside space-y-1"><li>حجر الأساس: تحديد التدفقات الداخلة والخارجة المتوقعة خلال عمر المشروع.</li><li>التركيز على التدفقات النقدية الفعلية مش الأرباح المحاسبية، مع مراعاة القيمة الزمنية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">علاقته بتكلفة رأس المال</p><ul class="list-disc list-inside space-y-1"><li>تكلفة رأس المال = معدل الخصم = الحد الأدنى للعائد المقبول.</li><li>بتساعد في المفاضلة بين البدائل وتوجيه الموارد للمشروع الأكفأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«قصيرة الأجل» ← خطأ. «لا تتأثر بعدم التأكد» ← خطأ. «تسهم في تعظيم قيمة المؤسسة» ← صح.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>💵</span> تكلفة رأس المال وWACC</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تكلفة الدين بعد الضريبة = الفائدة × (1 − الضريبة). وWACC = مجموع (وزن كل مصدر × تكلفته).</p><button type="button" id="lawbtn-11" class="explain-link" onclick="toggleLaw(11)">عرض الشرح</button><div id="lawbody-11" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تكلفة رأس المال = التكلفة اللي بتتحملها المؤسسة مقابل استخدام الأموال، ومن وجهة نظر المستثمر = العائد المطلوب.</li><li>وهي الحد الأدنى للعائد المطلوب، وبتُستخدم كمعدل خصم في تقييم المشروعات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أهميتها</p><ul class="list-disc list-inside space-y-1"><li>معيار الخصم في التقييم، واختيار الهيكل التمويلي الأمثل، وقياس كفاءة الأداء المالي، والمفاضلة بين البدائل، ودعم قرارات التوسع أو الانكماش، والحفاظ على تعظيم قيمة المؤسسة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مصادر التمويل</p><ul class="list-disc list-inside space-y-1"><li>طويلة الأجل: أسهم عادية، أسهم ممتازة، سندات، قروض طويلة الأجل.</li><li>قصيرة الأجل: قروض قصيرة، تسهيلات ائتمانية، دفاتر دائنة.</li><li>التركيز في حساب التكلفة على المصادر طويلة الأجل لأنها الهيكل الرأسمالي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أنواع التكلفة</p><ul class="list-disc list-inside space-y-1"><li><b>الدين قبل الضريبة</b> = معدل الفائدة على القرض أو السند.</li><li><b>الدين بعد الضريبة</b> = معدل الفائدة × (1 − معدل الضريبة).</li><li><b>الأسهم الممتازة</b> = التوزيع السنوي ÷ صافي متحصلات الإصدار (عائد ثابت نسبيًا وبدون حق تصويت غالبًا).</li><li><b>الأسهم العادية</b> = نموذج نمو توزيعات الأرباح أو CAPM (متغيرة).</li><li><b>الأرباح المحتجزة</b> = مساوية تقريبًا لتكلفة الأسهم العادية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">WACC</p><ul class="list-disc list-inside space-y-1"><li>WACC = المتوسط <b>المرجح</b>: (وزن الدين × تكلفة الدين بعد الضريبة) + (وزن الممتازة × تكلفتها) + (وزن العادية × تكلفتها).</li><li>مش متوسط حسابي بسيط؛ الوزن النسبي لكل مصدر هو اللي بيفرق.</li><li>زيادة المخاطر بتزود العائد المطلوب فتزيد التكلفة؛ وهيكل رأس المال بيأثر على التكلفة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«تكلفة الدين بعد الضريبة» ← الفائدة × (1 − الضريبة). «WACC بيعتمد على إيه» ← الوزن النسبي لكل مصدر.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🎯</span> تقييم المشروعات: الأساليب</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تقليدي (فترة الاسترداد، العائد المحاسبي) وحديث (NPV، IRR، دليل الربحية). الحديث بيعتمد على التدفقات والخصم.</p><button type="button" id="lawbtn-12" class="explain-link" onclick="toggleLaw(12)">عرض الشرح</button><div id="lawbody-12" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تقييم المشروعات = تحليل التدفقات النقدية المتوقعة ومقارنتها بالتكلفة الاستثمارية للحكم على الجدوى.</li><li>الهدف: المفاضلة بين البدائل واختيار المشروع اللي يحقق أعلى عائد في ضوء مستوى مقبول من المخاطرة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مراحله</p><ul class="list-disc list-inside space-y-1"><li>تحديد الفرص ← تقدير التكاليف ← تقدير التدفقات ← اختيار أسلوب التقييم ← القبول أو الرفض ← المتابعة والتقييم اللاحق.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأساليب التقليدية</p><ul class="list-disc list-inside space-y-1"><li><b>فترة الاسترداد:</b> المدة اللي بترجع فيها قيمة الاستثمار من التدفقات الداخلة. مزاياها: سهولة الحساب والتركيز على السيولة. عيوبها: بتتجاهل القيمة الزمنية للنقود، وبتهمل التدفقات بعد فترة الاسترداد.</li><li><b>العائد المحاسبي (ARR):</b> بيعتمد على الأرباح المحاسبية مش النقد، ومش بياخد القيمة الزمنية في الاعتبار.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأساليب الحديثة</p><ul class="list-disc list-inside space-y-1"><li><b>NPV:</b> القيمة الحالية للتدفقات − القيمة الحالية للتكلفة. NPV أكبر من صفر ← اقبل. أقل من صفر ← ارفض.</li><li><b>IRR:</b> معدل الخصم اللي بيجعل NPV = صفر. IRR أكبر من تكلفة رأس المال ← اقبل.</li><li><b>دليل الربحية (PI):</b> القيمة الحالية للتدفقات ÷ القيمة الحالية للاستثمار. أكبر من 1 ← اقبل.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المقارنة</p><ul class="list-disc list-inside space-y-1"><li>الحديثة بتراعي القيمة الزمنية وبتشتغل على التدفقات النقدية؛ التقليدية لأ، فالتقليدية أقل دقة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«أي أسلوب لا يراعي القيمة الزمنية» ← فترة الاسترداد.</li><li>«معدل الخصم اللي يجعل NPV = صفر» ← IRR.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>⚙️</span> تمويل الأصول ومصادره</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">الثابتة بمصادر طويلة الأجل، والمتداولة بمصادر قصيرة. والاختيار بتكلفة أقل من العائد.</p><button type="button" id="lawbtn-13" class="explain-link" onclick="toggleLaw(13)">عرض الشرح</button><div id="lawbody-13" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تمويل الأصول = توفير الموارد المالية لشراء الأصول الثابتة (مباني وآلات) والمتداولة (مخزون ومدينين) لضمان استمرارية التشغيل.</li><li>الهدف: كفاءة إنتاجية من غير إرهاق للسيولة، بمطابقة مدة التمويل لعمر الأصل.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">القاعدة الأساسية</p><ul class="list-disc list-inside space-y-1"><li>أصول ثابتة (طويلة الأجل) ← مصادر طويلة الأجل.</li><li>أصول متداولة (قصيرة الأجل) ← مصادر قصيرة الأجل.</li><li>الفرق في المدة والغرض: دعم تشغيل يومي مقابل توسع.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المصادر</p><ul class="list-disc list-inside space-y-1"><li>داخلية: الأرباح المحتجزة (منخفضة التكلفة).</li><li>خارجية: قروض، أسهم، سندات (مخاطر وتكلفة أعلى).</li><li>الاختيار بيتوقف على: التكلفة أقل من العائد، والمدة، والمخاطر، والهيكل المالي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الإيجار التمويلي</p><ul class="list-disc list-inside space-y-1"><li>بيسمح باستخدام أصل بدفعات دورية دون شراء فوري، وبيخفف الضغط على السيولة، وغالبًا بينتهي بحق الشراء.</li><li>ميزته: مرونة. عيبه: تكلفة إضافية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«تمويل الأصول يشمل فقط الثابتة» ← خطأ. «الأرباح المحتجزة مصدر خارجي» ← خطأ.</li></ul></div></div></div></div></div>
-<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🧮</span> ربحية البنك ومخاطر الائتمان (المعادلات)</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">معادلات الأمثلة المحلولة في بنك الدكتور — دي اللي بتتحسب في السؤال العملي.</p><button type="button" id="lawbtn-14" class="explain-link" onclick="toggleLaw(14)">عرض الشرح</button><div id="lawbody-14" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">ربحية البنك (مثال 1)</p><ul class="list-disc list-inside space-y-1"><li>هامش سعر الفائدة = (الفوائد المحصلة − الفوائد المدفوعة) ÷ إجمالي الأصول الإيرادية.</li><li>انتشار سعر الفائدة = (الفوائد المحصلة ÷ الأصول الإيرادية) − (الفوائد المدفوعة ÷ الودائع).</li><li>صافي الأعباء الثابتة = (عائد الخدمات المصرفية + إيرادات أخرى − مصروفات عمومية وإدارية) ÷ إجمالي الأصول.</li><li>العائد على حقوق الملكية = أرباح العام ÷ حقوق الملكية.</li><li>العائد على الموارد المتاحة = صافي الربح ÷ (حق الملكية + الودائع).</li><li>العائد على الأصول = صافي الربح ÷ إجمالي الأصول.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مخاطر الائتمان (مثال 4)</p><ul class="list-disc list-inside space-y-1"><li>درجة التركز المصرفي = (قروض البنك ÷ إجمالي قروض الجهاز المصرفي)².</li><li>معدل نمو القروض = (قروض العام − قروض العام السابق) ÷ قروض العام السابق — ومحتاج قوائم سنتين.</li><li>مخصص خسائر القروض = مخصص المخاطر ÷ إجمالي القروض، وبتتقارن بنسبة مخصصات القروض في تعليمات البنك المركزي.</li><li>لو النسبة أعلى من المطلوب ← مخاطر مرتفعة وعدم التزام بمتطلبات البنك المركزي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">نصيحة حل</p><ul class="list-disc list-inside space-y-1"><li>اكتب المعادلة الأول، بعدين عوّض، بعدين النتيجة بسطر. وكل رقم بيطلع من القوائم لازم يتسمى (إجمالي الأصول = 196، الأصول الإيرادية = 88 + 12).</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>📊</span> بيان التدفق النقدي</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تلات أنشطة: تشغيلي، استثماري، تمويلي. صافي التغير = مجموعهم. والهدف: قياس السيولة مش الربحية.</p><button type="button" id="lawbtn-1" class="explain-link" onclick="toggleLaw(1)">عرض الشرح</button><div id="lawbody-1" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>الربح المحاسبي مش نقد. البيان بيحوّل الربح لحركة نقد فعلية عشان تعرف المؤسسة تقدر تسدد ولا لأ.</li><li>البيان أداة لقياس قدرة المؤسسة على توليد النقد ومطابقة التزاماتها بتدفقاتها الفعلية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأنشطة التلاتة</p><ul class="list-disc list-inside space-y-1"><li><b>تشغيلي:</b> تحصيل الفوائد والأقساط، دفع الأجور والمصروفات.</li><li><b>استثماري:</b> شراء/بيع أصول طويلة الأجل وأوراق مالية طويلة الأجل.</li><li><b>تمويلي:</b> قروض، أسهم، سداد قروض طويلة الأجل، توزيع أرباح نقدية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المعادلة</p><ul class="list-disc list-inside space-y-1"><li>صافي التغير في النقدية = التدفق التشغيلي + التدفق الاستثماري + التدفق التمويلي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المباشرة وغير المباشرة</p><ul class="list-disc list-inside space-y-1"><li>المباشرة: بتجمع المقبوضات والمدفوعات الفعلية.</li><li>غير المباشرة: بتبدأ من صافي الربح، تضيف الإهلاك (بند غير نقدي)، وتعدّل تغيرات رأس المال العامل: زيادة أصل متداول ← تخصم، زيادة التزام ← تضاف.</li><li>سبب الفرق بين الربح والتدفق: أساس الاستحقاق.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«الهدف» ← تقييم السيولة. «يُستخدم في» ← التخطيط المالي. «الإهلاك» ← يُضاف مرة أخرى.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🛡️</span> التأمين: المبادئ والمشاركة</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">عناصر العقد أكتر من طرفين، والتعويض في حدود مبلغ التأمين، والنسبية بتوزع الخسارة.</p><button type="button" id="lawbtn-2" class="explain-link" onclick="toggleLaw(2)">عرض الشرح</button><div id="lawbody-2" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>التأمين تعويض عن خسارة محققة عند تحقق الخطر المغطى، مش دفع في أي وقت يختاره المؤمن له.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">عناصر عقد التأمين</p><ul class="list-disc list-inside space-y-1"><li>المؤمن، المؤمن له، المستفيد، الشيء المؤمن عليه (الخطر)، مبلغ التأمين، القسط، ومدة الوثيقة.</li><li>حصرها في المؤمن والمؤمن له فقط ← خطأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مبدأ التعويض</p><ul class="list-disc list-inside space-y-1"><li>التعويض في حدود مبلغ التأمين، وبيرجع المؤمن له لوضعه قبل الخسارة — مش لتحقيق ربح.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">شرط النسبية</p><ul class="list-disc list-inside space-y-1"><li>لو مبلغ التأمين أقل من قيمة الشيء: التعويض = الخسارة × (مبلغ التأمين ÷ قيمة الشيء)، والباقي يتحمله المؤمن له.</li><li>مثال الدكتور: بضائع 100,000 مؤمنة بـ80,000 على تلات مؤمنين، وخسارة 40,000 ← التعويض الكلي 32,000 والمؤمن له يتحمل 8,000.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مبدأ المشاركة</p><ul class="list-disc list-inside space-y-1"><li>شروطه: أكثر من مؤمن، وثائق سارية، نفس الشيء ونفس الخطر، وإجمالي التأمين لا يزيد عن قيمة الشيء.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أنواع شركات التأمين</p><ul class="list-disc list-inside space-y-1"><li>تلاتة: عامة، على الحياة، إعادة تأمين. فـ«العامة بتعمل كل الأنواع» ← خطأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مصادر أموالها</p><ul class="list-disc list-inside space-y-1"><li>طويلة الأجل في الأساس (أقساط واحتياطيات فنية)، عكس البنوك التجارية اللي اعتمادها على ودائع قصيرة الأجل.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>📈</span> التحليل المالي: القوائم والقصور</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">التحليل بيشتغل على بيانات تاريخية، وده أهم قصوره. العوامل غير المالية بتكمّل الصورة.</p><button type="button" id="lawbtn-3" class="explain-link" onclick="toggleLaw(3)">عرض الشرح</button><div id="lawbody-3" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تحليل البيانات المالية = دراسة وتفسير القوائم المالية بأدوات كمية وكيفية لتقييم الأداء خلال فترة أو مقارنته بمؤسسات تانية.</li><li>هدفه دعم اتخاذ القرار، مش مجرد تسجيل أو إعداد قوائم.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">القوائم المستخدمة</p><ul class="list-disc list-inside space-y-1"><li>قائمة المركز المالي: الوضع المالي في <b>لحظة</b> معينة (أصول، التزامات، حقوق ملكية).</li><li>قائمة الدخل: نتيجة النشاط <b>خلال فترة</b>.</li><li>قائمة التدفقات النقدية، والإيضاحات المتممة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أهم نواحي القصور</p><ul class="list-disc list-inside space-y-1"><li>بيعتمد على بيانات تاريخية (ماضي مش مستقبل).</li><li>اختلاف السياسات المحاسبية بيصعّب المقارنة بين البنوك.</li><li>الاعتماد على النسب المالية بس بيتجاهل التدفقات النقدية.</li><li>التضخم بيشوّه القيم المالية الحقيقية.</li><li>بيتأثر بالبيئة الاقتصادية العامة، وبيختلف التحليل بين البنوك التجارية والاستثمارية باختلاف طبيعة النشاط وحجم المؤسسة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">وسائل الحد من القصور</p><ul class="list-disc list-inside space-y-1"><li>التحليل التنبؤي، ودمج العوامل غير المالية (كفاءة الإدارة، جودة الأصول، السمعة)، والمقارنة بمعايير القطاع.</li><li>تجاهل القصور بيوّدي لقرارات مالية غير دقيقة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«الأساليب التقليدية أدق من الحديثة» ← خطأ. «يعتمد على القوائم فقط» ← خطأ.</li><li>«قائمة الدخل تعكس المركز المالي في لحظة» ← خطأ (دي الميزانية).</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🗓️</span> الميزانية التقديرية</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">خطة مالية كمية لفترة مستقبلية، بأنواع (تشغيلية/مالية/ثابتة/مرنة/شاملة) وست وظائف.</p><button type="button" id="lawbtn-4" class="explain-link" onclick="toggleLaw(4)">عرض الشرح</button><div id="lawbody-4" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>الميزانية التقديرية خطة مالية كمية بتُعد <b>قبل</b> بداية الفترة المالية عن توقعات مستقبلية.</li><li>اللي بتُعد بعد نهاية الفترة هي الميزانية الفعلية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">وظائفها</p><ul class="list-disc list-inside space-y-1"><li>أداة تخطيط، أداة تنسيق بين الإدارات، أداة رقابة (مقارنة الفعلي بالمخطط)، ترشيد استخدام الموارد، دعم اتخاذ القرار، والتنبؤ بالمشكلات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأنواع</p><ul class="list-disc list-inside space-y-1"><li>تشغيلية (إيرادات ومصروفات تشغيلية)، ومالية (نقدية وتدفقات نقدية والموازنة العامة).</li><li>ثابتة: مستوى نشاط واحد. مرنة: أكثر من مستوى نشاط وبتتكيف مع التغيرات.</li><li>شاملة: بتضم كل الميزانيات الفرعية وبتعكس الخطة العامة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">خطوات الإعداد</p><ul class="list-disc list-inside space-y-1"><li>تحديد الأهداف العامة ← جمع البيانات ← تقدير الإيرادات والمصروفات ← إعداد الميزانيات الفرعية ← تجميعها في الشاملة ← الاعتماد والمتابعة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المعوقات</p><ul class="list-disc list-inside space-y-1"><li>التغيرات الاقتصادية المفاجئة، وعدم دقة التقديرات، وضعف التنسيق بين الإدارات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«المرنة لا تتغير بحجم النشاط» ← خطأ (دي الثابتة). «تُعد بعد انتهاء الفترة» ← خطأ.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🏗️</span> التخطيط الرأسمالي</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">قرارات استثمار طويلة الأجل، كبيرة، صعب التراجع عنها، وبتتقيم على التدفقات النقدية مش الأرباح.</p><button type="button" id="lawbtn-5" class="explain-link" onclick="toggleLaw(5)">عرض الشرح</button><div id="lawbody-5" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>التخطيط الرأسمالي = تقييم واختيار المشروعات الاستثمارية <b>طويلة الأجل</b> اللي بتتطلب إنفاق رأسمالي كبير (أصول ثابتة، توسع، إحلال).</li><li>هدفه الاستخدام الكفء للموارد المحدودة وأعلى عائد في ضوء مستوى مقبول من المخاطرة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">خصائص قراراته</p><ul class="list-disc list-inside space-y-1"><li>طويلة الأجل، استثمارات كبيرة، يصعب التراجع عنها، وارتفاع درجة عدم التأكد.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مراحله</p><ul class="list-disc list-inside space-y-1"><li>تحديد الفرص ← جمع البيانات ← تقدير التدفقات النقدية ← التقييم بالأساليب المناسبة ← القبول أو الرفض ← متابعة التنفيذ وتقييم الأداء.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">تقدير التدفقات</p><ul class="list-disc list-inside space-y-1"><li>حجر الأساس: تحديد التدفقات الداخلة والخارجة المتوقعة خلال عمر المشروع.</li><li>التركيز على التدفقات النقدية الفعلية مش الأرباح المحاسبية، مع مراعاة القيمة الزمنية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">علاقته بتكلفة رأس المال</p><ul class="list-disc list-inside space-y-1"><li>تكلفة رأس المال = معدل الخصم = الحد الأدنى للعائد المقبول.</li><li>بتساعد في المفاضلة بين البدائل وتوجيه الموارد للمشروع الأكفأ.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«قصيرة الأجل» ← خطأ. «لا تتأثر بعدم التأكد» ← خطأ. «تسهم في تعظيم قيمة المؤسسة» ← صح.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>💵</span> تكلفة رأس المال وWACC</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تكلفة الدين بعد الضريبة = الفائدة × (1 − الضريبة). وWACC = مجموع (وزن كل مصدر × تكلفته).</p><button type="button" id="lawbtn-6" class="explain-link" onclick="toggleLaw(6)">عرض الشرح</button><div id="lawbody-6" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تكلفة رأس المال = التكلفة اللي بتتحملها المؤسسة مقابل استخدام الأموال، ومن وجهة نظر المستثمر = العائد المطلوب.</li><li>وهي الحد الأدنى للعائد المطلوب، وبتُستخدم كمعدل خصم في تقييم المشروعات.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أهميتها</p><ul class="list-disc list-inside space-y-1"><li>معيار الخصم في التقييم، واختيار الهيكل التمويلي الأمثل، وقياس كفاءة الأداء المالي، والمفاضلة بين البدائل، ودعم قرارات التوسع أو الانكماش، والحفاظ على تعظيم قيمة المؤسسة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مصادر التمويل</p><ul class="list-disc list-inside space-y-1"><li>طويلة الأجل: أسهم عادية، أسهم ممتازة، سندات، قروض طويلة الأجل.</li><li>قصيرة الأجل: قروض قصيرة، تسهيلات ائتمانية، دفاتر دائنة.</li><li>التركيز في حساب التكلفة على المصادر طويلة الأجل لأنها الهيكل الرأسمالي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">أنواع التكلفة</p><ul class="list-disc list-inside space-y-1"><li><b>الدين قبل الضريبة</b> = معدل الفائدة على القرض أو السند.</li><li><b>الدين بعد الضريبة</b> = معدل الفائدة × (1 − معدل الضريبة).</li><li><b>الأسهم الممتازة</b> = التوزيع السنوي ÷ صافي متحصلات الإصدار (عائد ثابت نسبيًا وبدون حق تصويت غالبًا).</li><li><b>الأسهم العادية</b> = نموذج نمو توزيعات الأرباح أو CAPM (متغيرة).</li><li><b>الأرباح المحتجزة</b> = مساوية تقريبًا لتكلفة الأسهم العادية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">WACC</p><ul class="list-disc list-inside space-y-1"><li>WACC = المتوسط <b>المرجح</b>: (وزن الدين × تكلفة الدين بعد الضريبة) + (وزن الممتازة × تكلفتها) + (وزن العادية × تكلفتها).</li><li>مش متوسط حسابي بسيط؛ الوزن النسبي لكل مصدر هو اللي بيفرق.</li><li>زيادة المخاطر بتزود العائد المطلوب فتزيد التكلفة؛ وهيكل رأس المال بيأثر على التكلفة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«تكلفة الدين بعد الضريبة» ← الفائدة × (1 − الضريبة). «WACC بيعتمد على إيه» ← الوزن النسبي لكل مصدر.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🎯</span> تقييم المشروعات: الأساليب</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">تقليدي (فترة الاسترداد، العائد المحاسبي) وحديث (NPV، IRR، دليل الربحية). الحديث بيعتمد على التدفقات والخصم.</p><button type="button" id="lawbtn-7" class="explain-link" onclick="toggleLaw(7)">عرض الشرح</button><div id="lawbody-7" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تقييم المشروعات = تحليل التدفقات النقدية المتوقعة ومقارنتها بالتكلفة الاستثمارية للحكم على الجدوى.</li><li>الهدف: المفاضلة بين البدائل واختيار المشروع اللي يحقق أعلى عائد في ضوء مستوى مقبول من المخاطرة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مراحله</p><ul class="list-disc list-inside space-y-1"><li>تحديد الفرص ← تقدير التكاليف ← تقدير التدفقات ← اختيار أسلوب التقييم ← القبول أو الرفض ← المتابعة والتقييم اللاحق.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأساليب التقليدية</p><ul class="list-disc list-inside space-y-1"><li><b>فترة الاسترداد:</b> المدة اللي بترجع فيها قيمة الاستثمار من التدفقات الداخلة. مزاياها: سهولة الحساب والتركيز على السيولة. عيوبها: بتتجاهل القيمة الزمنية للنقود، وبتهمل التدفقات بعد فترة الاسترداد.</li><li><b>العائد المحاسبي (ARR):</b> بيعتمد على الأرباح المحاسبية مش النقد، ومش بياخد القيمة الزمنية في الاعتبار.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الأساليب الحديثة</p><ul class="list-disc list-inside space-y-1"><li><b>NPV:</b> القيمة الحالية للتدفقات − القيمة الحالية للتكلفة. NPV أكبر من صفر ← اقبل. أقل من صفر ← ارفض.</li><li><b>IRR:</b> معدل الخصم اللي بيجعل NPV = صفر. IRR أكبر من تكلفة رأس المال ← اقبل.</li><li><b>دليل الربحية (PI):</b> القيمة الحالية للتدفقات ÷ القيمة الحالية للاستثمار. أكبر من 1 ← اقبل.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المقارنة</p><ul class="list-disc list-inside space-y-1"><li>الحديثة بتراعي القيمة الزمنية وبتشتغل على التدفقات النقدية؛ التقليدية لأ، فالتقليدية أقل دقة.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«أي أسلوب لا يراعي القيمة الزمنية» ← فترة الاسترداد.</li><li>«معدل الخصم اللي يجعل NPV = صفر» ← IRR.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>⚙️</span> تمويل الأصول ومصادره</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">الثابتة بمصادر طويلة الأجل، والمتداولة بمصادر قصيرة. والاختيار بتكلفة أقل من العائد.</p><button type="button" id="lawbtn-8" class="explain-link" onclick="toggleLaw(8)">عرض الشرح</button><div id="lawbody-8" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الفكرة في سطر</p><ul class="list-disc list-inside space-y-1"><li>تمويل الأصول = توفير الموارد المالية لشراء الأصول الثابتة (مباني وآلات) والمتداولة (مخزون ومدينين) لضمان استمرارية التشغيل.</li><li>الهدف: كفاءة إنتاجية من غير إرهاق للسيولة، بمطابقة مدة التمويل لعمر الأصل.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">القاعدة الأساسية</p><ul class="list-disc list-inside space-y-1"><li>أصول ثابتة (طويلة الأجل) ← مصادر طويلة الأجل.</li><li>أصول متداولة (قصيرة الأجل) ← مصادر قصيرة الأجل.</li><li>الفرق في المدة والغرض: دعم تشغيل يومي مقابل توسع.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">المصادر</p><ul class="list-disc list-inside space-y-1"><li>داخلية: الأرباح المحتجزة (منخفضة التكلفة).</li><li>خارجية: قروض، أسهم، سندات (مخاطر وتكلفة أعلى).</li><li>الاختيار بيتوقف على: التكلفة أقل من العائد، والمدة، والمخاطر، والهيكل المالي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">الإيجار التمويلي</p><ul class="list-disc list-inside space-y-1"><li>بيسمح باستخدام أصل بدفعات دورية دون شراء فوري، وبيخفف الضغط على السيولة، وغالبًا بينتهي بحق الشراء.</li><li>ميزته: مرونة. عيبه: تكلفة إضافية.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">إمتى تختار إيه؟</p><ul class="list-disc list-inside space-y-1"><li>«تمويل الأصول يشمل فقط الثابتة» ← خطأ. «الأرباح المحتجزة مصدر خارجي» ← خطأ.</li></ul></div></div></div></div></div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col"><div class="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 px-5 py-4"><h3 class="text-lg sm:text-xl font-extrabold text-blue-800 dark:text-blue-300 flex items-center gap-2"><span>🧮</span> ربحية البنك ومخاطر الائتمان (المعادلات)</h3></div><div class="p-5"><p class="text-xs sm:text-sm font-bold leading-relaxed text-slate-800 dark:text-slate-200">معادلات الأمثلة المحلولة في بنك الدكتور — دي اللي بتتحسب في السؤال العملي.</p><button type="button" id="lawbtn-9" class="explain-link" onclick="toggleLaw(9)">عرض الشرح</button><div id="lawbody-9" class="explain-body mt-3" style="display:none"><div class="space-y-4 text-xs sm:text-sm leading-7 text-slate-700 dark:text-slate-300" dir="rtl"><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">ربحية البنك (مثال 1)</p><ul class="list-disc list-inside space-y-1"><li>هامش سعر الفائدة = (الفوائد المحصلة − الفوائد المدفوعة) ÷ إجمالي الأصول الإيرادية.</li><li>انتشار سعر الفائدة = (الفوائد المحصلة ÷ الأصول الإيرادية) − (الفوائد المدفوعة ÷ الودائع).</li><li>صافي الأعباء الثابتة = (عائد الخدمات المصرفية + إيرادات أخرى − مصروفات عمومية وإدارية) ÷ إجمالي الأصول.</li><li>العائد على حقوق الملكية = أرباح العام ÷ حقوق الملكية.</li><li>العائد على الموارد المتاحة = صافي الربح ÷ (حق الملكية + الودائع).</li><li>العائد على الأصول = صافي الربح ÷ إجمالي الأصول.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">مخاطر الائتمان (مثال 4)</p><ul class="list-disc list-inside space-y-1"><li>درجة التركز المصرفي = (قروض البنك ÷ إجمالي قروض الجهاز المصرفي)².</li><li>معدل نمو القروض = (قروض العام − قروض العام السابق) ÷ قروض العام السابق — ومحتاج قوائم سنتين.</li><li>مخصص خسائر القروض = مخصص المخاطر ÷ إجمالي القروض، وبتتقارن بنسبة مخصصات القروض في تعليمات البنك المركزي.</li><li>لو النسبة أعلى من المطلوب ← مخاطر مرتفعة وعدم التزام بمتطلبات البنك المركزي.</li></ul></div><div><p class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">نصيحة حل</p><ul class="list-disc list-inside space-y-1"><li>اكتب المعادلة الأول، بعدين عوّض، بعدين النتيجة بسطر. وكل رقم بيطلع من القوائم لازم يتسمى (إجمالي الأصول = 196، الأصول الإيرادية = 88 + 12).</li></ul></div></div></div></div></div>
         </div>
-      </section>
-
-      <section id="content-review" class="tab-content hidden">
       </section>
 
     </main>
-
     <!-- Scripts & Data -->
     <script>
       // Dark Mode Logic
       const htmlEl = document.documentElement;
       const toggleBtn = document.getElementById("theme-toggle");
-
       function initTheme() {
         const stored = localStorage.getItem("theme");
-        if (
-          stored === "dark" ||
-          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
-        ) {
-          htmlEl.classList.add("dark");
-          toggleBtn.innerText = "☀️";
-        } else {
-          htmlEl.classList.remove("dark");
-          toggleBtn.innerText = "🌙";
-        }
+        if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          htmlEl.classList.add("dark"); toggleBtn.innerText = "☀️";
+        } else { htmlEl.classList.remove("dark"); toggleBtn.innerText = "🌙"; }
       }
       initTheme();
-
       function toggleDarkMode() {
         if (htmlEl.classList.contains("dark")) {
-          htmlEl.classList.remove("dark");
-          localStorage.setItem("theme", "light");
-          toggleBtn.innerText = "🌙";
+          htmlEl.classList.remove("dark"); localStorage.setItem("theme", "light"); toggleBtn.innerText = "🌙";
         } else {
-          htmlEl.classList.add("dark");
-          localStorage.setItem("theme", "dark");
-          toggleBtn.innerText = "☀️";
+          htmlEl.classList.add("dark"); localStorage.setItem("theme", "dark"); toggleBtn.innerText = "☀️";
         }
       }
 
-      // Data
-      const mcqData = [
- {
-  "q": "الهدف الرئيسي للإدارة المالية هو:",
-  "o": [
-   "زيادة المبيعات فقط",
-   "تعظيم قيمة المنشأة وتحقيق التوازن بين الربحية والسيولة",
-   "تخفيض الضرائب فقط",
-   "زيادة عدد العاملين"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الإدارة المالية ليها هدفين مرتبطين: تعظيم قيمة المنشأة (الهدف النهائي)، والتوازن بين الربحية والسيولة (شرط الاستمرار). الإجابة اللي فيها «فقط» بتبقى ناقصة.",
-  "lec": "",
-  "steps": [
-   "تعظيم القيمة لوحده من غير سيولة بيوّدي لعجز عن السداد.",
-   "والسيولة لوحدها من غير ربحية بتوقف النمو.",
-   "فالهدف الصح هو الاتنين مع بعض."
-  ],
-  "howto": "لو السؤال عن «الهدف» اختار اللي بيجمع أكتر من هدف مع بعض، والاختيارات اللي فيها «فقط» استبعدها."
- },
- {
-  "q": "تُعد البنوك التجارية من المؤسسات:",
-  "o": [
-   "غير المالية",
-   "الحكومية فقط",
-   "المالية المصرفية",
-   "الصناعية"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "المؤسسات المالية بتتقسم لمصرفية (بتتلقى ودائع) وغير مصرفية (مبتتلقاش ودائع). البنوك التجارية بتتلقى ودائع، فهي مؤسسات مالية مصرفية.",
-  "lec": "محاضرة أنواع المؤسسات المالية: مؤسسات تتلقى الودائع (تجارية، إسلامية، متخصصة) ومؤسسات لا تتلقى الودائع (تأمين، صناديق استثمار، تمويل، معاشات).",
-  "howto": "اسأل نفسك سؤال واحد: المؤسسة دي بتتلقى ودائع؟ لو أيوه فهي مصرفية.",
-  "steps": [
-   "المؤسسات المالية نوعين: مصرفية بتتلقى ودائع، وغير مصرفية مبتتلقاش ودائع.",
-   "البنوك التجارية بتتلقى ودائع.",
-   "فهي مؤسسات مالية مصرفية، مش غير مالية ولا حكومية بس ولا صناعية."
-  ]
- },
- {
-  "q": "السوق الذي يتعامل في الأدوات قصيرة الأجل هو:",
-  "o": [
-   "سوق رأس المال",
-   "سوق النقد",
-   "سوق السلع",
-   "سوق المشتقات"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "سوق النقد بيتعامل في الأدوات قصيرة الأجل (أذون خزانة، شهادات إيداع)، وسوق رأس المال بيتعامل في الأدوات طويلة الأجل (أسهم وسندات).",
-  "lec": "",
-  "howto": "«قصير الأجل» = سوق نقد. «طويل الأجل» = سوق رأس مال.",
-  "steps": [
-   "قصير الأجل = أدوات بتستحق في أقل من سنة (أذون خزانة، شهادات إيداع).",
-   "السوق اللي بيتعامل فيها هو سوق النقد.",
-   "سوق رأس المال للأدوات طويلة الأجل، والسلع والمشتقات لأسواق تانية."
-  ]
- },
- {
-  "q": "من مهام البنك المركزي:",
-  "o": [
-   "بيع السلع الاستهلاكية",
-   "إصدار النقد وتنظيم السياسة النقدية",
-   "تمويل التجارة الخارجية فقط",
-   "إدارة الشركات الخاصة"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "البنك المركزي هو بنك البنوك: بيصدر النقد، وبيضبط السياسة النقدية، وبيشرف على الجهاز المصرفي. مش من مهامه بيع سلع ولا إدارة شركات.",
-  "lec": "",
-  "howto": "أي اختيار فيه نشاط تجاري أو صناعي ارميه؛ البنك المركزي جهة رقابية/نقدية.",
-  "steps": [
-   "البنك المركزي = بنك البنوك وجهة رقابية ونقدية.",
-   "من مهامه إصدار النقد وتنظيم السياسة النقدية والإشراف على الجهاز المصرفي.",
-   "بيع السلع وإدارة الشركات وتمويل التجارة فقط مش من مهامه."
-  ]
- },
- {
-  "q": "تُعتبر شركات التأمين من المؤسسات المالية:",
-  "o": [
-   "المصرفية",
-   "الإنتاجية",
-   "غير المصرفية",
-   "التجارية فقط"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "شركات التأمين وسيط مالي بس مش بتتلقى ودائع، فهي مؤسسة مالية غير مصرفية.",
-  "lec": "",
-  "howto": "وسيط مالي + مش بيتلقى ودائع = غير مصرفي.",
-  "steps": [
-   "شركات التأمين وسيط مالي.",
-   "بس مش بتتلقى ودائع.",
-   "فتصنيفها مؤسسة مالية غير مصرفية."
-  ]
- },
- {
-  "q": "مخاطر الائتمان تعني:",
-  "o": [
-   "تقلب أسعار الأسهم",
-   "عدم قدرة المقترض على السداد",
-   "تغير سعر الصرف",
-   "ارتفاع تكاليف الإنتاج"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "مخاطر الائتمان = مخاطر إن المقترض ما يقدرش يسدد. تقلب أسعار الأسهم مخاطر سوق، وتغير سعر الصرف مخاطر عملة.",
-  "lec": "",
-  "howto": "كلمة «ائتمان» في السؤال = سداد. اختار أي إجابة فيها عدم القدرة على السداد.",
-  "steps": [
-   "«الائتمان» في السؤال معناه الإقراض والسداد.",
-   "مخاطر الائتمان = احتمال إن المقترض ما يقدرش يسدد.",
-   "تقلب أسعار الأسهم مخاطر سوق، وتغير سعر الصرف مخاطر عملة."
-  ]
- },
- {
-  "q": "البورصة تساهم في:",
-  "o": [
-   "زيادة التضخم",
-   "تجميد رؤوس الأموال",
-   "جذب الاستثمارات وتنشيط التداول",
-   "إلغاء الوساطة المالية"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "البورصة سوق ثانوي، ووظيفتها إنها تدي المستثمر سيولة: يبيع في أي وقت. وجود سوق بيسهل التخارج هو اللي بيجذب الاستثمار وينشّط التداول.",
-  "lec": "",
-  "howto": "لو الاختيار بيقول «تجميد» أو «إلغاء وساطة» فهو عكس وظيفة البورصة.",
-  "steps": [
-   "البورصة سوق ثانوي بيسمح للمستثمر يبيع في أي وقت.",
-   "السيولة دي هي اللي بتجذب الاستثمار وتنشّط التداول.",
-   "التضخم والتجميد وإلغاء الوساطة عكس وظيفتها."
-  ]
- },
- {
-  "q": "من أهداف الإدارة المالية:",
-  "o": [
-   "السيولة",
-   "تحقيق الاستقرار المالي",
-   "الإنتاج",
-   "الاستثمار"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "المفتاح في بنك الدكتور (ب). واللي يخليك تختارها: السيولة والاستثمار وسائل بتستخدمها الإدارة، لكن الاستقرار المالي هو الهدف اللي بيجمعهم ويضمن استمرار المنشأة.",
-  "lec": "",
-  "howto": "لما يبقى فيه أكتر من اختيار شكله صح، اختار الأعم والأشمل (الاستقرار المالي) مش الوسيلة (سيولة/استثمار).",
-  "steps": [
-   "السيولة والاستثمار وسائل بتستخدمها الإدارة.",
-   "الهدف اللي بيجمعهم ويضمن استمرار المنشأة هو الاستقرار المالي (إجابة بنك الدكتور).",
-   "فلما يبقى فيه أكتر من اختيار شكله صح، اختار الأعم والأشمل."
-  ]
- },
- {
-  "q": "النظام المالي يساعد في:",
-  "o": [
-   "تعطيل المدخرات",
-   "تخصيص الموارد بكفاءة",
-   "تقليل الاستثمارات",
-   "منع التداول"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "النظام المالي بيحوّل المدخرات لاستثمارات، ووظيفته الاقتصادية إنه يوجّه الموارد لأكفأ استخدام.",
-  "lec": "",
-  "howto": "«تخصيص الموارد بكفاءة» هي الجملة اللي بتتكرر في كل تعريف للنظام المالي.",
-  "steps": [
-   "وظيفة النظام المالي إنه يحوّل المدخرات لاستثمارات.",
-   "يعني يوجّه الموارد لأكفأ استخدام.",
-   "التعطيل والتقليل والمنع عكس وظيفته."
-  ]
- },
- {
-  "q": "الوساطة المالية تعني:",
-  "o": [
-   "بيع المنتجات الصناعية",
-   "نقل الأموال من المدخرين إلى المستثمرين",
-   "طباعة النقود",
-   "فرض الضرائب"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الوساطة المالية = نقل الأموال من وحدات الفائض (المدخرين) لوحدات العجز (المستثمرين).",
-  "lec": "بنك الأسئلة – سؤال وظائف الوساطة المالية: الوظيفة الرئيسية تحويل الأموال بين وحدات الفائض ووحدات العجز.",
-  "howto": "اختار أي إجابة فيها «من المدخرين إلى المستثمرين».",
-  "steps": [
-   "وظيفة الوساطة: تحويل الأموال بين وحدات الفائض ووحدات العجز.",
-   "الفائض = المدخرين، والعجز = المستثمرين.",
-   "فالإجابة: نقل الأموال من المدخرين إلى المستثمرين."
-  ]
- },
- {
-  "q": "من أهم نواحي القصور في التحليل المالي أنه يعتمد على:",
-  "o": [
-   "البيانات المستقبلية",
-   "البيانات التاريخية",
-   "البيانات النوعية",
-   "التوقعات الاقتصادية"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "أشهر قصور في التحليل المالي إنه مبني على بيانات تاريخية (قوائم الفترة اللي فاتت)، فهو بيحكي عن الماضي مش عن المستقبل.",
-  "lec": "",
-  "howto": "أي سؤال عن «قصور التحليل» أول إجابة بتفكر فيها: بيانات تاريخية.",
-  "steps": [
-   "التحليل المالي بيتبني على قوائم الفترة اللي فاتت.",
-   "يعني بيانات تاريخية بتحكي عن الماضي مش عن المستقبل.",
-   "وده أشهر قصور في التحليل."
-  ]
- },
- {
-  "q": "يرجع القصور في المقارنة بين البنوك إلى اختلاف:",
-  "o": [
-   "حجم الفروع",
-   "السياسات المحاسبية",
-   "عدد العملاء",
-   "أساليب التسويق"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "المقارنة بين بنكين بتتأثر باختلاف السياسات المحاسبية: طريقة تقييم الأصول، تكوين المخصصات، الاعتراف بالإيراد. فالأرقام مش على أساس واحد.",
-  "lec": "",
-  "howto": "«مقارنة» + «اختلاف» = سياسات محاسبية (مش حجم فروع ولا عدد عملاء).",
-  "steps": [
-   "المقارنة بين بنكين محتاجة نفس الأساس المحاسبي.",
-   "لكن كل بنك بيختلف في تقييم الأصول وتكوين المخصصات والاعتراف بالإيراد.",
-   "فالأرقام مش على أساس واحد، وده القصور."
-  ]
- },
- {
-  "q": "أي من الآتي يُعد من العوامل غير المالية؟",
-  "o": [
-   "نسبة السيولة",
-   "معدل الربحية",
-   "كفاءة الإدارة",
-   "حجم الودائع"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "العوامل غير المالية هي اللي مش بتتقاس برقم في القوائم: كفاءة الإدارة، جودة الإدارة، سمعة البنك. السيولة والربحية والودائع كلها أرقام مالية.",
-  "lec": "",
-  "howto": "لو الاختيار فيه نسبة أو مبلغ فهو مالي؛ لو وصف إداري فهو غير مالي.",
-  "steps": [
-   "العوامل المالية بتتقاس برقم في القوائم (سيولة، ربحية، ودائع).",
-   "كفاءة الإدارة وصف إداري مش بيظهر كرقم.",
-   "فهي العامل غير المالي."
-  ]
- },
- {
-  "q": "يؤدي التضخم إلى:",
-  "o": [
-   "زيادة دقة التحليل المالي",
-   "ثبات القوة الشرائية للنقود",
-   "تشويه القيم المالية الحقيقية",
-   "إلغاء التحليل المالي"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "التضخم بيرفع الأسعار فبيخلي الأرقام التاريخية تفقد معناها، فتتشوه القيم الحقيقية ومقارنة السنوات بتبقى مضللة.",
-  "lec": "",
-  "howto": "التضخم = تشويه، مش دقة ولا ثبات.",
-  "steps": [
-   "التضخم بيرفع الأسعار فبيقلل القوة الشرائية للنقود.",
-   "فالأرقام التاريخية بتفقد معناها ومقارنة السنوات بتبقى مضللة.",
-   "يعني تشويه للقيم المالية الحقيقية."
-  ]
- },
- {
-  "q": "من أوجه القصور في الاعتماد على النسب المالية فقط:",
-  "o": [
-   "تجاهل التدفقات النقدية",
-   "زيادة دقة النتائج",
-   "سهولة المقارنة",
-   "تحسين القرار المالي"
-  ],
-  "a": 0,
-  "hint": "",
-  "h": "النسب المالية بتتقاس من قائمة الدخل والمركز المالي (أساس الاستحقاق)، فمش بتشوف التدفقات النقدية الفعلية ولا توقيتها.",
-  "lec": "",
-  "howto": "«نسب مالية فقط» → العيب إنها بتتجاهل النقدية.",
-  "steps": [
-   "النسب المالية بتتحسب من قائمة الدخل والمركز المالي (أساس الاستحقاق).",
-   "فمش بتشوف النقد الفعلي ولا توقيته.",
-   "فالعيب: تجاهل التدفقات النقدية."
-  ]
- },
- {
-  "q": "يختلف التحليل المالي للبنوك التجارية عن الاستثمارية بسبب اختلاف:",
-  "o": [
-   "السياسات النقدية",
-   "طبيعة النشاط وحجم المؤسسة",
-   "السياسة الائتمانية",
-   "تعليمات البنك المركزي"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "البنك التجاري نشاطه ودائع وقروض قصيرة، والاستثماري نشاطه تمويل طويل الأجل وأوراق مالية؛ فطبيعة النشاط وحجم المؤسسة بيغيّروا بنود التحليل.",
-  "lec": "",
-  "howto": "اختار اللي فيه «طبيعة النشاط» لأنها السبب الجوهري.",
-  "steps": [
-   "البنك التجاري نشاطه ودائع وقروض قصيرة الأجل.",
-   "البنك الاستثماري نشاطه تمويل طويل الأجل وأوراق مالية.",
-   "فبنود التحليل بتختلف بسبب طبيعة النشاط وحجم المؤسسة."
-  ]
- },
- {
-  "q": "يتأثر التحليل المالي بنتائج:",
-  "o": [
-   "البيئة الاقتصادية العامة",
-   "البيئة القانونية فقط",
-   "البيئة الداخلية فقط",
-   "العوامل الشخصية"
-  ],
-  "a": 0,
-  "hint": "",
-  "h": "التحليل المالي بيتأثر بالبيئة الاقتصادية العامة: التضخم، أسعار الفائدة، النمو، السياسة النقدية. البيئة القانونية والداخلية عوامل مساعدة مش الأساس.",
-  "lec": "",
-  "howto": "«نتائج» في السؤال = الظروف اللي برّه المؤسسة (اقتصاد عام).",
-  "steps": [
-   "التحليل بيتأثر بالظروف اللي برّه المؤسسة: التضخم وأسعار الفائدة والنمو والسياسة النقدية.",
-   "دي البيئة الاقتصادية العامة.",
-   "والقانونية والداخلية عوامل مساعدة مش الأساس."
-  ]
- },
- {
-  "q": "من وسائل الحد من نواحي القصور في التحليل المالي:",
-  "o": [
-   "تجاهل التحليل المالي",
-   "الاعتماد على النسب فقط",
-   "استخدام التحليل التنبؤي",
-   "إلغاء القوائم المالية"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "من وسائل الحد من القصور: التحليل التنبؤي (بيانات مستقبلية)، ودمج العوامل غير المالية، ومقارنة بمعايير القطاع.",
-  "lec": "",
-  "howto": "أي اختيار بيقول «تجاهل» أو «إلغاء» فهو غلط بالمنطق.",
-  "steps": [
-   "وسائل الحد من القصور: بيانات مستقبلية ودمج عوامل غير مالية ومقارنة بمعايير القطاع.",
-   "التحليل التنبؤي هو اللي بيغطي الجانب المستقبلي.",
-   "التجاهل والإلغاء والاعتماد على النسب بس بيزودوا القصور."
-  ]
- },
- {
-  "q": "يهدف دمج العوامل غير المالية مع التحليل المالي إلى:",
-  "o": [
-   "زيادة تعقيد التحليل",
-   "تقليل المخاطر",
-   "تحسين جودة القرار المالي",
-   "إلغاء التحليل التقليدي"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "دمج العوامل غير المالية (كفاءة الإدارة، جودة الأصول، السمعة) مع الأرقام بيطلع صورة أكمل، وده بيحسّن جودة القرار المالي.",
-  "lec": "",
-  "howto": "«دمج» → النتيجة دايمًا «تحسين جودة القرار».",
-  "steps": [
-   "العوامل غير المالية (كفاءة الإدارة، جودة الأصول، السمعة) بتكمّل الأرقام.",
-   "فبتطلع صورة أكمل للمؤسسة.",
-   "والنتيجة تحسين جودة القرار المالي."
-  ]
- },
- {
-  "q": "من نتائج تجاهل نواحي القصور في التحليل المالي:",
-  "o": [
-   "قرارات مالية رشيدة",
-   "استقرار مالي أكبر",
-   "قرارات مالية غير دقيقة",
-   "زيادة كفاءة التحليل"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "لو تجاهلت قصور التحليل هتبني قرار على أرقام تاريخية وناقصة، فالنتيجة قرارات مالية غير دقيقة.",
-  "lec": "",
-  "howto": "تجاهل القصور = قرار غلط، مش قرار رشيد.",
-  "steps": [
-   "تجاهل القصور معناه إنك بتبني القرار على أرقام تاريخية وناقصة.",
-   "فالقرار يطلع غير دقيق.",
-   "مش رشيد ولا بيزود الاستقرار."
-  ]
- },
- {
-  "q": "يقصد بالدورة النقدية:",
-  "o": [
-   "دورة الإنتاج",
-   "حركة النقد داخل المؤسسة",
-   "دورة رأس المال",
-   "دورة المخزون"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الدورة النقدية هي حركة النقد داخل المؤسسة: من الحصول على النقدية، للاستخدام، لاستردادها.",
-  "lec": "",
-  "howto": "«دورة نقدية» = حركة النقد نفسها، مش دورة إنتاج ولا مخزون.",
-  "steps": [
-   "الدورة النقدية بتوصف حركة النقد.",
-   "من الحصول عليه، للاستخدام، لاسترداده.",
-   "مش دورة إنتاج ولا مخزون ولا رأس مال."
-  ]
- },
- {
-  "q": "من التدفقات النقدية الداخلة:",
-  "o": [
-   "سداد القروض",
-   "منح القروض",
-   "تحصيل الأقساط",
-   "المصروفات الإدارية"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "تحصيل الأقساط نقد داخل. سداد القروض ومنح القروض والمصروفات الإدارية كلها نقد خارج.",
-  "lec": "",
-  "howto": "اسأل: الفلوس جاية للمؤسسة ولا ماشية منها؟",
-  "steps": [
-   "التدفق الداخل = نقد جاي للمؤسسة.",
-   "تحصيل الأقساط نقد داخل.",
-   "سداد القروض ومنح القروض والمصروفات الإدارية نقد خارج."
-  ]
- },
- {
-  "q": "تهدف إدارة الدورة النقدية إلى:",
-  "o": [
-   "تعظيم المخاطر",
-   "تحقيق التوازن بين السيولة والربحية",
-   "زيادة المصروفات",
-   "تقليل الإيرادات"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "إدارة الدورة النقدية بتحاول تقصّر المدة اللي النقد بيقعد فيها برّه، من غير ما تضيّق على العملاء ولا تخسر مبيعات؛ يعني توازن بين السيولة والربحية.",
-  "lec": "",
-  "howto": "هدف أي إدارة نقدية = توازن سيولة/ربحية.",
-  "steps": [
-   "إدارة الدورة النقدية بتحاول تقصّر مدة خروج النقد.",
-   "من غير ما تضيّق على العملاء ولا تخسر مبيعات.",
-   "يعني توازن بين السيولة والربحية."
-  ]
- },
- {
-  "q": "من مراحل الدورة النقدية:",
-  "o": [
-   "الإنتاج",
-   "التخزين",
-   "استرداد النقدية",
-   "التسويق"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "مراحل الدورة النقدية: الحصول على النقدية، ثم استخدامها، ثم استرداد النقدية. الإنتاج والتخزين والتسويق مراحل تشغيل مش مراحل للدورة النقدية.",
-  "lec": "",
-  "howto": "دور على الكلمة اللي فيها «نقدية» حرفيًا.",
-  "steps": [
-   "مراحل الدورة: الحصول على النقدية، استخدامها، استردادها.",
-   "الإنتاج والتخزين والتسويق مراحل تشغيل.",
-   "فالإجابة اللي فيها «نقدية» حرفيًا."
-  ]
- },
- {
-  "q": "تؤثر سياسة الائتمان على:",
-  "o": [
-   "الدورة النقدية",
-   "الهيكل الإداري",
-   "عدد الفروع",
-   "الموارد البشرية"
-  ],
-  "a": 0,
-  "hint": "",
-  "h": "سياسة الائتمان بتحدد مين ياخد آجل وكام يوم، فبتحدد مدة التحصيل، وبالتالي بتطوّل أو تقصّر الدورة النقدية.",
-  "lec": "",
-  "howto": "ائتمان → تحصيل → دورة نقدية.",
-  "steps": [
-   "سياسة الائتمان بتحدد مين ياخد آجل وكام يوم.",
-   "فبتحدد مدة التحصيل.",
-   "فالنتيجة تطول أو تقصر الدورة النقدية."
-  ]
- },
- {
-  "q": "يمثل الفرق بين التدفقات الداخلة والخارجة:",
-  "o": [
-   "رأس المال",
-   "صافي التدفق النقدي",
-   "الأرباح",
-   "الاحتياطيات"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "صافي التدفق النقدي = التدفقات الداخلة − التدفقات الخارجة في الفترة.",
-  "lec": "",
-  "howto": "كلمة «صافي» معناها فرق بين داخلة وخارجة.",
-  "steps": [
-   "صافي = الفرق بين الداخل والخارج.",
-   "صافي التدفق النقدي = التدفقات الداخلة − التدفقات الخارجة.",
-   "مش رأس مال ولا أرباح ولا احتياطيات."
-  ]
- },
- {
-  "q": "من مخاطر الدورة النقدية:",
-  "o": [
-   "مخاطر السيولة",
-   "مخاطر التسويق",
-   "مخاطر الإنتاج",
-   "المخاطر البيئية"
-  ],
-  "a": 0,
-  "hint": "",
-  "h": "أهم مخاطر الدورة النقدية هي مخاطر السيولة: إن النقد ما يكفيش في وقت الالتزام.",
-  "lec": "",
-  "howto": "دورة نقدية → مشكلة نقد → سيولة.",
-  "steps": [
-   "الدورة النقدية بتحكم توقيت دخول وخروج النقد.",
-   "لو النقد ما كفيش وقت الالتزام = مخاطر سيولة.",
-   "التسويق والإنتاج والبيئة مش مخاطر الدورة النقدية."
-  ]
- },
- {
-  "q": "الإفراط في السيولة يؤدي إلى:",
-  "o": [
-   "زيادة الربحية",
-   "انخفاض الربحية",
-   "انعدام المخاطر",
-   "زيادة التكاليف الثابتة"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "السيولة الزيادة معناها فلوس قاعدة مش مستثمرة، فالعائد عليها صفر أو قليل، فالربحية بتنخفض.",
-  "lec": "",
-  "howto": "«إفراط» في أي حاجة = تكلفة فرصة بديلة.",
-  "steps": [
-   "الإفراط في السيولة معناه فلوس قاعدة مش مستثمرة.",
-   "العائد عليها صفر أو قليل (تكلفة فرصة بديلة).",
-   "فالربحية بتنخفض."
-  ]
- },
- {
-  "q": "تبدأ الدورة النقدية عادةً بـ:",
-  "o": [
-   "تحصيل الأقساط",
-   "الحصول على النقدية",
-   "سداد الالتزامات",
-   "إعادة التوظيف"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الدورة بتبدأ بالحصول على النقدية (تمويل/تحصيل)، وبعدها استخدام، وبعدها استرداد.",
-  "lec": "",
-  "howto": "البداية دايمًا الحصول على النقد.",
-  "steps": [
-   "الدورة بتبدأ بالحصول على النقدية (تمويل أو تحصيل).",
-   "بعدها استخدام، وبعدها استرداد.",
-   "فالبداية الحصول على النقد."
-  ]
- },
- {
-  "q": "تعد الدورة النقدية مؤشرًا على:",
-  "o": [
-   "كفاءة الإدارة النقدية",
-   "عدد العملاء",
-   "حجم المؤسسة",
-   "الهيكل التنظيمي"
-  ],
-  "a": 0,
-  "hint": "",
-  "h": "طول أو قصر الدورة النقدية مؤشر على كفاءة الإدارة النقدية: كل ما تقصر، كل ما الإدارة أحسن.",
-  "lec": "",
-  "howto": "مؤشر كفاءة = مقياس أداء إداري.",
-  "steps": [
-   "طول أو قصر الدورة مقياس أداء.",
-   "كل ما تقصر، كل ما النقد بيرجع أسرع.",
-   "فالمؤشر على كفاءة الإدارة النقدية."
-  ]
- },
- {
-  "q": "الهدف الأساسي لبيان التدفق النقدي هو:",
-  "o": [
-   "قياس الربحية",
-   "قياس السيولة",
-   "قياس الإنتاج",
-   "قياس المبيعات"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الهدف الأساسي لبيان التدفق النقدي هو قياس السيولة: قدرة المؤسسة على توليد النقد وسداد التزاماتها.",
-  "lec": "محاضرة 6 (إعداد بيان التدفق النقدي): البيان أداة لقياس صورة الأسباب، ولأن المؤسسة ممكن تطلع ربح محاسبي ومن غير تدفقات نقدية كافية، فالبيان بيقيس قدرتها الفعلية على السداد.",
-  "howto": "بيان التدفق النقدي = سيولة. قائمة الدخل = ربحية.",
-  "steps": [
-   "بيان التدفق النقدي بيقيس النقد الفعلي الداخل والخارج.",
-   "فبيبيّن قدرة المؤسسة على توليد النقد وسداد التزاماتها.",
-   "والنتيجة قياس السيولة، والربحية مكانها قائمة الدخل."
-  ]
- },
- {
-  "q": "أي من التالي يُضاف عند إعداد التدفق النقدي بالطريقة غير المباشرة؟",
-  "o": [
-   "زيادة الخصوم",
-   "الإهلاك",
-   "شراء معدات",
-   "سداد قرض"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الإهلاك مصروف غير نقدي اتخصم وهو بيحسب الربح، فلما نرجع للتدفق النقدي بنضيفه تاني.",
-  "lec": "",
-  "steps": [
-   "ابدأ بصافي الربح بعد الضريبة.",
-   "اشيل أثر البنود غير النقدية: الإهلاك يتضاف.",
-   "بعدها عدّل تغيرات رأس المال العامل."
-  ],
-  "howto": "الطريقة غير المباشرة: ابدأ بصافي الربح، ضيف المصروفات غير النقدية (الإهلاك)."
- },
- {
-  "q": "زيادة الدائنين تؤدي إلى:",
-  "o": [
-   "نقص النقدية",
-   "عدم التأثير",
-   "زيادة النقدية",
-   "انخفاض الربح"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "زيادة الدائنين معناها إنك اشتريت بالأجل ولم تسدد، فالنقد فضل معاك؛ فبتتضاف للتدفق.",
-  "lec": "",
-  "steps": [
-   "لو الالتزام زاد: مفيش نقد خرج → يتضاف.",
-   "لو الالتزام قل (سددت): نقد خرج → يتخصم."
-  ],
-  "howto": "زيادة التزام = النقد اتحفظ = إضافة."
- },
- {
-  "q": "شراء أوراق مالية طويلة الأجل يُصنف ضمن:",
-  "o": [
-   "أنشطة تشغيلية",
-   "أنشطة تمويلية",
-   "أنشطة استثمارية",
-   "أنشطة إدارية"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "شراء أوراق مالية طويلة الأجل استثمار في أصل طويل، فهو نشاط استثماري.",
-  "lec": "",
-  "howto": "أصول طويلة الأجل (شراء/بيع) = استثماري.",
-  "steps": [
-   "شراء ورقة مالية طويلة الأجل = استثمار في أصل طويل الأجل.",
-   "الأنشطة الاستثمارية هي اللي بتتعامل مع الأصول طويلة الأجل.",
-   "فمش تشغيلي ولا تمويلي ولا إداري."
-  ]
- },
- {
-  "q": "توزيع الأرباح النقدية يُعد:",
-  "o": [
-   "نشاطًا تشغيليًا",
-   "نشاطًا تمويليًا",
-   "نشاطًا استثماريًا",
-   "إيرادًا"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "توزيع أرباح نقدية بيخرج نقد للملاك، وده نشاط تمويلي لأنه بيتعامل مع مصادر التمويل وعائدها.",
-  "lec": "",
-  "howto": "أسهم/قروض/توزيعات = تمويلي.",
-  "steps": [
-   "توزيع الأرباح النقدية بيخرج نقد للملاك.",
-   "وده بيتعامل مع مصادر التمويل وعائدها.",
-   "فالنشاط تمويلي."
-  ]
- },
- {
-  "q": "المعادلة الصحيحة لبيان التدفق النقدي هي:",
-  "o": [
-   "الربح = الإيرادات − المصروفات",
-   "النقدية = الأصول − الخصوم",
-   "صافي التغير في النقدية = تشغيلية + استثمارية + تمويلية",
-   "رأس المال العامل = النقدية فقط"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "المعادلة: صافي التغير في النقدية = التدفق التشغيلي + الاستثماري + التمويلي.",
-  "lec": "محاضرة 6: تقسيم التدفقات لتلات أنشطة رئيسية (تشغيلية، استثمارية، تمويلية) هو أساس البيان.",
-  "howto": "احفظ المعادلة: صافي التغير = تشغيلي + استثماري + تمويلي.",
-  "steps": [
-   "البيان بيتقسم لتلات أنشطة: تشغيلية واستثمارية وتمويلية.",
-   "صافي التغير في النقدية = التشغيلي + الاستثماري + التمويلي.",
-   "دي معادلة البيان، والباقي معادلات قوائم تانية."
-  ]
- },
- {
-  "q": "الطريقة المباشرة تعتمد على:",
-  "o": [
-   "صافي الربح",
-   "المقبوضات والمدفوعات الفعلية",
-   "الإهلاك",
-   "رأس المال"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الطريقة المباشرة بتجمع المقبوضات والمدفوعات الفعلية (نقد داخل ونقد خارج) بدل ما تبدأ من صافي الربح.",
-  "lec": "",
-  "howto": "مباشرة = مقبوضات ومدفوعات. غير مباشرة = صافي ربح + تعديلات.",
-  "steps": [
-   "المباشرة بتجمع المقبوضات والمدفوعات الفعلية.",
-   "مش بتبدأ من صافي الربح.",
-   "غير المباشرة هي اللي بتبدأ من صافي الربح وتعدّله."
-  ]
- },
- {
-  "q": "إذا زادت الذمم المدينة بمبلغ 100,000 جنيه فإنها:",
-  "o": [
-   "تُضاف للتدفق",
-   "تُخصم من التدفق",
-   "لا تؤثر",
-   "تزيد الربح فقط"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "زيادة الذمم المدينة معناها إنك بعت بالأجل ولم تحصّل، فالنقد محصلش؛ فبتتخصم من التدفق.",
-  "lec": "",
-  "steps": [
-   "المبيعات اتسجلت في الربح لكن النقد لسه مجاش.",
-   "الزيادة في الذمم المدينة تتخصم عشان نرجع للنقد الفعلي."
-  ],
-  "howto": "زيادة أصل متداول = نقد اتحبس = خصم."
- },
- {
-  "q": "التدفق التشغيلي الموجب يشير إلى:",
-  "o": [
-   "ضعف النشاط",
-   "كفاءة النشاط الأساسي",
-   "ارتفاع الديون",
-   "خسارة محاسبية"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "التدفق التشغيلي الموجب معناه إن النشاط الأساسي بيولّد نقد فعلي، وده مؤشر كفاءة.",
-  "lec": "",
-  "howto": "تشغيلي موجب = النشاط الأساسي صح.",
-  "steps": [
-   "التدفق التشغيلي = النقد المتولد من النشاط الأساسي.",
-   "لو موجب يعني النشاط بيولّد نقد فعلي.",
-   "فده مؤشر كفاءة، مش ضعف ولا ديون."
-  ]
- },
- {
-  "q": "الفرق بين الربح والتدفق النقدي يرجع أساسًا إلى:",
-  "o": [
-   "تغير أسعار الفائدة",
-   "أساس الاستحقاق",
-   "التضخم",
-   "حجم البنك"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الربح بيتحسب على أساس الاستحقاق (إيراد لما يستحق ومصروف لما يستحق)، والتدفق النقدي على أساس الحركة الفعلية؛ فالفرق جوهري.",
-  "lec": "",
-  "howto": "السبب الأساسي دايمًا: أساس الاستحقاق.",
-  "steps": [
-   "الربح بيتحسب على أساس الاستحقاق: إيراد لما يستحق ومصروف لما يستحق.",
-   "التدفق النقدي على أساس الحركة الفعلية للنقد.",
-   "فالفرق جوهري وسببه أساس الاستحقاق."
-  ]
- },
- {
-  "q": "من الأنشطة التشغيلية:",
-  "o": [
-   "بيع أصل ثابت",
-   "إصدار أسهم",
-   "تحصيل الفوائد",
-   "شراء استثمارات طويلة الأجل"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "تحصيل الفوائد نقد داخل من النشاط الجاري، فبيتصنف تشغيلي. بيع أصل ثابت استثماري، إصدار أسهم تمويلي.",
-  "lec": "",
-  "howto": "تشغيلي = إيراد/مصروف النشاط اليومي.",
-  "steps": [
-   "التشغيلي = إيراد ومصروف النشاط اليومي.",
-   "تحصيل الفوائد نقد داخل من النشاط الجاري.",
-   "بيع أصل ثابت استثماري، وإصدار أسهم تمويلي."
-  ]
- },
- {
-  "q": "تعتمد الطريقة غير المباشرة على:",
-  "o": [
-   "المقبوضات النقدية",
-   "صافي الربح",
-   "حجم المبيعات",
-   "رأس المال"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "الطريقة غير المباشرة بتبدأ من صافي الربح وتعدّله للوصول للنقد.",
-  "lec": "",
-  "howto": "غير مباشرة = صافي الربح أول سطر.",
-  "steps": [
-   "غير المباشرة بتبدأ من صافي الربح.",
-   "وبعدها بتعدّله للوصول للنقد: تشيل غير النقدي وتعدّل رأس المال العامل.",
-   "فالإجابة: صافي الربح."
-  ]
- },
- {
-  "q": "الإهلاك في بيان التدفق النقدي:",
-  "o": [
-   "يُخصم",
-   "لا يُعالج",
-   "يُضاف مرة أخرى",
-   "يُحذف من القوائم"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "الإهلاك مصروف غير نقدي، فبيتضاف مرة أخرى لصافي الربح عند إعداد البيان.",
-  "lec": "",
-  "howto": "أي مصروف غير نقدي = يتضاف.",
-  "steps": [
-   "الإهلاك مصروف غير نقدي.",
-   "فبيتضاف مرة أخرى لصافي الربح عند إعداد البيان.",
-   "مش بيتخصم ولا بيتحذف."
-  ]
- },
- {
-  "q": "من الأنشطة الاستثمارية:",
-  "o": [
-   "تحصيل الأقساط",
-   "شراء أوراق مالية طويلة الأجل",
-   "سداد المصروفات",
-   "دفع الأجور"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "شراء أوراق مالية طويلة الأجل استثمار، فهو ضمن الأنشطة الاستثمارية.",
-  "lec": "",
-  "howto": "استثماري = أصول طويلة الأجل.",
-  "steps": [
-   "الأصول طويلة الأجل هي مجال الأنشطة الاستثمارية.",
-   "شراء أوراق مالية طويلة الأجل استثمار في أصل طويل.",
-   "فمش تشغيلي ولا تمويلي."
-  ]
- },
- {
-  "q": "من الأنشطة التمويلية:",
-  "o": [
-   "بيع أصل ثابت",
-   "شراء معدات",
-   "سداد قرض طويل الأجل",
-   "تحصيل عمولات"
-  ],
-  "a": 2,
-  "hint": "",
-  "h": "سداد قرض طويل الأجل حركة في مصادر التمويل، فهو نشاط تمويلي.",
-  "lec": "",
-  "howto": "تمويلي = قروض/أسهم/توزيعات.",
-  "steps": [
-   "التمويلي بيتعامل مع القروض والأسهم والتوزيعات.",
-   "سداد قرض طويل الأجل حركة في مصادر التمويل.",
-   "فالنشاط تمويلي."
-  ]
- },
- {
-  "q": "يهدف بيان التدفق النقدي إلى:",
-  "o": [
-   "إلغاء القوائم الأخرى",
-   "تقييم السيولة",
-   "تحديد الهيكل الإداري",
-   "زيادة المصروفات"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "البيان هدفه تقييم السيولة: هل المؤسسة قادرة تولّد نقد وتسدد؟",
-  "lec": "",
-  "howto": "الهدف = سيولة.",
-  "steps": [
-   "البيان بيوضح النقد الداخل والخارج في الفترة.",
-   "فبيجاوب: هل المؤسسة قادرة تولّد نقد وتسدد؟",
-   "والهدف تقييم السيولة."
-  ]
- },
- {
-  "q": "يستخدم بيان التدفق النقدي في:",
-  "o": [
-   "التسويق",
-   "التخطيط المالي",
-   "الموارد البشرية",
-   "التنظيم الإداري"
-  ],
-  "a": 1,
-  "hint": "",
-  "h": "البيان بيستخدم في التخطيط المالي: تقدير الاحتياج النقدي وتوقيت السداد والتوسع.",
-  "lec": "",
-  "howto": "الاستخدام = تخطيط مالي.",
-  "steps": [
-   "البيان بيدي تقدير للاحتياج النقدي وتوقيت السداد والتوسع.",
-   "وده استخدام في التخطيط المالي.",
-   "التسويق والموارد البشرية والتنظيم مش استخداماته."
-  ]
- }
-];
-const tfData = [
- {
-  "q": "التخطيط المالي يقوم برفع كفاءة الأداء المالي وتحقيق الأهداف بصورة اقتصادية.",
-  "a": false,
-  "hint": "",
-  "h": "الجملة دي هي تعريف **التنظيم المالي** مش التخطيط المالي. التخطيط المالي = التهيؤ والاستعداد للمستقبل. فالوصف في مكان غلط، فالإجابة خطأ.",
-  "lec": "إجابة الدكتور في بنك الأسئلة (سؤال نظري 1 – وظائف الإدارة المالية).",
-  "steps": [
-   "التخطيط المالي = التهيؤ والاستعداد للمستقبل.",
-   "التنظيم المالي = رفع كفاءة الأداء المالي وتوزيع الوظائف وتحديد المسؤوليات.",
-   "فالجملة نسبت وظيفة التنظيم للتخطيط ⇒ خطأ."
-  ],
-  "howto": "لو الجملة بتوصف وظيفة تانية غير اللي في أولها، فهي خطأ — ده أشهر فخ في الباب الأول."
- },
- {
-  "q": "التنظيم المالي يعني التهيؤ والاستعداد للمستقبل.",
-  "a": false,
-  "hint": "",
-  "h": "«التهيؤ والاستعداد للمستقبل» هو تعريف **التخطيط المالي** مش التنظيم المالي.",
-  "lec": "بنك الأسئلة – سؤال نظري 1.",
-  "steps": [
-   "التخطيط = استعداد وتصور للمستقبل.",
-   "التنظيم = توزيع وظائف ومسؤوليات.",
-   "فالجملة نسبت تعريف التخطيط للتنظيم ⇒ خطأ."
-  ],
-  "howto": "الجملتين 1 و2 متبادلتين؛ لو حفظت واحدة عرفت التانية."
- },
- {
-  "q": "الرقابة المالية: لا يحقق التخطيط المالي أهدافه ما لم يكن قد اقترن بنظام رقابي فعال.",
-  "a": true,
-  "hint": "",
-  "h": "الرقابة المالية مكمّلة للتخطيط: التخطيط ما بيحققش أهدافه إلا لو اتقرن بنظام رقابي فعال بيقيس الانحراف ويصححه. فالجملة صح.",
-  "lec": "بنك الأسئلة – سؤال نظري 1: «لا يحقق التخطيط المالي أهدافه ما لم يكن قد اقترن بنظام رقابي فعال».",
-  "howto": "أي جملة فيها «لا يتحقق ... إلا بـ ...» وعناصرها منطقية = صح.",
-  "steps": [
-   "التخطيط لوحده من غير متابعة مبيتحققش.",
-   "الرقابة بتقيس الانحراف وتصححه.",
-   "فالتخطيط ما بيحققش أهدافه إلا بنظام رقابي فعال ⇒ صح."
-  ]
- },
- {
-  "q": "من خصائص الوسطاء الماليين ارتفاع نسبة صافي حقوق الملكية لإجمالي مصادر الأموال الخاصة بالوسطاء الماليين، بينما يتمثل الشطر الصغير من تلك المصادر في التزامات مالية، وذلك على عكس قطاع الأعمال الذي يعتمد بصفة أساسية على صافي حق الملكية ولا تمثل الالتزامات المالية إلا نسبة قليلة من المصادر.",
-  "a": false,
-  "hint": "",
-  "h": "الجملة مقلوبة. الوسطاء الماليون أغلب مصادر أموالهم التزامات مالية (ودائع العملاء) وحقوق الملكية نسبة صغيرة، وقطاع الأعمال هو اللي بيعتمد أساسًا على حقوق الملكية.",
-  "lec": "",
-  "steps": [
-   "البنك/الوسيط: أمواله في الأساس ودائع (التزامات).",
-   "قطاع الأعمال: أمواله في الأساس حقوق ملكية.",
-   "فالجملة عكست الاتنين ⇒ خطأ."
-  ],
-  "howto": "قلب الحقيقة = خطأ. الوسطاء بيشتغلوا بأموال الغير."
- },
- {
-  "q": "ليست هناك خصائص معينة تميز الوسطاء الماليين عن غيرهم من المنشآت الأخرى التي تعمل في قطاع الأعمال.",
-  "a": false,
-  "hint": "",
-  "h": "الوسطاء الماليون ليهم خصائص مميزة: بيشتغلوا بأموال الغير، ومنتجهم خدمات مالية، وأصولهم في الأساس أصول مالية مش إنتاجية. فالجملة خطأ.",
-  "lec": "",
-  "howto": "أي جملة فيها «ليست هناك خصائص» في سؤال عن مؤسسات = خطأ غالبًا.",
-  "steps": [
-   "الوسطاء الماليون بيشتغلوا بأموال الغير.",
-   "ومنتجهم خدمات مالية، وأصولهم أصول مالية مش إنتاجية.",
-   "فلهم خصائص مميزة ⇒ الجملة خطأ."
-  ]
- },
- {
-  "q": "تصنيف المؤسسات المالية إلى مجموعتين هما مؤسسات مالية تتلقى الودائع ومؤسسات مالية لا تتلقى الودائع.",
-  "a": false,
-  "hint": "",
-  "h": "التصنيف في الجملة ناقص. الأنواع نوعين كبيرين: مؤسسات تقوم بدور الوساطة (وتنقسم لمؤسسات تتلقى الودائع ومؤسسات لا تتلقى الودائع)، ومؤسسات لا تقوم بدور الوساطة (سماسرة وتجار أوراق مالية وبنوك استثمار).",
-  "lec": "بنك الأسئلة – سؤال نظري 11 (أنواع المؤسسات المالية).",
-  "steps": [
-   "المستوى الأول: وساطة / غير وساطة.",
-   "الوساطة نفسها: تتلقى ودائع / لا تتلقى.",
-   "فالجملة اختصرت التصنيف كله في شق واحد ⇒ خطأ."
-  ],
-  "howto": "لما التصنيف يبقى فيه مستويين، الجملة اللي بتختصره في مستوى واحد تبقى ناقصة = خطأ."
- },
- {
-  "q": "ينحصر دور المؤسسات المالية في تعبئة وتجميع المدخرات وتمويل القطاعات الاقتصادية المختلفة فقط.",
-  "a": false,
-  "hint": "",
-  "h": "دور المؤسسات المالية أوسع من تعبئة المدخرات وتمويل القطاعات: بتقدم خدمات دفع وتحويل، وتوافق بين مدد الاستحقاق، وبتخفض المخاطر بالتنويع، وبتوفر معلومات وتحليل. فكلمة «فقط» بتخليها خطأ.",
-  "lec": "بنك الأسئلة – سؤال نظري 4 (وظائف الوساطة المالية).",
-  "howto": "أي جملة فيها «ينحصر ... فقط» في وصف وظائف = غالبًا خطأ.",
-  "steps": [
-   "دورها أوسع من تعبئة المدخرات وتمويل القطاعات.",
-   "بتقدم خدمات دفع وتحويل، وتوافق بين مدد الاستحقاق، وبتخفض المخاطر بالتنويع.",
-   "فكلمة «ينحصر … فقط» هي الغلط ⇒ خطأ."
-  ]
- },
- {
-  "q": "تتركز أساليب التمويل في البنوك الإسلامية في منح القروض بأنواعها المختلفة للعملاء.",
-  "a": false,
-  "hint": "",
-  "h": "البنوك الإسلامية مش بتشتغل بالقروض بفايدة؛ أساليبها صيغ تمويل: مرابحة، مشاركة، مضاربة، إجارة، سلم، استصناع. فالجملة خطأ.",
-  "lec": "",
-  "howto": "إسلامي = صيغ تمويل، مش قروض بفايدة.",
-  "steps": [
-   "البنوك الإسلامية مش بتشتغل بالقروض بفايدة.",
-   "أساليبها صيغ تمويل: مرابحة، مشاركة، مضاربة، إجارة، سلم، استصناع.",
-   "فالجملة خطأ."
-  ]
- },
- {
-  "q": "يتركز دور البنوك التجارية في تلقي الودائع ومنح القروض والاستثمار في الأوراق المالية فقط.",
-  "a": false,
-  "hint": "",
-  "h": "دور البنوك التجارية أوسع: غير الودائع والقروض والاستثمار في الأوراق المالية، فيه أنشطة فرعية كتيرة (شراء وبيع نقد أجنبي، تحصيل شيكات، بطاقات ائتمان، تأجير خزائن، خدمات استشارية). فكلمة «فقط» بتخليها خطأ.",
-  "lec": "بنك الأسئلة – سؤال نظري 3 (أنشطة البنوك التجارية: أساسية + فرعية).",
-  "howto": "«فقط» مع أنشطة البنك التجاري = خطأ.",
-  "steps": [
-   "غير الودائع والقروض والاستثمار في الأوراق المالية، فيه أنشطة فرعية كتيرة.",
-   "زي النقد الأجنبي وتحصيل الشيكات والبطاقات وتأجير الخزائن والخدمات الاستشارية.",
-   "فكلمة «فقط» بتخليها خطأ."
-  ]
- },
- {
-  "q": "تقدم البنوك المتخصصة الائتمان قصير الأجل لكافة القطاعات الاقتصادية دون تفرقة مثلها مثل البنوك التجارية.",
-  "a": false,
-  "hint": "",
-  "h": "البنوك المتخصصة بتخدم قطاع معين (صناعي/عقاري/زراعي) وبتمنح ائتمان متوسط وطويل الأجل، مش ائتمان قصير لكل القطاعات زي التجارية.",
-  "lec": "",
-  "howto": "متخصص = قطاع محدد + أجل أطول.",
-  "steps": [
-   "البنك المتخصص بيخدم قطاع معين (صناعي/عقاري/زراعي).",
-   "وبيمنح ائتمان متوسط وطويل الأجل.",
-   "فمش زي التجارية في القصير ولكل القطاعات ⇒ خطأ."
-  ]
- },
- {
-  "q": "السيولة في البنوك التجارية أخطر من السيولة في المشروعات التجارية.",
-  "a": true,
-  "hint": "",
-  "h": "السيولة في البنك التجاري أخطر لأن البنك بيشتغل بأموال المودعين اللي ممكن يسحبوها في أي وقت؛ أي إخفاق في السيولة بيوّلد سحب جماعي وعدوى للجهاز المصرفي كله. المشروع التجاري بيعتمد على رأس ماله.",
-  "lec": "",
-  "steps": [
-   "الودائع مستحقة السداد عند الطلب.",
-   "البنك بيحوّل قصير الأجل لطويل الأجل (مخاطر تحويل).",
-   "فالتأخر في سداد بيولّد سحب جماعي ⇒ أخطر."
-  ],
-  "howto": "خطر السيولة بيتضاعف لما فلوسك مش فلوسك."
- },
- {
-  "q": "ليس هناك فرق بين أساليب التمويل في البنوك الإسلامية وأساليب التمويل في البنوك التجارية.",
-  "a": false,
-  "hint": "",
-  "h": "البنوك الإسلامية بتشتغل بصيغ تمويل وشراكة في الربح والخسارة، والبنوك التجارية بتشتغل بالفايدة. ففي فرق جوهري.",
-  "lec": "",
-  "howto": "أي جملة «لا فرق» بين إسلامي وتجاري = خطأ.",
-  "steps": [
-   "الإسلامي بيشتغل بصيغ تمويل وشراكة في الربح والخسارة.",
-   "التجاري بيشتغل بالفايدة.",
-   "ففي فرق جوهري ⇒ خطأ."
-  ]
- },
- {
-  "q": "نسبة الاحتياطي القانوني عبارة عن الأموال التي تحتفظ بها البنوك التجارية لديها.",
-  "a": false,
-  "hint": "",
-  "h": "نسبة الاحتياطي القانوني البنك بيحتفظ بيها **لدى البنك المركزي**، مش عنده في خزينته. الجملة بتقول «لديها» ⇒ خطأ.",
-  "lec": "",
-  "steps": [
-   "البنك المركزي بيلزم البنوك بنسبة من الودائع.",
-   "بتتحفظ في حساب لدى المركزي، مش في خزينة البنك.",
-   "فكلمة «لديها» هي الغلط."
-  ],
-  "howto": "الاحتياطي القانوني مكانه البنك المركزي."
- },
- {
-  "q": "إن أرصدة البنوك لدى البنك المركزي في إطار النسب القانونية تستحق فائدة بالأسعار السائدة.",
-  "a": false,
-  "hint": "",
-  "h": "أرصدة البنوك لدى البنك المركزي في إطار النسب القانونية **لا تستحق فائدة**؛ هي احتياطي إلزامي مش استثمار. فالجملة خطأ.",
-  "lec": "",
-  "howto": "احتياطي قانوني = تكلفة فرصة بديلة، مش عائد.",
-  "steps": [
-   "الأرصدة دي احتياطي إلزامي، مش استثمار.",
-   "والاحتياطي القانوني لا يستحق فائدة.",
-   "فهو تكلفة فرصة بديلة ⇒ الجملة خطأ."
-  ]
- },
- {
-  "q": "تعتبر كل الأوراق التجارية المخصومة أصولاً سائلة من وجهة نظر البنك.",
-  "a": false,
-  "hint": "",
-  "h": "مش كل الأوراق التجارية المخصومة أصول سائلة؛ اللي أجالها قصيرة وقابلة للتداول بس هي اللي تعتبر سائلة، والطويلة تبقى شبه سائلة أو غير سائلة.",
-  "lec": "",
-  "howto": "«كل» + «مخصومة» = خطأ.",
-  "steps": [
-   "اللي أجالها قصيرة وقابلة للتداول بس هي اللي تعتبر سائلة.",
-   "والطويلة تبقى شبه سائلة أو غير سائلة.",
-   "فكلمة «كل» بتخليها خطأ."
-  ]
- },
- {
-  "q": "تعرف الأصول السائلة بأنها الأصول الصعب تحويلها إلى نقدية بسرعة وبدون تحمل خسائر.",
-  "a": false,
-  "hint": "",
-  "h": "الجملة عكست التعريف. الأصول السائلة هي **السهلة** التحويل لنقدية بسرعة وبدون خسائر.",
-  "lec": "بنك الأسئلة – سؤال نظري 10: «تعرف الأصول السائلة بأنها الأصول السهلة التحويل إلى نقدية بسرعة وسهولة وبدون خسائر وقت الحاجة إليها».",
-  "howto": "سائل = سهل التحويل لنقد. كلمة «الصعب» بتخليها خطأ.",
-  "steps": [
-   "الأصول السائلة = السهلة التحويل لنقدية بسرعة وبدون خسائر.",
-   "والجملة حطت «الصعب» بدل «السهل».",
-   "فالتعريف مقلوب ⇒ خطأ."
-  ]
- },
- {
-  "q": "تتركز المتطلبات التشريعية الخاصة بضبط السيولة في نسبة الاحتياطي القانوني والمفروض من البنك المركزي.",
-  "a": false,
-  "hint": "",
-  "h": "المتطلبات التشريعية مش نسبة الاحتياطي بس: فيه كمان نسبة السيولة القانونية وتعليمات البنك المركزي عن تكوين الأصول السائلة. فحصرها في نسبة واحدة = خطأ.",
-  "lec": "",
-  "howto": "«تتركز ... في» = تشوف لو فيه غيره، وغالبًا فيه.",
-  "steps": [
-   "فيه كمان نسبة السيولة القانونية.",
-   "وتعليمات البنك المركزي عن تكوين الأصول السائلة.",
-   "فحصرها في نسبة واحدة = خطأ."
-  ]
- },
- {
-  "q": "هناك ثلاث وسائل يمكن للبنك التجاري اللجوء إليها لمقابلة احتياجات السيولة.",
-  "a": false,
-  "hint": "",
-  "h": "الوسائل **وسيلتين** مش تلاتة: إدارة الأصول (تسييل أصول سائلة) وإدارة الالتزامات (جلب أموال من الغير زي شهادات إيداع قابلة للتداول).",
-  "lec": "بنك الأسئلة – سؤال نظري 10: «هناك وسيلتين يمكن للبنك التجارى اللجوء إليهما لمقابلة احتياجات السيولة».",
-  "howto": "احفظ الرقم: 2 وسائل. أي رقم تاني = خطأ.",
-  "steps": [
-   "الوسائل وسيلتين مش تلاتة.",
-   "إدارة الأصول (تسييل أصول سائلة) وإدارة الالتزامات (جلب أموال من الغير).",
-   "فالرقم غلط ⇒ خطأ."
-  ]
- },
- {
-  "q": "ليس هناك فرق بين المفاهيم المختلفة للسيولة فكلها تعكس قابلية تحول الأصول إلى نقدية.",
-  "a": false,
-  "hint": "",
-  "h": "مفاهيم السيولة مختلفة: سيولة الأصول، سيولة البنك، السيولة القانونية. كلها بترجع لقابلية التحويل لنقد لكن بشروط وأغراض مختلفة، فالجملة خطأ.",
-  "lec": "",
-  "howto": "«ليس هناك فرق» = خطأ دايمًا تقريبًا.",
-  "steps": [
-   "المفاهيم مختلفة: سيولة الأصول، سيولة البنك، السيولة القانونية.",
-   "كلها بترجع لقابلية التحويل لنقد لكن بشروط وأغراض مختلفة.",
-   "ففي فرق ⇒ خطأ."
-  ]
- },
- {
-  "q": "تتركز مصادر الدخل الرئيسية في البنك في العائد من القروض.",
-  "a": false,
-  "hint": "",
-  "h": "مصادر دخل البنك متعددة: عائد القروض، عائد الاستثمارات والأوراق المالية، عائد الخدمات المصرفية (عمولات)، وإيرادات أخرى. فحصرها في عائد القروض = خطأ.",
-  "lec": "",
-  "howto": "«تتركز ... في» + مصدر واحد = خطأ.",
-  "steps": [
-   "دخل البنك متعدد: عائد القروض، وعائد الاستثمارات والأوراق المالية.",
-   "وكمان عائد الخدمات المصرفية (عمولات) وإيرادات أخرى.",
-   "فحصرها في عائد القروض = خطأ."
-  ]
- },
- {
-  "q": "لا يمكن احتساب نسبة الاحتياطي القانوني دون بيانات الأرباح والخسائر الخاصة بالبنك.",
-  "a": false,
-  "hint": "",
-  "h": "نسبة الاحتياطي القانوني بتتحسب من الودائع (الالتزامات) في المركز المالي، مش من قائمة الأرباح والخسائر. فالجملة خطأ.",
-  "lec": "",
-  "howto": "الاحتياطي من الودائع، مش من الأرباح.",
-  "steps": [
-   "نسبة الاحتياطي القانوني بتتحسب من الودائع في المركز المالي.",
-   "مش من قائمة الأرباح والخسائر.",
-   "فالجملة خطأ."
-  ]
- },
- {
-  "q": "ليس هناك فرق بين الأصول السائلة والأصول الإيرادية فكلاهما أصول تمثل استخدامات للأموال في البنوك التجارية.",
-  "a": false,
-  "hint": "",
-  "h": "الأصول السائلة والأصول الإيرادية مختلفين: السائلة هدفها الأساسي السيولة (نقدية، أرصدة، قصيرة الأجل)، والإيرادية هدفها الأساسي العائد (قروض، استثمارات).",
-  "lec": "",
-  "howto": "سيولة ≠ إيراد. الغرض بيفرق.",
-  "steps": [
-   "السائلة هدفها السيولة (نقدية وأرصدة وقصيرة الأجل).",
-   "والإيرادية هدفها العائد (قروض واستثمارات).",
-   "فالغرض بيفرق ⇒ خطأ."
-  ]
- },
- {
-  "q": "لا يمكن حساب الربحية الكلية للبنك دون بيانات الأرصدة لدى البنك المركزي.",
-  "a": false,
-  "hint": "",
-  "h": "الربحية الكلية بتتحسب من الأرباح وحقوق الملكية والأصول، ومش محتاجة بيانات الأرصدة لدى البنك المركزي. فالجملة خطأ.",
-  "lec": "",
-  "howto": "أي «لا يمكن حساب ... دون بيانات X» اسأل: البيانات دي جزء من المعادلة أصلًا؟",
-  "steps": [
-   "الربحية بتتحسب من الأرباح وحقوق الملكية والأصول.",
-   "مش محتاجة بيانات الأرصدة لدى البنك المركزي.",
-   "فالجملة خطأ."
-  ]
- },
- {
-  "q": "تتعرض المؤسسات المالية المصرفية لنوعين فقط من المخاطر.",
-  "a": false,
-  "hint": "",
-  "h": "المخاطر اللي بتتعرض لها المؤسسات المصرفية أكتر من نوعين: ائتمان، سيولة، سوق/أسعار فائدة، تشغيلية، سمعة، مخاطر البلد. فكلمة «فقط» بتخليها خطأ.",
-  "lec": "",
-  "howto": "«نوعين فقط» = خطأ.",
-  "steps": [
-   "المخاطر أكتر من نوعين: ائتمان، سيولة، سوق وأسعار فائدة، تشغيلية، سمعة، مخاطر بلد.",
-   "فكلمة «فقط» بتخليها خطأ."
-  ]
- },
- {
-  "q": "تعتبر صناديق الاستثمار من الوسطاء الماليين.",
-  "a": true,
-  "hint": "",
-  "h": "صناديق الاستثمار بتجمع مدخرات الجمهور وتستثمرها في محافظ، فهي وسيط مالي. فالجملة صح.",
-  "lec": "",
-  "howto": "صندوق استثمار = وسيط مالي.",
-  "steps": [
-   "الصندوق بيجمع مدخرات الجمهور.",
-   "وبيستثمرها في محافظ لحسابهم.",
-   "فهو وسيط مالي ⇒ صح."
-  ]
- },
- {
-  "q": "تنحصر عناصر عقد التأمين في المؤمن والمؤمن له (صاحب الوثيقة) فقط.",
-  "a": false,
-  "hint": "",
-  "h": "عناصر عقد التأمين أكتر من طرفين: المؤمن، المؤمن له، والمستفيد، والشيء المؤمن عليه (الخطر)، ومبلغ التأمين، والقسط، ومدة الوثيقة. فالجملة خطأ.",
-  "lec": "",
-  "howto": "«تنحصر في ... فقط» = خطأ.",
-  "steps": [
-   "عناصره أكتر: المؤمن، المؤمن له، المستفيد.",
-   "وكمان الشيء المؤمن عليه ومبلغ التأمين والقسط ومدة الوثيقة.",
-   "فكلمة «تنحصر … فقط» غلط ⇒ خطأ."
-  ]
- },
- {
-  "q": "يقصد بمبدأ التعويض قيام المؤمن بتعويض المؤمن له من كل الخسائر التي لحقت به مهما بلغت قيمتها.",
-  "a": false,
-  "hint": "",
-  "h": "مبدأ التعويض مش معناه تعويض كل الخسائر مهما بلغت؛ التعويض في حدود مبلغ التأمين، وبيهدف لإعادة المؤمن له لوضعه قبل الخسارة مش لتحقيق ربح.",
-  "lec": "",
-  "howto": "التعويض بحد أقصى مبلغ التأمين.",
-  "steps": [
-   "التعويض بيكون في حدود مبلغ التأمين.",
-   "وهدفه إعادة المؤمن له لوضعه قبل الخسارة، مش تحقيق ربح.",
-   "فمش كل الخسائر مهما بلغت ⇒ خطأ."
-  ]
- },
- {
-  "q": "يقضي شرط النسبية في التأمين بتحمل المؤمن كل الخسائر طالما كانت في حدود مبلغ التأمين.",
-  "a": false,
-  "hint": "",
-  "h": "شرط النسبية معناه توزيع الخسارة بنسبة مبلغ التأمين لقيمة الشيء المؤمن عليه؛ المؤمن له بيتحمل الجزء اللي مش مغطى. مش المؤمن يتحمل كل الخسائر.",
-  "lec": "بنك الأسئلة – مثال 2 (شرط النسبية): التعويض = الخسارة × (مبلغ التأمين ÷ قيمة الشيء)، والباقي يتحمله المؤمن له.",
-  "howto": "نسبية = توزيع بالنسبة، مش تغطية كاملة.",
-  "steps": [
-   "شرط النسبية بيوزع الخسارة بنسبة مبلغ التأمين لقيمة الشيء.",
-   "والمؤمن له بيتحمل الجزء اللي مش مغطى.",
-   "فمش المؤمن يتحمل كل الخسائر ⇒ خطأ."
-  ]
- },
- {
-  "q": "هناك شروط معينة يجب توافرها في وثيقة التأمين حتى يمكن تطبيق مبدأ المشاركة.",
-  "a": true,
-  "hint": "",
-  "h": "مبدأ المشاركة بيتطبق بشروط: وجود أكثر من مؤمن، وأن تكون الوثائق سارية، وأن يكون التأمين بنفس الشيء والخطر، وألا يزيد إجمالي التأمين عن قيمة الشيء. فالجملة صح.",
-  "lec": "",
-  "howto": "«هناك شروط» في سؤال التأمين = صح غالبًا.",
-  "steps": [
-   "المشاركة بتحتاج أكتر من مؤمن.",
-   "ووثائق سارية على نفس الشيء والخطر، وألا يزيد إجمالي التأمين عن قيمة الشيء.",
-   "ففي شروط لازم تتوافر ⇒ صح."
-  ]
- },
- {
-  "q": "يتركز الشطر الأعظم من مصادر الأموال في شركات التأمين في مصادر التمويل قصيرة الأجل مثلها مثل البنوك التجارية.",
-  "a": false,
-  "hint": "",
-  "h": "شركات التأمين أموالها في الأساس طويلة الأجل (أقساط ومدخرات واحتياطيات فنية)، عكس البنوك التجارية اللي اعتمادها الأساسي على ودائع قصيرة الأجل.",
-  "lec": "",
-  "howto": "التأمين طويل الأجل، البنك قصير الأجل.",
-  "steps": [
-   "أموال شركات التأمين في الأساس طويلة الأجل: أقساط ومدخرات واحتياطيات فنية.",
-   "والبنوك التجارية هي اللي اعتمادها الأساسي على ودائع قصيرة الأجل.",
-   "فالجملة عكست ⇒ خطأ."
-  ]
- },
- {
-  "q": "تقوم شركات التأمين العامة بكل أنواع التأمين مثل الممتلكات وتأمينات المسؤولية المدنية والتأمين على الحياة.",
-  "a": false,
-  "hint": "",
-  "h": "شركات التأمين العامة بتعمل تأمينات الممتلكات والمسؤولية، لكن التأمين على الحياة بتبقى شركات متخصصة، وإعادة التأمين شركات تانية. فكلمة «كل الأنواع» بتخليها خطأ.",
-  "lec": "بنك الأسئلة – سؤال نظري 5: أنواع شركات التأمين = عامة، على الحياة، إعادة تأمين.",
-  "howto": "الحياة = شركة متخصصة (من إجابة الدكتور: 3 أنواع شركات تأمين).",
-  "steps": [
-   "شركات التأمين العامة بتعمل الممتلكات والمسؤولية المدنية.",
-   "والتأمين على الحياة لشركات متخصصة، وإعادة التأمين شركات تانية.",
-   "فكلمة «كل الأنواع» بتخليها خطأ."
-  ]
- },
- {
-  "q": "تعني عملية التأمين التزام المؤمن بدفع التعويض للمؤمن له أو المستفيد في أي وقت يراه المؤمن له مناسباً له.",
-  "a": false,
-  "hint": "",
-  "h": "التعويض بيستحق عند تحقق الخطر المغطى وتقدير الخسارة، مش في أي وقت يختاره المؤمن له.",
-  "lec": "",
-  "howto": "التأمين مرتبط بتحقق الخطر.",
-  "steps": [
-   "التعويض بيستحق عند تحقق الخطر المغطى.",
-   "وبعد تقدير الخسارة.",
-   "فمش في أي وقت يختاره المؤمن له ⇒ خطأ."
-  ]
- }
-];
-const essayData = [
- {
-  "q": "مثال 1 — ربحية البنك:<br>فيما يلي القوائم المالية لأحد البنوك التجارية في 31/12/2025 بملايين الجنيهات:<br><b>ميزانية عمومية</b><br>الأصول: نقدية وأرصدة لدى البنك المركزي 39 · أرصدة لدى البنوك الأخرى 57 · قروض وسلفيات 88 · أسهم وسندات 12 · إجمالي الأصول 196<br>الالتزامات وحقوق الملكية: حق الملكية 12 · الودائع 130 · أرصدة مستحقة للبنوك 40 · أرصدة دائنة أخرى 11 · أرباح العام المنتهي 3 · إجمالي الالتزامات وحقوق الملكية 196<br><b>حساب الأرباح والخسائر</b><br>منه: فوائد مدفوعة 11 · مصروفات عمومية وإدارية 4 · إهلاكات 1 · صافي الربح 3 · الإجمالي 19<br>له: فوائد محصلة 14 · عائد خدمات مصرفية 4 · إيرادات أخرى 1 · الإجمالي 19<br><b>المطلوب:</b> حساب هامش سعر الفائدة · انتشار سعر الفائدة · صافي الأعباء الثابتة · ربحية البنك.",
-  "s": "<b>أ- هامش سعر الفائدة</b> = (الفوائد المحصلة − الفوائد المدفوعة) ÷ إجمالي الأصول الإيرادية = (14 − 11) ÷ (88 + 12) = 3%<br><b>ب- انتشار سعر الفائدة</b> = (معدل العائد على الأصول الإيرادية) − (معدل تكلفة الأموال) = (14 ÷ (88+12)) − (11 ÷ 130) = 14% − 8.46% = 5.5%<br><b>ت- صافي الأعباء الثابتة</b> = (عائد الخدمات المصرفية + إيرادات أخرى − مصروفات إدارية وعمومية) ÷ إجمالي الأصول = ((4 + 1) − 4) ÷ 196 = 0<br><b>ث- ربحية البنك:</b><br>• معدل العائد على حقوق الملكية = (أرباح العام المنتهي) ÷ (حقوق الملكية) = 3 ÷ (12 + (2÷3)) = 3 ÷ 13.5 = 22.2%<br>• معدل العائد على إجمالي الموارد المتاحة = (صافي الربح) ÷ (حق الملكية + الودائع) = 3 ÷ (12 + (2÷3) + 130) = 3 ÷ 143.5 = 2.1%<br>• معدل العائد على الأصول = صافي الربح ÷ إجمالي الأصول = 3 ÷ 196 = 1.5%<br>• معدل التوزيعات المدفوعة = إجمالي التوزيعات ÷ صافي الربح = 0 ÷ 3 = 0",
-  "exp": "الأرقام والحل زي ما هي مكتوبة في بنك الدكتور (صفحة 7–8). دي نفس التمرين اللي د/ محمود سمّاه في إعلان المحاضرة الأخيرة «تمرين صفحة 7».<br><b>نصيحة درجة:</b> الدرجة بتتوزع على أربع مطلوبات: هامش سعر الفائدة، الانتشار، صافي الأعباء الثابتة، والربحية بأربع نسب. اكتب اسم كل نسبة قبل الرقم.",
-  "flag": "هيجي في الامتحان — ١٥ درجة",
-  "flagNote": "التمرين اللي د/ محمود حدده في إعلان المحاضرة الأخيرة (تمرين صفحة 7 من بنك الميد ترم): انتشار سعر الفائدة، هامش سعر الفائدة، صافي الأعباء، وربحية البنك."
- },
- {
-  "q": "مثال 2 — شركات التأمين:<br>أمّن أحد رجال الأعمال ضد السرقة على بضائع قيمتها 100000 جنيه لدى ثلاث مؤمنين، فأمّن لدى المؤمن أ بمبلغ 25000 جم، ولدى المؤمن ب بمبلغ 20000 جم، ولدى المؤمن ج بمبلغ 35000 جم.<br><b>المطلوب:</b> حساب ما يدفعه كل مؤمن وما يتحمله المؤمن له، وذلك على علم بأن الوثيقة تتضمن شرط النسبية، في الحالتين:<br>أ — سرقة ما قيمته 40000 جنيه من المخزون.<br>ب — سرقة ما قيمته 90000 جنيه من المخزون.",
-  "s": "إجمالي مبالغ التأمين = 25000 + 20000 + 35000 = 80000 جم، وقيمة البضائع 100000 جم (تأمين دون الكفاية).<br><b>أ- خسارة 40000 جم:</b><br>التعويض = الخسائر الفعلية × (مبلغ التأمين ÷ قيمة الشيء المؤمن عليه)<br>المؤمن أ = 40000 × (25000 ÷ 100000) = 10000 جم<br>المؤمن ب = 40000 × (20000 ÷ 100000) = 8000 جم<br>المؤمن ج = 40000 × (35000 ÷ 100000) = 14000 جم<br>إجمالي التعويض = 32000 جم<br>ما يتحمله المؤمن له = 40000 − 32000 = 8000 جم<br><b>ب- خسارة 90000 جم:</b><br>المؤمن أ = 90000 × (25000 ÷ 100000) = 22500 جم<br>المؤمن ب = 90000 × (20000 ÷ 100000) = 18000 جم<br>المؤمن ج = 90000 × (35000 ÷ 100000) = 31500 جم<br>إجمالي التعويض = 72000 جم<br>ما يتحمله المؤمن له = 90000 − 72000 = 18000 جم",
-  "exp": "قاعدة شرط النسبية: التعويض = الخسارة الفعلية × (مبلغ التأمين ÷ قيمة الشيء المؤمن عليه).<br><b>نصيحة درجة:</b> المفتاح: إجمالي مبلغ التأمين 80,000 أقل من قيمة البضائع 100,000 ← تأمين دون الكفاية، فالتعويض بنسبة مبلغ التأمين لكل مؤمن، والباقي على المؤمن له."
- },
- {
-  "q": "مثال 3:<br>أمّن شخص على مصنع قيمته 10000 جنيه لدى ثلاث مؤمنين كالآتي: لدى المؤمن أ بمبلغ 5000 جم، ولدى المؤمن ب بمبلغ 3000 جم، ولدى المؤمن ج بمبلغ 2000 جم.<br><b>المطلوب:</b> احسب مبلغ التعويض الذي يدفعه كل مؤمن في الحالتين:<br>أ — هلاك المصنع بالكامل.<br>ب — هلاك جزئي للمصنع قدرت خسائره بمبلغ 5000 جنيه.",
-  "s": "قيمة المصنع 10000 = إجمالي مبالغ التأمين 10000 (تأمين كافٍ).<br><b>أ- هلاك بالكامل:</b><br>المؤمن أ = 10000 × (5000 ÷ 10000) = 5000<br>المؤمن ب = 10000 × (3000 ÷ 10000) = 3000<br>المؤمن ج = 10000 × (2000 ÷ 10000) = 2000<br>إجمالي التعويض = 10000<br><b>ب- خسارة 5000:</b><br>المؤمن أ = 5000 × (5000 ÷ 10000) = 2500<br>المؤمن ب = 5000 × (3000 ÷ 10000) = 1500<br>المؤمن ج = 5000 × (2000 ÷ 10000) = 1000<br>إجمالي التعويض = 5000 (مقدار الخسارة الفعلية)",
-  "exp": "التأمين كافٍ هنا، فالتعويض الكلي = الخسارة، وبيتوزع على المؤمنين بنسبة مبلغ تأمين كل واحد لمجموع مبالغ التأمين.<br><b>نصيحة درجة:</b> إجمالي مبالغ التأمين 10,000 = قيمة المصنع ← تأمين كافٍ، فكل مؤمن بيدفع نسبته من الخسارة بالظبط."
- },
- {
-  "q": "مثال 4 — قياس مخاطر الائتمان الخاصة بالبنك:<br>فيما يلي ميزانية أحد البنوك التجارية في 30/6/2025 بملايين الجنيهات:<br>الأصول: نقدية وأرصدة لدى البنوك 40 · قروض وسلفيات 400 · أوراق مالية عادية 30 · أوراق تجارية مخصومة (3 شهور) 20 · أصول ثابتة 10 · إجمالي الأصول 500<br>الالتزامات وحقوق الملكية: ودائع 300 · مستحق للبنوك 20 · مخصص خسائر وقروض 80 · حق الملكية 100 · إجمالي الخصوم 500<br>فإذا علمت أن إجمالي قروض الجهاز المصرفي بلغ 5000 مليون جنيه، ودرجة تركز القروض داخل الجهاز المصرفي 0.33، ومخصصات القروض 15%، ونسبة السيولة القانونية 30%.<br><b>المطلوب:</b> قياس مخاطر الائتمان الخاصة بالبنك.",
-  "s": "<b>1- درجة التركز المصرفي</b> = (قيمة القروض في البنك ÷ قيمة قروض الجهاز المصرفي)² = (400 ÷ 5000)² = (0.08)² = 0.64<br><b>2- معدل نمو القروض المصرفية</b> = (قيمة القروض خلال العام − قيمة القروض في السنة السابقة) ÷ قيمة القروض محل العام السابق — لا يمكن حسابها لعدم توافر قوائم مالية لسنتين.<br><b>3- مخصص خسائر القروض</b> = مخصص المخاطر ÷ إجمالي القروض = 80 ÷ 400 = 20%<br>بمقارنة النسبة 20% مع مخصصات القروض 15% نجد أنها أعلى من نسبة مخصصات القروض، وبالتالي تعتبر مخاطر مرتفعة وفقًا لتعليمات البنك المركزي.<br>وكلما زادت النسبة كلما كان هناك مخاطر أعلى ولم يتم الالتزام بمتطلبات البنك المركزي.",
-  "exp": "الحل زي ما هو في البنك (صفحة 11).<br><b>نصيحة درجة:</b> تلات خطوات بالترتيب: درجة التركز، معدل النمو (مش بيتحسب لعدم توافر سنتين)، ومخصص خسائر القروض مقارنة بـ15%."
- },
- {
-  "q": "سؤال نظري 1: اذكر مفهوم ووظائف الإدارة المالية",
-  "s": "<b>المفهوم:</b> يمكن تعريف الإدارة المالية على أنها عملية الحصول على الموارد اللازمة واستخدامها الأمثل بحيث يؤدي إلى تحقيق الهدف.<br><br><b>وظائف الإدارة المالية:</b> تدور وظيفة الإدارة المالية حول كيفية تمويل وإدارة استثمارات الشركة بشكل يحقق أكبر عائد ممكن من تلك الاستثمارات عند أدنى مستوى محفوف بالمخاطر وبأقل حد ممكن لرأس المال، كما تعتبر المسؤولة عن إعداد التخطيط المالي الجيد للشركة والرقابة المالية إضافة لحل المشكلات الخاصة التي لا يتكرر حدوثها كثيرًا كمشكلة الاندماج بين الشركات. وتتلخص وظيفة الإدارة المالية في جمع المعلومات والبيانات المالية وتسجيلها وتلخيصها ضمن التقارير الإدارية بعد أن تتم مراجعتها بشكل جيد لمساعدة مجلس الإدارة على اتخاذ القرارات واتباع الإجراءات التصحيحية اللازمة في حال حصول أي انحراف عن الخطط وآليات النظام المحاسبي التي تلتزم به الشركة. ويمكن تفصيل وظائف الإدارة المالية فالعناصر التالية:<br><br><b>التخطيط المالي:</b> إن التخطيط المالي يعني التهيؤ والاستعداد للمستقبل، أي الاستعداد لتصور مجموعة من العلاقات المالية فيما بين الإدارات التنفيذية داخل الشركة من جهة، والمحيط الاقتصادي الذي تعمل فيه من جهة ثانية، والهدف من هذا الاستعداد هو ضمان التوازن بين حاجة الشركة من الأموال وبين قدرة الشركة في تحقيق هذه الأموال بالكمية والوقت الملائمين، ومن خلال هذه العلاقة سوف تتمكن الإدارة المالية من معرفة قيمة الفائض أو العجز المالي المتوقع وتوقيت تحققه والذي على أساسه سوف تتمكن من اختيار الفرص الاستثمارية المربحة لتوظيف الفائض أو تحديد نوعية مصادر التمويل الملائمة لتغطية العجز.<br><br><b>الرقابة المالية:</b> لا يحقق التخطيط المالي أهدافه ما لم يكن قد اقترن بنظام رقابي فعال، لذلك تعتبر الرقابة المالية من الوظائف الرئيسية للمدير المالي، حيث يقصد بالرقابة المالية تقييم القرارات التي اتخذت بشأن التخطيط بعد تحديد نوعية المعايير التي يمكن استخدامها للمقارنة، ولذلك فهي جزء مكمل للتخطيط المالي.<br><br><b>التنظيم المالي:</b> تمارس الإدارة المالية وظيفة التنظيم المالي كوظيفة منظمة للعملية المالية، ويتم ذلك من خلال رفع كفاءة الأداء المالي وتحقيق الأهداف بصورة اقتصادية، ويقصد بالتنظيم المالي جمع الفعاليات التي تمارسها الإدارة لتحقيق أهدافها المالية ومن خلال توزيع الوظائف وتجميعها وفق أسس معينة تضمن بذلك تحديد المسؤوليات وتفويض المسؤوليات.",
-  "exp": "<b>نصيحة درجة:</b> عرّف الإدارة المالية الأول، بعدين افصل الوظائف التلاتة: تخطيط، تنظيم، رقابة — كل واحدة بتعريفها."
- },
- {
-  "q": "سؤال نظري 2: اذكر مفهوم طبيعة المؤسسات المالية",
-  "s": "تلعب المؤسسات المالية دورًا هامًا بالغ الأهمية نظرًا لما تقدمه من خدمات مالية ذات طبيعة خاصة، وبذلك تنعكس سلامة وحسن أداء هذه المؤسسات على سلامة وحسن الأداء الاقتصادي للدولة بوجه عام، كما أن تدهور وانخفاض كفاءة هذه المؤسسات والأسواق المالية لا ينصب تأثيره على أسواق المالية فحسب بل يمتد ليشمل باقي هذه المؤسسات والقطاعات الاقتصادية محدثًا تأثيرًا سلبيًا على الأداء الاقتصادي ككل.<br><br>لذا تعتبر المؤسسات المالية منظمة أعمال مالية تختلف عن غيرها من منظمات الأعمال الأخرى من حيث المنتج أو الخدمة التي تؤديها، من حيث الأصول.",
-  "exp": "<b>نصيحة درجة:</b> النقط الأساسية: المؤسسات المالية منظمات أعمال مالية مختلفة في المنتج والأصول، وسلامة أدائها بتنعكس على الاقتصاد كله."
- },
- {
-  "q": "سؤال نظري 3: عرف البنوك التجارية مع ذكر أنشطتها",
-  "s": "<b>تعريف البنوك التجارية:</b> هي المصارف التي تقوم بصفة معتادة بقبول ودائع ومنح قروض بالإضافة إلى بعض الخدمات المصرفية الأخرى.<br><br><b>أنشطة البنوك التجارية:</b> تنقسم الأنشطة التي تقوم بها البنوك التجارية إلى:<br><b>أولًا: أنشطة أساسية وهي:</b><br>1- قبول الودائع الجارية – لأجل – توفير – بإخطار سابق<br>2- منح قروض (قروض بضمان عيني – قروض بضمان شخصي – قروض بدون ضمان)<br>3- الاستثمار في الأوراق المالية (أذون خزانة – أسهم – سندات)<br><br><b>ثانيًا: أنشطة فرعية (خدمات مصرفية) وهي:</b><br>• شراء وبيع الأوراق المالية<br>• شراء وبيع النقد الأجنبي<br>• تحصيل الشيكات والكوبونات لحساب العملاء<br>• إصدار وصرف الشيكات السياحية<br>• تأجير الخزائن للعملاء<br>• إصدار بطاقات الائتمان<br>• تقديم خدمات استشارية وضريبية ومالية<br>• إدارة الممتلكات نيابة عن العملاء",
-  "exp": "<b>نصيحة درجة:</b> ابدأ بالتعريف (قبول ودائع ومنح قروض)، بعدين الأنشطة الأساسية (ودائع/قروض/أوراق مالية) والفرعية (خدمات)."
- },
- {
-  "q": "سؤال نظري 4: اذكر وظائف المؤسسات المالية التي تقوم بدور الوساطة المالية",
-  "s": "بجانب الوظيفة الرئيسية للمؤسسات المالية التي تقوم بدور الوساطة المالية والتي تتمثل في عملية تحويل الأموال بين وحدات المجتمع ذات الفائض المالي ووحدات المجتمع ذات العجز المالي، هناك عدة وظائف تعبر على جانب كبير من الأهمية تتلخص فيما يلي:<br>1- <b>تقديم خدمة تجميع المدخرات:</b> فيقوم الوسطاء الماليون بتجميع المدخرات من أفراد المجتمع، حيث يضطلع الوسطاء بعملية تدفق المدخرات وتوصيلها إلى المستخدم النهائي، ويلاحظ أن تلك العملية تعتبر غير فعالة ومرتفعة التكاليف إن لم تكن مستحيلة في حالة عدم وجود وسطاء ماليون.<br>2- <b>تسهيل عملية توفير التمويل للمشروعات ذات العجز المالي</b> وذلك لإمكانية اتصال أكبر عدد من المقترضين بواحدة أو أكثر من الوسطاء الماليين بدلًا من محاولة الاتصال بعدد كبير من المدخرين والذي يعتبر من العمليات المستحيلة.<br>3- <b>إحداث توافق بين تواريخ الاستحقاق (المدد الزمنية)</b> التي يرغبها المقترضون والمقرضون.<br>4- <b>تقديم بعض الخدمات المتخصصة:</b> ومن هذه الخدمات توفير البيانات والمعلومات المالية المختلفة عن المقترضين والمقرضين سواء أفراد أو شركات وتحليلها وتفسيرها وتخزينها لاستخدامها لخدمة الأغراض المختلفة.<br>5- <b>تخفيض المخاطر</b> التي يتعرض لها المدخرون في محاولاتهم الحصول على عوائد مقابل توظيف أو إقراض مدخراتهم بواسطة توزيع وتنويع تلك المخاطر، كذلك قيام بعض الوسطاء بالتأمين ضد المخاطر بأنواعها مثل شركات التأمين.",
-  "exp": "<b>نصيحة درجة:</b> الوظيفة الرئيسية (تحويل الأموال بين وحدات الفائض والعجز) + خمس وظائف فرعية: تجميع المدخرات، تمويل المشروعات، توافق المدد، خدمات متخصصة، تخفيض المخاطر."
- },
- {
-  "q": "سؤال نظري 5: ما هي أنواع شركات التأمين؟",
-  "s": "هناك 3 أنواع لشركات التأمين:<br>• شركات التأمين العامة<br>• شركات التأمين على الحياة<br>• شركات إعادة التأمين",
-  "exp": "<b>نصيحة درجة:</b> تلات أنواع بس: عامة، على الحياة، إعادة تأمين."
- },
- {
-  "q": "سؤال نظري 6: قارن بين تمويل الأصول الثابتة والمتداولة",
-  "s": "الثابتة طويلة الأجل (مباني، مصادر طويلة للتوافق مع العمر)، المتداولة قصيرة (مخزون، مصادر قصيرة للسيولة).<br>الفرق في المدة والغرض: دعم تشغيل يومي مقابل توسع.",
-  "exp": "<b>نصيحة درجة:</b> المقارنة في المدة والغرض: الثابتة طويلة الأجل بمصادر طويلة، والمتداولة قصيرة بمصادر قصيرة."
- },
- {
-  "q": "سؤال نظري 7: ما مصادر التمويل وكيف تختار؟",
-  "s": "داخلية (أرباح محتجزة، منخفضة تكلفة) وخارجية (قروض، أسهم، مخاطر أعلى).<br>الاختيار بتكلفة أقل من العائد، ومدة، ومخاطر، وهيكل مالي.",
-  "exp": "<b>نصيحة درجة:</b> داخلية (أرباح محتجزة، تكلفة أقل) وخارجية (قروض وأسهم، مخاطر أعلى)، والاختيار بالتكلفة مقابل العائد والمدة والمخاطر والهيكل."
- },
- {
-  "q": "سؤال نظري 8: ناقش الإيجار التمويلي كأداة",
-  "s": "يسمح باستخدام أصل بدفعات دورية دون شراء فوري، يخفف سيولة، ينتهي بشراء، مثال: معدات باهظة.<br>ميزة: مرونة. عيب: تكلفة إضافية.",
-  "exp": "<b>نصيحة درجة:</b> الميزة: استخدام الأصل بدفعات دورية من غير شراء فوري. العيب: تكلفة إضافية."
- },
- {
-  "q": "سؤال نظري 9: كيف يؤثر التمويل على الأداء؟",
-  "s": "يحسن ربحية وسيولة إذا رشيد (توازن مصادر)، يزيد مخاطر إذا خطأ (ديون عالية).<br>يعظم قيمة المؤسسة طويلًا.",
-  "exp": "<b>نصيحة درجة:</b> التمويل الرشيد بيوازن المصادر ويحسن الربحية والسيولة، وغير الرشيد (ديون عالية) بيزود المخاطر."
- },
- {
-  "q": "سؤال نظري 10: اذكر الوسائل التي يمكن للبنك التجاري اللجوء إليها لمقابلة احتياجات السيولة",
-  "s": "هناك وسيلتين يمكن للبنك التجاري اللجوء إليهما لمقابلة احتياجات السيولة:<br><br><b>1- إدارة الأصول لمقابلة احتياجات السيولة:</b> ويتم ذلك عن طريق تسييل الأصول السائلة التي يمتلكها البنك، وتعرف الأصول السائلة بأنها الأصول السهلة التحويل إلى نقدية بسرعة وبسهولة وبدون خسائر وقت الحاجة إليها، وهذه الأصول عبارة عن:<br>• النقدية بالخزينة<br>• الودائع لدى البنوك المركزية<br>• الأرصدة لدى البنوك الأخرى والمراسلين<br>• الأرصدة النقدية تحت التحصيل<br>• الأصول الأخرى السائلة<br>ويحتفظ البنك بأنواع مختلفة من الأصول لأغراض مختلفة، فالأصول التي يحتفظ بها في حساب السيولة يتوقع أن تدر عائدًا للبنك ولكن الوظيفة الأساسية أو الأولية لها هي تحويلها لنقدية بسرعة وبدون خسائر أو تحمل قدر معقول من الخسائر عند الحاجة إلى ذلك. وبذلك يمكن القول بأن الحسابات السائلة لا يحتفظ بها من أجل بقائها ساكنة بنفس الحجم تقريبًا خلال فترة معينة من الزمن ولكن يحتفظ بها ومتوقع انخفاض وارتفاع قيمتها طبقًا للحاجة إليها، وفي هذه الوسيلة يعتمد البنك على تسييل تلك الأصول وقت الحاجة إليها لاستيفاء متطلبات السيولة.<br><b>خصائص الأصول السائلة:</b> من أجل أن تكون هذه الأصول قابلة للتحول لنقدية بسهولة وبدون خسائر يجب أن تكون الأصول السائلة:<br>• ذات أجل استحقاق قصير<br>• أن تكون قابلة للتسويق (قابلة للتداول في السوق النقدي)<br>• ذات جودة مرتفعة بمعنى أن يتوافر فيها الأمان<br>• يحتفظ بها وتستخدم لأغراض السيولة<br><br><b>2- إدارة الالتزامات لمقابلة احتياجات السيولة:</b> يمكن القول بأن البنك يمكنه الحصول على الأموال لاستخدامها في التوسع في القرض أو مقابلة سحب الودائع عن طريق إدارة الالتزامات وذلك عن طريق الحصول على التزامات إضافية أي أموال من الغير، ويمكن ذلك عن طريق إصدار شهادات إيداع قابلة للتداول، مفضلًا ذلك عن بيع أذون خزانة أو بعض الأصول الأخرى، وهي تمثل الطريقة الثانية من الوسائل المعاصرة لإدارة السيولة.<br>وتعتمد استراتيجية البنك التجاري المستخدمة في توفير السيولة عن طريق هذه الطرق على عاملين أساسيين:<br>• التكاليف النسبية التي تحويها كل استراتيجية<br>• اعتبارات المخاطر التي تحويها كل استراتيجية",
-  "exp": "<b>نصيحة درجة:</b> الوسيلتين: إدارة الأصول (تسييل أصول سائلة) وإدارة الالتزامات (شهادات إيداع قابلة للتداول)، ومعهما خصائص الأصول السائلة وعوامل الاختيار."
- },
- {
-  "q": "سؤال نظري 11: اذكر أنواع المؤسسات المالية",
-  "s": "<b>النوع الأول: مؤسسات مالية تقوم بدور الوساطة المالية</b><br>• مؤسسات مالية تتلقى الودائع: مثل البنوك التجارية، البنوك الإسلامية، البنوك المتخصصة.<br>• مؤسسات مالية لا تتلقى الودائع: مثل شركات التأمين، صناديق الاستثمار، شركات التمويل، صناديق المعاشات.<br><br><b>النوع الثاني: مؤسسات مالية لا تقوم بدور الوساطة المالية</b><br>مثل: سمارة الأوراق المالية، تجار الأوراق المالية، بنوك الاستثمار.",
-  "exp": "<b>نصيحة درجة:</b> مستويين: وساطة (تتلقى ودائع / لا تتلقى) وغير وساطة (سماسرة، تجار، بنوك استثمار)."
- },
- {
-  "q": "سؤال نظري 12: حلل أهمية بيان التدفق النقدي في تقييم سيولة المؤسسات المالية.",
-  "s": "قياس قدرة البنك على مواجهة السحوبات المفاجئة.<br>تحديد مدى الاعتماد على التمويل الخارجي.<br>تقييم استدامة النشاط التشغيلي.<br>دعم قرارات الإقراض والاستثمار.",
-  "exp": "<b>نصيحة درجة:</b> أربع نقط: مواجهة السحوبات المفاجئة، مدى الاعتماد على التمويل الخارجي، استدامة النشاط التشغيلي، ودعم قرارات الإقراض والاستثمار."
- }
-];
-// ================= بنك نهاية الترم (بلوك منفصل) =================
+      // ===== Data: ملف بنك الدكتور فقط =====
       const finalTF = [
  {
   "q": "التخطيط الرأسمالي يهتم بقرارات الاستثمار قصيرة الأجل فقط",
@@ -2239,7 +753,7 @@ const essayData = [
   ]
  }
 ];
-const finalMCQ = [
+      const finalMCQ = [
  {
   "q": "تكلفة رأس المال تعبر عن:",
   "o": [
@@ -2766,75 +1280,168 @@ const finalMCQ = [
   ]
  }
 ];
-function finalAnswerText(q) {
-        if (q.o) return LABELS[q.a] + ") " + q.o[q.a];
-        return q.a ? "صح ✔" : "خطأ ✖";
+      const essayData = [
+ {
+  "q": "حلل أهمية بيان التدفق النقدي في تقييم سيولة المؤسسات المالية.",
+  "kind": "مقالي نظري",
+  "s": "<ul class=\"list-disc mr-6 space-y-1\"><li>قياس قدرة البنك على مواجهة السحوبات المفاجئة.</li><li>تحديد مدى الاعتماد على التمويل الخارجي.</li><li>تقييم استدامة النشاط التشغيلي.</li><li>دعم قرارات الإقراض والاستثمار.</li></ul>",
+  "exp": "<b>نصيحة درجة:</b> أربع نقط: مواجهة السحوبات المفاجئة، مدى الاعتماد على التمويل الخارجي، استدامة النشاط التشغيلي، ودعم قرارات الإقراض والاستثمار."
+ },
+ {
+  "q": "ما هي أنواع شركات التأمين؟",
+  "kind": "مقالي نظري",
+  "s": "هناك 3 أنواع لشركات التأمين:<ul class=\"list-disc mr-6 space-y-1\"><li>شركات التأمين العامة</li><li>شركات التأمين على الحياة</li><li>شركات إعادة التأمين</li></ul>",
+  "exp": "<b>نصيحة درجة:</b> تلات أنواع بس: عامة، على الحياة، إعادة تأمين."
+ },
+ {
+  "q": "ما هي مصادر التمويل وكيف يتم اختيارها والمفاضلة بينها؟",
+  "kind": "مقالي نظري",
+  "s": "داخلية (أرباح محتجزة، منخفضة تكلفة)، خارجية (قروض، أسهم، مخاطر أعلى).<br>والاختيار بينها بالتكلفة مقابل العائد، والمدة، والمخاطر، والهيكل المالي.",
+  "exp": "<b>نصيحة درجة:</b> داخلية (أرباح محتجزة، تكلفة أقل) وخارجية (قروض وأسهم، مخاطر أعلى)، والاختيار بالتكلفة مقابل العائد والمدة والمخاطر والهيكل."
+ },
+ {
+  "q": "كيف يؤثر التمويل على الأداء؟",
+  "kind": "مقالي نظري",
+  "s": "يحسن ربحية وسيولة إذا رشيد (توازن مصادر)، يزيد مخاطر إذا خطأ (ديون عالية)، يعظم قيمة المؤسسة على المدى الطويل.",
+  "exp": "<b>نصيحة درجة:</b> التمويل الرشيد بيوازن المصادر ويحسن الربحية والسيولة، وغير الرشيد (ديون عالية) بيزود المخاطر."
+ },
+ {
+  "q": "ناقش الإيجار التمويلي كأداة.",
+  "kind": "مقالي نظري",
+  "s": "يسمح باستخدام أصل بدفعات دورية دون شراء فوري، يخفف سيولة، ينتهي بشراء، مثال: معدات باهظة. ميزة: مرونة، عيب: تكلفة إضافية.",
+  "exp": "<b>نصيحة درجة:</b> الميزة: استخدام الأصل بدفعات دورية من غير شراء فوري. العيب: تكلفة إضافية."
+ },
+ {
+  "q": "كيف يؤثر التمويل على الأداء؟",
+  "kind": "مقالي نظري",
+  "s": "يحسن ربحية وسيولة إذا رشيد (توازن مصادر)، يزيد مخاطر إذا خطأ (ديون عالية)، يعظم قيمة المؤسسة على المدى الطويل.",
+  "exp": "نفس إجابة سؤال 4 بالظبط — السؤال مكرر في ملف الدكتور (رقم 4 ورقم 6) بنفس النص ونفس الإجابة."
+ },
+ {
+  "q": "قارن بين تمويل الأصول الثابتة والمتداولة.",
+  "kind": "مقالي نظري",
+  "s": "الثابتة طويلة الأجل (مباني، مصادر طويلة للتوافق مع العمر)، المتداولة قصيرة (مخزون، مصادر قصيرة للسيولة). الفرق في المدة والغرض: دعم تشغيل يومي مقابل توسع.",
+  "exp": "<b>نصيحة درجة:</b> المقارنة في المدة والغرض: الثابتة طويلة الأجل بمصادر طويلة، والمتداولة قصيرة بمصادر قصيرة."
+ },
+ {
+  "q": "مثال 1 — ربحية البنك:<br>فيما يلي القوائم المالية لأحد البنوك التجارية في 31/12/2025 بملايين الجنيهات:<br><b>ميزانية عمومية</b><br>الأصول: نقدية وأرصدة لدى البنك المركزي 39 · أرصدة لدى البنوك الأخرى 57 · قروض وسلفيات 88 · أسهم وسندات 12 · إجمالي الأصول 196<br>الالتزامات وحقوق الملكية: حق الملكية 12 · الودائع 130 · أرصدة مستحقة للبنوك 40 · أرصدة دائنة أخرى 11 · أرباح العام المنتهي 3 · إجمالي الالتزامات وحقوق الملكية 196<br><b>حساب الأرباح والخسائر</b><br>منه: فوائد مدفوعة 11 · مصروفات عمومية وإدارية 4 · إهلاكات 1 · صافي الربح 3 · الإجمالي 19<br>له: فوائد محصلة 14 · عائد خدمات مصرفية 4 · إيرادات أخرى 1 · الإجمالي 19<br><b>المطلوب:</b> حساب هامش سعر الفائدة · انتشار سعر الفائدة · صافي الأعباء الثابتة · ربحية البنك.",
+  "kind": "مقالي عملي",
+  "s": "<b>أ- هامش سعر الفائدة</b> = (الفوائد المحصلة − الفوائد المدفوعة) ÷ إجمالي الأصول الإيرادية = (14 − 11) ÷ (88 + 12) = 3%<br><b>ب- انتشار سعر الفائدة</b> = (معدل العائد على الأصول الإيرادية) − (معدل تكلفة الأموال) = (14 ÷ (88+12)) − (11 ÷ 130) = 14% − 8.46% = 5.5%<br><b>ت- صافي الأعباء الثابتة</b> = (عائد الخدمات المصرفية + إيرادات أخرى − مصروفات إدارية وعمومية) ÷ إجمالي الأصول = ((4 + 1) − 4) ÷ 196 = 0<br><b>ث- ربحية البنك:</b><br>• معدل العائد على حقوق الملكية = (أرباح العام المنتهي) ÷ (حقوق الملكية) = 3 ÷ (12 + (3÷2)) = 3 ÷ 13.5 = 22.2%<br>• معدل العائد على إجمالي الموارد المتاحة = (صافي الربح) ÷ (حق الملكية + الودائع) = 3 ÷ (12 + (3÷2) + 130) = 3 ÷ 143.5 = 2.1%<br>• معدل العائد على الأصول = صافي الربح ÷ إجمالي الأصول = 3 ÷ 196 = 1.5%<br>• معدل التوزيعات المدفوعة = إجمالي التوزيعات ÷ صافي الربح = 0 ÷ 3 = 0",
+  "exp": "الأرقام والحل زي ما هي مكتوبة في بنك الدكتور (صفحة 7–8). دي نفس التمرين اللي د/ محمود سمّاه في إعلان المحاضرة الأخيرة «تمرين صفحة 7».<br><b>نصيحة درجة:</b> الدرجة بتتوزع على أربع مطلوبات: هامش سعر الفائدة، الانتشار، صافي الأعباء الثابتة، والربحية بأربع نسب. اكتب اسم كل نسبة قبل الرقم."
+ }
+];
+
+      const LABELS = ["أ", "ب", "ج", "د"];
+      const CHUNK = 6;
+      const lists = { tf: finalTF, mcq: finalMCQ, essay: essayData };
+      const mounted = { tf: 0, mcq: 0, essay: 0 };
+      let essayAllOpen = false;
+      let observer = null;
+      let score = parseInt(sessionStorage.getItem("fin_score_v2")) || 0;
+      let answersState = JSON.parse(sessionStorage.getItem("fin_answers_v2")) || {};
+
+      function typeset(nodes) {
+        if (window.MathJax && MathJax.typesetPromise) {
+          try { MathJax.typesetPromise(nodes).catch(function () {}); } catch (e) {}
+        }
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function stepHtml(txt, i) {
+        var k = String(txt).indexOf(" = ");
+        var body;
+        if (k === -1) { body = esc(txt); }
+        else { body = esc(txt.slice(0, k)) + ' = <bdi dir="ltr">' + esc(txt.slice(k + 3)) + "</bdi>"; }
+        return '<li><span class="sn">' + i + '.</span><span class="st">' + body + "</span></li>";
+      }
+      function toggleExplain(qId) {
+        var body = document.getElementById("exbody-" + qId);
+        var btn = document.getElementById("exbtn-" + qId);
+        if (!body || !btn) return;
+        if (body.style.display === "none") { body.style.display = ""; btn.textContent = "إخفاء الشرح"; }
+        else { body.style.display = "none"; btn.textContent = "عرض الشرح"; }
+      }
+      function toggleLaw(n) {
+        var body = document.getElementById("lawbody-" + n);
+        var btn = document.getElementById("lawbtn-" + n);
+        if (!body || !btn) return;
+        if (body.style.display === "none") { body.style.display = ""; btn.textContent = "إخفاء الشرح"; }
+        else { body.style.display = "none"; btn.textContent = "عرض الشرح"; }
+      }
+      function toggleHint(qId) {
+        var el = document.getElementById("hint-" + qId);
+        if (el) el.classList.toggle("hidden");
       }
 
-      function finalHint(qId, hint) {
-        return (
-          '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> ' + (hint || "") + "</div>"
-        );
+      function explanationBlock(state, isCorrect, q, qId) {
+        if (!state) return "";
+        var tone = isCorrect
+          ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800 text-green-900 dark:text-green-300"
+          : "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300";
+        var ansLine;
+        if (q.o) { ansLine = "الإجابة الصحيحة: (" + LABELS[q.a] + ") " + esc(q.o[q.a]); }
+        else { ansLine = q.a ? "الإجابة الصحيحة: صح ✔" : "الإجابة الصحيحة: خطأ ✖"; }
+        var body = "";
+        if (q.steps && q.steps.length) {
+          body += '<div class="sol-title">خطوات الحل</div><ol class="steps-list">';
+          for (var i = 0; i < q.steps.length; i++) { body += stepHtml(q.steps[i], i + 1); }
+          body += "</ol>";
+        }
+        if (q.howto) { body += '<div class="sol-title">إزاي تعملها في سؤال مشابه</div><p>' + esc(q.howto) + "</p>"; }
+        if (q.h) { body += '<div class="sol-title">ليه؟</div><p>' + esc(q.h) + "</p>"; }
+        if (q.lec) { body += '<p class="mt-2"><strong>المصدر:</strong> ' + esc(q.lec) + "</p>"; }
+        if (!body) { body = '<p>راجع تاب القوانين للموضوع ده.</p>'; }
+        return '<div class="mt-4 p-4 rounded-xl border ' + tone + '">' +
+          '<p class="ans-line">' + ansLine + "</p>" +
+          '<button type="button" id="exbtn-' + qId + '" class="explain-link" onclick="toggleExplain(\'' + qId + '\')">عرض الشرح</button>' +
+          '<div id="exbody-' + qId + '" class="explain-body mt-3" style="display:none">' + body + "</div>" +
+          "</div>";
       }
 
-      function finalFeedback(state, isCorrect, q, qId) {
+      function feedbackBlock(state, isCorrect, q, qId) {
         if (!state) return "";
         return explanationBlock(state, isCorrect, q, qId) +
-          '<p class="text-[11px] mt-2 opacity-70">الإجابة من ملف الدكتور المنشور في كلاسروم المادة 15/12 (معلّمة بخط تحته في الملف).</p>';
+          '<p class="text-[11px] mt-2 opacity-70">الإجابة من ملف البنك اللي بعته — معلَّمة بخط تحته في الملف نفسه.</p>';
+      }
+      function hintBox(qId, hint) {
+        return '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> ' + (hint || "") + "</div>";
       }
 
-      function finalBadge() {
-        return '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">🆕 بنك نهاية الترم</span></div>';
-      }
-
-      function cardFinalTF(idx) {
+      function cardTF(idx) {
         var q = finalTF[idx];
-        var qId = "finaltf_" + idx;
+        var qId = "tf_" + idx;
         var state = answersState[qId];
-
         function renderBtn(isTrueBtn) {
           var isAns = isTrueBtn === q.a;
           var label = isTrueBtn ? "صح ✔" : "خطأ ✖";
-          var btnClass =
-            "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
+          var btnClass = "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
           if (state) {
-            if (isAns) {
-              btnClass += "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300";
-            } else if (state.selected === isTrueBtn) {
-              btnClass += "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80";
-            } else {
-              btnClass += "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
-            }
+            if (isAns) { btnClass += "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300"; }
+            else if (state.selected === isTrueBtn) { btnClass += "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80"; }
+            else { btnClass += "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed"; }
           } else {
             btnClass += "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer";
           }
-          return '<button ' + (state ? "disabled" : "") + ' onclick="handleFinalTF(' + idx + "," + isTrueBtn + ')" class="' + btnClass + '">' + label + "</button>";
+          return '<button ' + (state ? "disabled" : "") + ' onclick="handleTF(' + idx + "," + isTrueBtn + ')" class="' + btnClass + '">' + label + "</button>";
         }
-
         var isCorrect = state ? state.selected === q.a : false;
-
-        return (
-          '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
-          finalBadge() +
+        return '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
           '<div class="flex justify-between items-start mb-4 gap-3">' +
           '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
           '<span class="text-white bg-indigo-500 dark:bg-indigo-600 px-2 py-0.5 rounded ml-2 text-xs">' + (idx + 1) + "</span> " +
           '<span class="math-text">' + q.q + "</span></h3>" +
-          '<button onclick="toggleHint(&#39;' + qId + '&#39;)" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
-          "</div>" +
-          finalHint(qId, q.hint) +
+          '<button onclick="toggleHint(\'' + qId + '\')" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
+          "</div>" + hintBox(qId, q.hint) +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + renderBtn(true) + renderBtn(false) + "</div>" +
-          finalFeedback(state, isCorrect, q, qId) +
-          "</div>"
-        );
+          feedbackBlock(state, isCorrect, q, qId) + "</div>";
       }
 
-      function cardFinalMCQ(idx) {
+      function cardMCQ(idx) {
         var q = finalMCQ[idx];
-        var qId = "finalmcq_" + idx;
+        var qId = "mcq_" + idx;
         var state = answersState[qId];
         var optsHtml = "";
-
         q.o.forEach(function (opt, optIdx) {
           var isAns = optIdx === q.a;
           var label = LABELS[optIdx] || "";
@@ -2855,409 +1462,62 @@ function finalAnswerText(q) {
             btnClass += "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer";
             labelClass += "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400";
           }
-          optsHtml += '<button ' + (state ? "disabled" : "") + ' onclick="handleFinalMCQ(' + idx + "," + optIdx + ')" class="' + btnClass + '"><span class="' + labelClass + '">' + label + '</span><span class="math-text">' + opt + "</span></button>";
+          optsHtml += '<button ' + (state ? "disabled" : "") + ' onclick="handleMCQ(' + idx + "," + optIdx + ')" class="' + btnClass + '"><span class="' + labelClass + '">' + label + '</span><span class="math-text">' + opt + "</span></button>";
         });
-
         var isCorrect = state ? state.selected === q.o[q.a] : false;
-
-        return (
-          '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
-          finalBadge() +
+        return '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
           '<div class="flex justify-between items-start mb-4 sm:mb-5 gap-3">' +
           '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
           '<span class="text-white bg-indigo-500 dark:bg-indigo-600 px-2.5 py-0.5 rounded-lg ml-2 text-xs sm:text-sm">' + (idx + 1) + "</span> " +
           '<span class="math-text">' + q.q + "</span></h3>" +
-          '<button onclick="toggleHint(&#39;' + qId + '&#39;)" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
-          "</div>" +
-          finalHint(qId, q.hint) +
+          '<button onclick="toggleHint(\'' + qId + '\')" class="' + (!q.hint || state ? "hidden" : "block") + ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
+          "</div>" + hintBox(qId, q.hint) +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + optsHtml + "</div>" +
-          finalFeedback(state, isCorrect, q, qId) +
-          "</div>"
-        );
+          feedbackBlock(state, isCorrect, q, qId) + "</div>";
       }
 
-      function handleFinalTF(idx, val) {
-        var q = finalTF[idx];
-        var qId = "finaltf_" + idx;
-        if (answersState[qId]) return;
-        saveAnswer(qId, val === q.a, val);
-        refreshCard("finaltf", idx);
-      }
-
-      function handleFinalMCQ(idx, optIdx) {
-        var q = finalMCQ[idx];
-        var qId = "finalmcq_" + idx;
-        if (answersState[qId]) return;
-        saveAnswer(qId, optIdx === q.a, q.o[optIdx]);
-        refreshCard("finalmcq", idx);
-      }
-
-      function resetFinalBlock() {
-        Object.keys(answersState).forEach(function (k) {
-          if (k.indexOf("finaltf_") === 0 || k.indexOf("finalmcq_") === 0) delete answersState[k];
-        });
-        sessionStorage.setItem("fin_answers_v1", JSON.stringify(answersState));
-        ["finaltf", "finalmcq"].forEach(function (t) {
-          for (var i = 0; i < mounted[t]; i++) refreshCard(t, i);
-        });
-      }
-
-      // State
-      let score = parseInt(sessionStorage.getItem("fin_score_v1")) || 0;
-      let answersState =
-        JSON.parse(sessionStorage.getItem("fin_answers_v1")) || {};
-
-      function updateScore(points) {
-        score += points;
-        sessionStorage.setItem("fin_score_v1", score);
-        document.getElementById("score-counter").innerText = score;
-      }
-
-      function resetProgress() {
-        sessionStorage.clear();
-        location.reload();
-      }
-
-      function saveAnswer(qId, isCorrect, selectedStr) {
-        answersState[qId] = { correct: isCorrect, selected: selectedStr };
-        sessionStorage.setItem(
-          "fin_answers_v1",
-          JSON.stringify(answersState),
-        );
-      }
-
-      // ================= Rendering: lazy, per-card =================
-      const LABELS = ["أ", "ب", "ج", "د"];
-      const CHUNK = 6;
-      const mounted = { mcq: 0, tf: 0, essay: 0, finaltf: 0, finalmcq: 0 };
-      const lists = { mcq: mcqData, tf: tfData, essay: essayData, finaltf: finalTF, finalmcq: finalMCQ, review: [] };
-      let essayAllOpen = false;
-      let observer = null;
-
-      function typeset(nodes) {
-        if (window.MathJax && MathJax.typesetPromise) {
-          try {
-            MathJax.typesetPromise(nodes).catch(function () {});
-          } catch (e) {}
-        }
-      }
-
-      function esc(s) {
-        return String(s == null ? "" : s)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function hintBlock(qId, hint) {
-        return (
-          '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> <span class="math-text">' +
-          (hint || "راجع القوانين المرتبطة بالسؤال.") +
-          "</span></div>"
-        );
-      }
-
-      function escPct(x) { return esc(x); }
-
-      function stepHtml(txt, i) {
-        var idx = String(txt).indexOf(" = ");
-        var body;
-        if (idx === -1) { body = escPct(txt); }
-        else {
-          body = escPct(txt.slice(0, idx)) + ' = <bdi dir="ltr">' + escPct(txt.slice(idx + 3)) + "</bdi>";
-        }
-        return '<li><span class="sn">' + i + '.</span><span class="st">' + body + "</span></li>";
-      }
-
-      function toggleExplain(qId) {
-        var body = document.getElementById("exbody-" + qId);
-        var btn = document.getElementById("exbtn-" + qId);
-        if (!body || !btn) return;
-        if (body.style.display === "none") { body.style.display = ""; btn.textContent = "إخفاء الشرح"; }
-        else { body.style.display = "none"; btn.textContent = "عرض الشرح"; }
-      }
-
-      function toggleLaw(n) {
-        var body = document.getElementById("lawbody-" + n);
-        var btn = document.getElementById("lawbtn-" + n);
-        if (!body || !btn) return;
-        if (body.style.display === "none") { body.style.display = ""; btn.textContent = "إخفاء الشرح"; }
-        else { body.style.display = "none"; btn.textContent = "عرض الشرح"; }
-      }
-
-      function explanationBlock(state, isCorrect, q, qId) {
-        if (!state) return "";
-        
-        var tone = isCorrect
-          ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800 text-green-900 dark:text-green-300"
-          : "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300";
-        var head = isCorrect ? "✅ إجابة صحيحة" : "❌ إجابة خاطئة";
-        var ansLine;
-        if (q.o) { ansLine = "الإجابة الصحيحة: (" + LABELS[q.a] + ") " + esc(q.o[q.a]); }
-        else { ansLine = q.a ? "الإجابة الصحيحة: صح ✔" : "الإجابة الصحيحة: خطأ ✖"; }
-
-        var body = "";
-        if (q.steps && q.steps.length) {
-          body += '<div class="sol-title">خطوات الحل</div><ol class="steps-list">';
-          for (var i = 0; i < q.steps.length; i++) { body += stepHtml(q.steps[i], i + 1); }
-          body += "</ol>";
-        }
-        if (q.howto) {
-          body += '<div class="sol-title">إزاي تعملها في سؤال مشابه</div><p>' + esc(q.howto) + "</p>";
-        }
-        if (q.h) {
-          body += '<div class="sol-title">ليه؟</div><p>' + esc(q.h) + "</p>";
-        }
-        if (q.lec) {
-          body += '<p class="mt-2"><strong>المصدر:</strong> ' + esc(q.lec) + "</p>";
-        }
-        if (q.flag) {
-          body += '<p class="mt-2"><strong>تنبيه:</strong> ' + esc(q.flag) + "</p>";
-        }
-        if (!body) { body = '<p>راجع تاب القوانين للموضوع ده.</p>'; }
-
-        return '<div class="mt-4 p-4 rounded-xl border ' + tone + '">' +
-          '<p class="ans-line">' + ansLine + "</p>" +
-          '<button type="button" id="exbtn-' + qId + '" class="explain-link" onclick="toggleExplain(\'' + qId + '\')">عرض الشرح</button>' +
-          '<div id="exbody-' + qId + '" class="explain-body mt-3" style="display:none">' + body + "</div>" +
-          "</div>";
-      }
-
-      // ---------- MCQ card ----------
-      function cardMCQ(idx) {
-        var q = mcqData[idx];
-        var qId = "mcq_" + idx;
-        var state = answersState[qId];
-        var optsHtml = "";
-
-        q.o.forEach(function (opt, optIdx) {
-          var isAns = optIdx === q.a;
-          var label = LABELS[optIdx] || "";
-          var btnClass =
-            "w-full text-right p-3 sm:p-4 border rounded-xl transition-all font-bold outline-none flex items-center gap-3 text-sm sm:text-base overflow-hidden ";
-          var labelClass =
-            "px-2.5 py-0.5 rounded text-xs sm:text-sm font-extrabold border shrink-0 ";
-
-          if (state) {
-            if (isAns) {
-              btnClass +=
-                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300 shadow-sm";
-              labelClass +=
-                "bg-green-200 dark:bg-green-800 border-green-300 dark:border-green-700 text-green-800 dark:text-green-100";
-            } else if (state.selected === opt) {
-              btnClass +=
-                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 line-through opacity-80";
-              labelClass +=
-                "bg-red-200 dark:bg-red-800 border-red-300 dark:border-red-700 text-red-800 dark:text-red-100";
-            } else {
-              btnClass +=
-                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
-              labelClass +=
-                "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-500";
-            }
-          } else {
-            btnClass +=
-              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer";
-            labelClass +=
-              "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400";
-          }
-
-          optsHtml +=
-            '<button ' +
-            (state ? "disabled" : "") +
-            ' onclick="handleMCQ(' +
-            idx +
-            "," +
-            optIdx +
-            ')" class="' +
-            btnClass +
-            '"><span class="' +
-            labelClass +
-            '">' +
-            label +
-            '</span><span class="math-text">' +
-            opt +
-            "</span></button>";
-        });
-
-        var isCorrect = state ? state.selected === q.o[q.a] : false;
-
-        return (
-          '<div id="card-' +
-          qId +
-          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
-          '<div class="flex justify-between items-start mb-4 sm:mb-5 gap-3">' +
-          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
-          '<span class="text-white bg-blue-500 dark:bg-blue-600 px-2.5 py-0.5 rounded-lg ml-2 text-xs sm:text-sm">' +
-          (idx + 1) +
-          "</span> " +
-          '<span class="math-text">' +
-          q.q +
-          "</span></h3>" +
-          '<button onclick="toggleHint(\'' +
-          qId +
-          "')\" class=\"" +
-          (!q.hint || state ? "hidden" : "block") +
-          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
-          "</div>" +
-          hintBlock(qId, q.hint) +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-          optsHtml +
-          "</div>" +
-          explanationBlock(state, isCorrect, q, qId) +
-          "</div>"
-        );
-      }
-
-      // ---------- TF card ----------
-      function cardTF(idx) {
-        var q = tfData[idx];
-        var qId = "tf_" + idx;
-        var state = answersState[qId];
-
-        function renderBtn(isTrueBtn) {
-          var isAns = isTrueBtn === q.a;
-          var label = isTrueBtn ? "صح ✔" : "خطأ ✖";
-          var btnClass =
-            "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
-          if (state) {
-            if (isAns) {
-              btnClass +=
-                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300";
-            } else if (state.selected === isTrueBtn) {
-              btnClass +=
-                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80";
-            } else {
-              btnClass +=
-                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
-            }
-          } else {
-            btnClass +=
-              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer";
-          }
-          return (
-            '<button ' +
-            (state ? "disabled" : "") +
-            ' onclick="handleTF(' +
-            idx +
-            "," +
-            isTrueBtn +
-            ')" class="' +
-            btnClass +
-            '">' +
-            label +
-            "</button>"
-          );
-        }
-
-        var isCorrect = state ? state.selected === q.a : false;
-
-        return (
-          '<div id="card-' +
-          qId +
-          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
-          '<div class="flex justify-between items-start mb-4 gap-3">' +
-          '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
-          '<span class="text-white bg-green-500 dark:bg-green-600 px-2 py-0.5 rounded ml-2 text-xs">' +
-          (idx + 1) +
-          "</span> " +
-          '<span class="math-text">' +
-          q.q +
-          "</span></h3>" +
-          '<button onclick="toggleHint(\'' +
-          qId +
-          "')\" class=\"" +
-          (!q.hint || state ? "hidden" : "block") +
-          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
-          "</div>" +
-          hintBlock(qId, q.hint) +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-          renderBtn(true) +
-          renderBtn(false) +
-          "</div>" +
-          explanationBlock(state, isCorrect, q, qId) +
-          "</div>"
-        );
-      }
-
-      // ---------- Essay card ----------
       function cardEssay(idx) {
         var q = essayData[idx];
         var qId = "essay_" + idx;
         var state = answersState[qId];
         var open = !!state || essayAllOpen;
-
-                var flagHtml = q.flag ? '<div class="mb-4 rounded-xl border-2 border-amber-400 dark:border-amber-500 bg-amber-50 dark:bg-amber-900/30 p-3 sm:p-4" dir="rtl"><div class="text-amber-800 dark:text-amber-200 font-extrabold text-sm sm:text-base">🔥 ' + q.flag + '</div>' + (q.flagNote ? '<div class="text-amber-700 dark:text-amber-300 text-xs sm:text-sm mt-1 leading-relaxed">' + q.flagNote + '</div>' : '') + '</div>' : '';
-var answer = "";
+        var answer = "";
         if (open) {
-          answer =
-            '<div id="sol-' +
-            qId +
-            '" class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl mt-4">' +
+          answer = '<div id="sol-' + qId + '" class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl mt-4">' +
             '<h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">الإجابة</h4>' +
-            '<div class="answer-box essay-text text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
-            q.s +
-            "</div>" +
-            (q.exp
-              ? '<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700"><h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-2">الشرح</h4><div class="answer-box essay-text text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
-                q.exp +
-                "</div></div>"
-              : "") +
+            '<div class="answer-box essay-text text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-loose text-right" dir="rtl">' + q.s + "</div>" +
+            (q.exp ? '<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700"><h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-2">الشرح</h4><div class="answer-box essay-text text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-loose text-right" dir="rtl">' + q.exp + "</div></div>" : "") +
             "</div>";
         }
-
-        return (
-          '<div id="card-' +
-          qId +
-          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 sm:p-8 border-r-4 border-blue-500 border-y border-l border-slate-200 dark:border-slate-700 dark:border-r-blue-500">' +
-          flagHtml +
+        return '<div id="card-' + qId + '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 sm:p-8 border-r-4 border-blue-500 border-y border-l border-slate-200 dark:border-slate-700 dark:border-r-blue-500">' +
+          '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">' + (q.kind || "مقالي") + "</span></div>" +
           '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose mb-5">' +
-          '<span class="text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded text-xs ml-2 border border-blue-100 dark:border-blue-800">سؤال ' +
-          (idx + 1) +
-          "</span> " +
-          '<span class="math-text">' +
-          q.q +
-          "</span></h3>" +
-          (open
-            ? ""
-            : '<button onclick="showEssay(' +
-              idx +
-              ')" class="w-full bg-slate-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-400 font-bold py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-600 text-sm sm:text-base">إظهار الإجابة</button>') +
-          answer +
-          "</div>"
-        );
+          '<span class="text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded text-xs ml-2 border border-blue-100 dark:border-blue-800">سؤال ' + (idx + 1) + "</span> " +
+          '<span class="math-text">' + q.q + "</span></h3>" +
+          (open ? "" : '<button onclick="showEssay(' + idx + ')" class="w-full bg-slate-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-400 font-bold py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-600 text-sm sm:text-base">إظهار الإجابة</button>') +
+          answer + "</div>";
       }
 
       function cardFor(tab, idx) {
-        if (tab === "finaltf") return cardFinalTF(idx);
-        if (tab === "finalmcq") return cardFinalMCQ(idx);
-        var out = tab === "mcq" ? cardMCQ(idx) : tab === "tf" ? cardTF(idx) : cardEssay(idx);
-        var badge = '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">📘 من بنك الدكتور</span></div>';
-        return out.replace(/(<div id="card-[^"]+"[^>]*>)/, '$1' + badge);
+        if (tab === "tf") return cardTF(idx);
+        if (tab === "mcq") return cardMCQ(idx);
+        return cardEssay(idx);
       }
 
       // ---------- Lazy mounting ----------
       function ensureObserver() {
         if (!observer) {
-          observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var id = e.target.id || "";
-                var tab = id.replace("sentinel-", "");
-                if (lists[tab]) {
-                  observer.unobserve(e.target);
-                  appendChunk(tab);
-                }
-              });
-            },
-            { rootMargin: "900px 0px" },
-          );
+          observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var id = e.target.id || "";
+              var tab = id.replace("sentinel-", "");
+              if (lists[tab]) { observer.unobserve(e.target); appendChunk(tab); }
+            });
+          }, { rootMargin: "900px 0px" });
         }
         return observer;
       }
-
       function appendChunk(tab) {
         var data = lists[tab];
         var container = document.getElementById(tab + "-container");
@@ -3266,30 +1526,21 @@ var answer = "";
         var end = Math.min(start + CHUNK, data.length);
         var html = "";
         for (var i = start; i < end; i++) html += cardFor(tab, i);
-
         var sentinel = document.getElementById("sentinel-" + tab);
         if (sentinel) sentinel.remove();
         container.insertAdjacentHTML("beforeend", html);
         mounted[tab] = end;
-
         var nodes = Array.prototype.slice.call(container.children, start, end);
         typeset(nodes);
-
         if (end < data.length) {
-          var s = document.createElement("div");
-          s.id = "sentinel-" + tab;
-          s.className =
-            "h-1 w-full " + (tab === "tf" ? "col-span-full" : "");
-          container.appendChild(s);
-          ensureObserver().observe(s);
+          var sn = document.createElement("div");
+          sn.id = "sentinel-" + tab;
+          sn.className = "h-1 w-full " + (tab === "tf" ? "col-span-full" : "");
+          container.appendChild(sn);
+          ensureObserver().observe(sn);
         }
       }
-
-      function mountTab(tab) {
-        if (mounted[tab] > 0) return;
-        appendChunk(tab);
-      }
-
+      function mountTab(tab) { if (mounted[tab] > 0) return; appendChunk(tab); }
       function refreshCard(tab, idx) {
         var qId = tab + "_" + idx;
         var el = document.getElementById("card-" + qId);
@@ -3301,33 +1552,40 @@ var answer = "";
         typeset([fresh]);
       }
 
-      // ---------- Interaction ----------
-      function handleMCQ(idx, optIdx) {
-        var q = mcqData[idx];
-        var qId = "mcq_" + idx;
-        if (answersState[qId]) return;
-        var isCorrect = optIdx === q.a;
-        saveAnswer(qId, isCorrect, q.o[optIdx]);
-        if (isCorrect) updateScore(5);
-        refreshCard("mcq", idx);
+      // ---------- State ----------
+      function updateScore(points) {
+        score += points;
+        sessionStorage.setItem("fin_score_v2", score);
+        document.getElementById("score-counter").innerText = score;
       }
+      function saveAnswer(qId, isCorrect, selectedStr) {
+        answersState[qId] = { correct: isCorrect, selected: selectedStr };
+        sessionStorage.setItem("fin_answers_v2", JSON.stringify(answersState));
+      }
+      function resetProgress() { sessionStorage.clear(); location.reload(); }
 
       function handleTF(idx, val) {
-        var q = tfData[idx];
+        var q = finalTF[idx];
         var qId = "tf_" + idx;
         if (answersState[qId]) return;
-        var isCorrect = val === q.a;
-        saveAnswer(qId, isCorrect, val);
-        if (isCorrect) updateScore(5);
+        var ok = val === q.a;
+        saveAnswer(qId, ok, val);
+        if (ok) updateScore(5);
         refreshCard("tf", idx);
       }
-
+      function handleMCQ(idx, optIdx) {
+        var q = finalMCQ[idx];
+        var qId = "mcq_" + idx;
+        if (answersState[qId]) return;
+        var ok = optIdx === q.a;
+        saveAnswer(qId, ok, q.o[optIdx]);
+        if (ok) updateScore(5);
+        refreshCard("mcq", idx);
+      }
       function showEssay(idx) {
-        var qId = "essay_" + idx;
-        saveAnswer(qId, true, "viewed");
+        saveAnswer("essay_" + idx, true, "viewed");
         refreshCard("essay", idx);
       }
-
       function revealAllEssays() {
         essayAllOpen = !essayAllOpen;
         var btn = document.getElementById("essay-reveal-all");
@@ -3335,59 +1593,31 @@ var answer = "";
         for (var i = 0; i < mounted.essay; i++) refreshCard("essay", i);
       }
 
-
-      function jumpTo(tab, idx) {
-        switchTab(tab);
-        var guard = 0;
-        while (mounted[tab] <= idx && guard++ < 80) appendChunk(tab);
-        setTimeout(function () {
-          var el = document.getElementById("card-" + tab + "_" + idx);
-          if (el) {
-            el.scrollIntoView({ block: "center" });
-            el.classList.add("ring-4", "ring-blue-400");
-            setTimeout(function () { el.classList.remove("ring-4", "ring-blue-400"); }, 2500);
-          }
-        }, 200);
-      }
-
-      function toggleHint(qId) {
-        var el = document.getElementById("hint-" + qId);
-        if (el) el.classList.toggle("hidden");
-      }
-
       function switchTab(tabId) {
-        document.querySelectorAll(".tab-btn").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
+        document.querySelectorAll(".tab-btn").forEach(function (btn) { btn.classList.remove("active"); });
         var t = document.getElementById("tab-" + tabId);
         if (t) t.classList.add("active");
-        document.querySelectorAll(".tab-content").forEach(function (c) {
-          c.classList.add("hidden");
-        });
+        document.querySelectorAll(".tab-content").forEach(function (c) { c.classList.add("hidden"); });
         var c = document.getElementById("content-" + tabId);
         if (c) c.classList.remove("hidden");
         if (lists[tabId]) mountTab(tabId);
       }
 
-      // ---------- Init ----------
       function initCounts() {
         var set = function (id, n) {
           var el = document.getElementById(id);
           if (el) el.innerText = el.innerText.replace(/\(\d+\)/, "(" + n + ")");
         };
-        set("tab-mcq", mcqData.length);
-        set("tab-tf", tfData.length);
+        set("tab-tf", finalTF.length);
+        set("tab-mcq", finalMCQ.length);
         set("tab-essay", essayData.length);
       }
 
       document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("score-counter").innerText = score;
         initCounts();
-        mountTab("mcq");
+        mountTab("tf");
       });
-
     </script>
   </body>
 </html>
-
-
